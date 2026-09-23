@@ -1,0 +1,72 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[lmargin=1in,rmargin=1in,bmargin=1in,tmargin=1in]{geometry}
+\usepackage{../style}
+
+\setlength{\parindent}{0ex}
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+\pagenumbering{gobble}
+
+% Recitation: Partial Fractions
+\phantom{} \hfill {\bfseries \Large Recitation: Partial Fractions} \hfill \phantom{} \par\vspace{0.5cm}
+
+% Problem 1
+\noindent {\bfseries Problem.} Find the partial fraction decomposition of the following:
+	\begin{enumerate}[(a)]
+	\item $\dfrac{x^2 + 9x - 12}{x^3 - 2x^2 - 3x}$
+	\item $\dfrac{x^3 + x^2 - 18x + 4}{x^2 - 4x}$
+	\item $\dfrac{3x^2 + 3x + 8}{x^3 + 4x}$
+	\item $\dfrac{x^2 + x + 4}{x^2 - 1}$
+	\item $\dfrac{3x^2 + 4x + 3}{x(x + 3)^2}$
+	\end{enumerate} \par\vspace{0.3cm}
+
+\noindent {\bfseries Solution.}
+
+\begin{enumerate}[(a)]
+% (a)
+\item 
+
+
+
+
+	\[
+	\begin{aligned}
+	\dfrac{x^2 + 9x - 12}{x^3 - 2x^2 - 3x}= \dfrac{x^2 + 9x - 12}{x(x^2 - 2x - 3)}= \dfrac{x^2 + 9x - 12}{x(x - 3)(x + 1)}&= \dfrac{A}{x} + \dfrac{B}{x - 3} + \dfrac{C}{x + 1} \\[0.3cm]
+	&= \dfrac{A(x - 3)(x + 1) + Bx (x + 1) + Cx (x - 3)}{x(x - 3)(x + 1)} \\[0.3cm]
+	&= \dfrac{Ax^2 - 2Ax - 3A + Bx^2 + Bx + Cx^2 - 3Cx}{(x(x - 3)(x + 1)} 
+	\end{aligned}
+	\]
+{\itshape But then $x + 13= Ax + A + Bx - 5B$. So, we have\dots}
+	\[
+	\begin{aligned}
+	x^2 &\colon\quad A + B + C= 1 \\
+	x &\colon\quad -2A + B - 3C= 9 \\
+	1 &\colon\quad -3A= -12
+	\end{aligned}
+	\]
+{\itshape From the last equation, we know $A= 4$. But then using this value in the first two equations (and shifting over the constants to the right-hand side, we obtain $B + C= -3$ and $B - 3C= 17$. Subtracting the second equation from the first, we obtain $4C= -20$, so $C= -5$. But then $B - 5= -3$, so $B= 2$. Therefore,\dots}
+	\[
+	\dfrac{x^2 + 9x - 12}{x^3 - 2x^2 - 3x}= \boxed{\dfrac{4}{x} + \dfrac{2}{x - 3} + \dfrac{-5}{x + 1}}
+	\]
+{\itshape We can also find $A, B, C$ with Heaviside's: $A= \tfrac{5 + 13}{5 + 1}= \tfrac{18}{6}= 3$ and $B= \tfrac{-1 + 13}{-1 - 5}= \tfrac{12}{-6}= -2$.} \par\vspace{0.3cm}
+
+%%%% Finsih Heavy above then continue
+
+
+
+
+% (b)
+\item 
+% (c)
+\item 
+% (d)
+\item 
+% (e)
+\item 
+\end{enumerate}
+
+\end{document}

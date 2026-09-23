@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[lmargin=1in,rmargin=1in,bmargin=1in,tmargin=1in]{geometry}
+\usepackage{../style}
+
+\setlength{\parindent}{0ex}
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+\pagenumbering{gobble}
+
+% Recitation: Exponential Functions
+\phantom{} \hfill {\bfseries \Large Recitation: Exponential Functions} \hfill \phantom{} \par\vspace{0.5cm}
+
+
+
+
+% Spring 22
+
+
+
+% Problem 1
+\noindent {\bfseries Problem 1.} Consider the function $f(x)= -5 \left( \dfrac{4}{9} \right)^x$. \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item Is this function exponential? Explain. If it is exponential, find $A$, $b$, and $c$. \vfill
+	\item Find $f(-2)$. \vfill
+	\item Find the $x$ and $y$-intercepts for $f(x)$. If there are none, state so. \vfill
+	\end{enumerate}
+
+
+
+% Problem 2
+\noindent {\bfseries Problem 2.} Determine whether the following exponential functions are increasing or decreasing. Explain your answer for each. \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item $y= 5(0.3)^x$ \vfill
+	\item $f(x)= -6(7^x)$ \vfill
+	\item $r= 9 \left(\dfrac{3}{2} \right)^{-2t}$ \vfill
+	\item $g(x)= -7 \left( \dfrac{12}{11} \right)^{x/2}$ \vfill
+	\end{enumerate} 
+
+
+
+% Problem 3
+\noindent {\bfseries Problem 3.} Write the following functions in the form $y= Ab^x$: \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item $y= 11(2^{3x})$ \vfill
+	\item $y= -8 \left( \dfrac{7}{3} \right)^{-x}$ \vfill
+	\item $y= 6 (7^{2x + 1})$ \vfill
+	\end{enumerate} \vfill
+
+
+
+\newpage
+
+
+
+% Problem 4
+\noindent {\bfseries Problem 4.} Solve the following exponential equations: \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item $4^{3-x}= \dfrac{1}{64}$ \vfill
+	\item $5(3^x) + 7= 52$ \vfill
+	\item $16^{2x}= 4^{8x - 1}$ \vfill
+	\end{enumerate}  \vfill
+
+
+
+% Problem 5
+\noindent {\bfseries Problem 5.} Sketch the exponential function $f(x)= 6 - 2^{-x}$ on the graph below.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1.5,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -10.5, xmax=10.5,
+	ymin= -10.5, ymax=10.5,
+	xtick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	ytick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+%	\addplot[line width=0.03cm,domain=-10:10,samples=100] ({x},{6 - 2^(-x)});
+%	\draw[line width=0.03cm,red,dotted] (5,-10.5) -- (5,10.5);
+%	\draw[draw=none,fill=red] (5,7) circle (0.2);
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \vfill
+
+
+\end{document}
