@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[lmargin=1in,rmargin=1in,bmargin=1in,tmargin=1in]{geometry}
+\usepackage{../style}
+
+\setlength{\parindent}{0ex}
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+\pagenumbering{gobble}
+
+% Recitation: Logarithmic Functions
+\phantom{} \hfill {\bfseries \Large Recitation: Logarithms} \hfill \phantom{} \par\vspace{0.5cm}
+
+% Problem 1
+\noindent {\bfseries Problem 1.} Below a function $f(x)$ of the form $\log_b(x + c) + d$ has been plotted. Determine possible values for $b, c, d$. \par\vspace{0.3cm}
+
+	\fbox{
+	\begin{tikzpicture}[scale=0.9,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -3, xmax=9,
+	ymin= -5, ymax=5,
+	xtick={-20,-19,...,20},
+	ytick={-20,-19,...,20},
+	minor x tick num = 1,
+	minor y tick num = 1,
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\node at (11,6.6) {\Large$G(t)$};
+	\addplot[domain=-5:5,samples=100,line width=0.03cm] ({3^(x-2)-1},{x});
+	\end{axis}
+	\end{tikzpicture}
+	} \vfill
+
+
+
+% Problem 2
+\noindent {\bfseries Problem 2.} Compute the following [{\itshape Hint. You may want to make use of change of base to change to a `nice' base.}]: \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item $\ln(\sqrt{e^3})$ \vfill
+	\item $\log_{81}(27)$ \vfill
+	\item $\log_8 \left( \dfrac{1}{16} \right)$ \vfill
+	\item $\log_\pi \left( \dfrac{1}{\pi} \right)$ \vfill
+	\item $\log_{\sqrt[3]{2}} (0)$ \vfill
+	\item $\log_{c^3} \left( \dfrac{1}{c^{14/9}} \right)$ \vfill
+	\end{enumerate}
+
+
+
+\newpage
+
+
+
+% Problem 3
+\noindent {\bfseries Problem 3.} Write the following as a single logarithm:
+	\[
+	3 \ln(x) - \tfrac{1}{2} \ln(y) + 4 \ln(z^{-2})
+	\] \vfill
+
+
+
+% Problem 4
+\noindent {\bfseries Problem 4.} Expand and write in terms $\ln(x)$, $\ln(y)$, and $\ln(z)$.
+	\[
+	\ln\left( \dfrac{e^2 x^3}{y \sqrt[3]{z}} \right)
+	\] \vfill
+
+
+
+% Problem 5
+\noindent {\bfseries Problem 5.} Solve by either turning into an exponential equation or a logarithmic equation: \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item $2^x= 5$ 
+	\item $\log_3(x)= 4$ 
+	\item $\log_2(y)= -3$ 
+	\item $\dfrac{1}{2^x}= -3$ 
+	\item $\log_{x}(3)= 6$ 
+	\end{enumerate}
+
+\end{document}

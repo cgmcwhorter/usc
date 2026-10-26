@@ -1,0 +1,374 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 115: Exam 1}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{09/16/2024}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{true} % Student: True; Instructor: False
+
+\usepackage{cancel}		% Use Cancel
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+% Instruction Page
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.$_1$} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[9] Compute the average rate of change for the function $f(x)= 2x^2 - 4x + 5$ on the interval $[-1, 5]$. \par\vspace{0.75in}
+
+\vsol{\itshape We know the average rate of change of a function is the slope of the line through the points on the graph of a function at the endpoints of the interval. We have\dots
+	\[
+	\begin{aligned}
+	f(5)&= 2(5^2) - 4(5) + 5= 2(25) - 20 + 5= 50 - 20 + 5= 35 \\[0.3cm]
+	f(-1)&= 2(-1)^2 - 4(-1) + 5= 2(1) + 4 + 5= 2 + 4 + 5= 11
+	\end{aligned}
+	\] \par\vspace{0.3cm}
+Therefore, the average rate of change is\dots \par\vspace{0.3cm}
+	\[
+	\text{AROC}= \dfrac{f(5) - f(-1)}{5 - (-1)}= \dfrac{35 - 11}{5 + 1}= \dfrac{24}{6}= 4
+	\] \par\vspace{0.5in}
+	
+	\[
+	\boxed{\text{AROC of } f(x) \text{ on } [-1, 5] \text{ is } 4}
+	\]
+}
+
+
+
+% Question 2
+\newpage
+\question[9] Use the quadratic formula to solve the equation below. Simplify your answer as much as possible.
+	\[
+	1300= 400x - 100x^2
+	\] \par\vspace{0.5cm}
+
+\vsol{\itshape We first move everything to the side where $a > 0$ and divide by the common factor: \par\vspace{0.2cm}
+	\[
+	\begin{gathered}
+	1300= 400x - 100x^2 \\[0.3cm]
+	100x^2 - 400x + 1300= 0 \\[0.3cm]
+	x^2 - 4x + 13= 0
+	\end{gathered}
+	\]  \par\vspace{0.3cm}
+Now using the quadratic formula with $a= 1$, $b= -4$, and $c= 13$, we have\dots
+	\[
+	\begin{aligned}
+	x&= \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a} \\[0.3cm]
+	&= \dfrac{-(-4) \pm \sqrt{(-4)^2 - 4(1)(13)}}{2(1)} \\[0.3cm]
+	&= \dfrac{4 \pm \sqrt{16 - 52}}{2} \\[0.3cm]
+	&= \dfrac{4 \pm \sqrt{-36}}{2} \\[0.3cm]
+	&= \dfrac{4 \pm i \sqrt{36}}{2} \\[0.3cm]
+	&= \dfrac{4 \pm 6i}{2} \\[0.3cm]
+	&= 2 \pm 3i
+	\end{aligned}
+	\] \par\vspace{0.2cm}
+Therefore, the solutions are\dots
+	\[
+	\boxed{x= 2 - 3i, \enskip 2 + 3i}
+	\]
+}
+
+
+
+% Question 3
+\newpage
+\question[16] Factor each of the expressions below as completely as possible: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+\item $49 - x^4$ \par\vspace{0.5cm}
+	\[
+	\psol{49 - x^4= \boxed{(7 - x^2)(7 + x^2)}}
+	\] \vfill
+
+\item $3x^3 + 9x^2 - 12x$ \par\vspace{0.5cm}
+	\[
+	\psol{3x^3 + 9x^2 - 12x= 3x(x^2 + 3x - 4)= \boxed{3x(x + 4)(x - 1)}}
+	\] \vfill
+
+\item $x^3 - x^2 + 10x - 10$ \par\vspace{0.5cm}
+	\[
+	\psol{x^3 - x^2 + 10x - 10= (x^3 - x^2) + (10x - 10)= x^2(x - 1) + 10(x - 1)= \boxed{(x - 1)(x^2 + 10)}}
+	\] \vfill
+
+\item $2x^2 + 7x - 15$ \par\vspace{0.5cm}
+	\[
+	\psol{2x^2 + 7x - 15= 2x^2 + 10x - 3x - 15= 2x(x + 5) - 3(x + 5)= \boxed{(x + 5)(2x - 3)}}
+	\] \vfill
+\end{enumerate}
+
+
+
+% Question 4
+\newpage
+\question Showing all your work, solve the following equations:
+
+\begin{parts}
+\part[4] \par\vspace{0.3cm}
+	\[
+	\begin{gathered}
+	\dfrac{x \, \sqrt{3}}{x + 5}= \dfrac{\pi}{6} \\[0.3cm]
+	\psol{6 \sqrt{3}\, x = \pi(x + 5)} \\[0.3cm]
+	\psol{6 \sqrt{3}\, x = \pi x + 5\pi} \\[0.3cm]
+	\psol{6 \sqrt{3}\, x - \pi x= 5 \pi} \\[0.3cm]
+	\psol{(6 \sqrt{3} - \pi) x= 5\pi} \\[0.3cm]
+	\psol{\boxed{x= \dfrac{5\pi}{6 \sqrt{3} - \pi}}}
+	\end{gathered}
+	\] \par\vspace{1in}
+
+\part[6] \par\vspace{0.3cm}
+	\[
+	\begin{gathered}
+	x(3x + 1)= 5x - x^3 \\[0.3cm]
+	\psol{3x^2 + x= 5x - x^3} \\[0.3cm]
+	\psol{x^3 + 3x^2 - 4x= 0} \\[0.3cm]
+	\psol{x(x^2 + 3x - 4)= 0} \\[0.3cm]
+	\psol{x(x + 4)(x - 1)=0} \\[0.3cm]
+	\psol{\boxed{x= 0,\, -4,\, 1}}
+	\end{gathered}
+	\] \vfill
+\end{parts}
+
+
+
+% Question 5
+\newpage
+\question[12] Complete the following: 
+
+\begin{enumerate}[(a)]
+\item Find the vertex form of $4x^2 - 4x - 2$ by completing the square. \par\vspace{0.3cm}
+
+	\[
+	\begin{gathered}
+	\psol{4x^2 - 4x - 2} \\[0.3cm]
+	\psol{4 \left(x^2 - x - \dfrac{1}{2} \right)} \\[0.3cm]
+	\psol{4 \left(x^2 - x + \dfrac{1}{4} - \dfrac{1}{4} - \dfrac{1}{2} \right)} \\[0.3cm]
+	\psol{4 \left( \; \left(x - \dfrac{1}{2} \right)^2 - \dfrac{3}{4} \right)} \\[0.3cm]
+	\psol{\boxed{4 \left(x - \dfrac{1}{2} \right)^2 - 3}}
+	\end{gathered}
+	\] \par\vspace{1.25in}
+
+\item Suppose that $h(x)= f \big( g(x) \big)$ and $h(x)= \dfrac{1}{\sqrt{3x + 5}}$. Find a possible $f(x)$ and $g(x)$ so that this is true --- you may \textit{not} choose $f(x)= x$ or $g(x)= x$. Also, find the domain of $h(x)$. \par\vspace{0.3cm}
+
+\vsol{\itshape There are infinitely many possible choices of $f(x), g(x)$. Two such choices are\dots
+	\[
+	\begin{aligned}
+	f(x)&= \dfrac{1}{\sqrt{x}} &\quad\quad\quad f(x)&= \dfrac{1}{x} \\[0.3cm]
+	g(x)&= 3x + 5 & g(x)&= \sqrt{3x + 5}
+	\end{aligned}
+	\] \par\vspace{0.3cm}
+We now find the domain of $h(x)$. For the root to `make sense', we need $3x + 5 \geq 0$. But then $3x \geq -5$ so that $x \geq -\tfrac{5}{3}$. However, the denominator cannot be 0. So, we cannot have $\sqrt{3x + 5}= 0$. But then $3x + 5= 0$, so that $x= -\tfrac{5}{3}$. Putting these two restrictions together, the domain is\dots
+	\[
+	\text{Domain } h(x) \colon (-\tfrac{5}{3}, \infty)
+	\] 
+} 
+\end{enumerate}
+
+
+
+% Question 6
+\newpage
+\question[10] Complete the following parts:
+
+\begin{enumerate}[(a)]
+\item Find the equation of the line through $(2, -3)$ and $(-1, 5)$ in \textit{point-slope form}. \par\vspace{0.3cm}
+
+\wsol{\itshape We know that the slope is\dots
+	\[
+	m= \dfrac{5 - (-3)}{-1 - 2}= \dfrac{5 + 3}{-1 - 2}= \dfrac{8}{-3}= -\dfrac{8}{3}
+	\]
+Point slope form is $y= y_0 + m(x - x_0)$, where $m$ is the slope and $(x_0, y_0)$ is a point on the line. Therefore, the line is\dots
+	\[
+	\boxed{%
+	\begin{gathered}
+	y= -3 - \tfrac{8}{3} \,(x - 2) \\[0.3cm]
+	\text{or} \\[0.3cm]
+	y= 5 - \tfrac{8}{3} \, (x + 1) 
+	\end{gathered}}
+	\]
+} \vfill
+
+\item The quadratic function $135x^2 + 447x - 176$ has roots $x= \tfrac{16}{45}$ and $x= -\tfrac{11}{3}$. Find the factorization of this quadratic function. \par\vspace{0.3cm}
+
+\wsol{\itshape By the Fundamental Theorem of Algebra, we know that the quadratic factors as $a(x - r_1)(x - r_2)$, where $a$ is the leading coefficient and $r_1, r_2$ are the roots. But then\dots
+	\[
+	a(x - r_1)(x - r_2)= 135 \left(x - \dfrac{16}{45} \right) \left(x - \left(-\dfrac{11}{3} \right) \right)= 135 \left(x - \dfrac{16}{45} \right) \left(x + \dfrac{11}{3} \right)
+	\]
+But then\dots
+	\[
+	135 \left(x - \dfrac{16}{45} \right) \left(x + \dfrac{11}{3} \right)= 45 \left(x - \dfrac{16}{45} \right) \cdot 3 \left(x + \dfrac{11}{3} \right)= \boxed{(45x - 16)(3x + 11)}
+	\]
+Alternatively, if the quadratic factored into $f(x) g(x)$, where $f(x), g(x)$ are linear terms, the roots of the quadratic are the roots of $f(x), g(x)$, respectively. We know a linear function $mx + b$, where $m, b$ are rational has root $x= -\tfrac{b}{m}$. But we can then `reverse engineer' the linear function from its roots. We have\dots
+	\[
+	\begin{aligned}
+	x&= \dfrac{16}{45} &\quad\quad\quad x&= -\dfrac{11}{3} \\
+	45x&= 16 & 3x&= -11 \\
+	45x &- 16= 0 & 3x &+ 11= 0 
+	\end{aligned}
+	\]
+Observe $45 \cdot 3= 135= a$. Therefore, the factors are $45x - 16$ and $3x + 11$, which is the factorization given above.}
+\end{enumerate}
+
+
+
+% Question 7
+\newpage
+\question[14] Consider the rational function, $r(x)$, given below on the left. For this rational function, find each of the indicated properties of $r(x)$ indicated below on the right (if they exist). Be sure to support your answers. \par\vspace{0.1cm}
+	\begin{minipage}[!ht]{0.3\textwidth}
+		\[
+		r(x)= \dfrac{(x + 1)(x - 3)}{x(x - 3)(x + 7)}
+		\]
+	\end{minipage}%
+	\begin{minipage}[!ht]{0.7\textwidth}
+		$\boxed{\begin{aligned} 
+		\\
+		&\text{ Domain} \colon \psol{\mathbb{R} \setminus \{ -7, 0, 3 \}} \\[0.5cm]
+		&\text{ $y$-intercept(s)} \colon \psol{\text{DNE}} \\[0.5cm]
+		&\text{ $x$-intercept(s)} \colon \psol{x= -1} \\[0.5cm]
+		&\text{ Horizontal Asymptote(s)} \colon \psol{y= 0} \\[0.5cm]
+		&\text{ Vertical Asymptote(s)} \colon \psol{x= 0, \ x= -7} \\[0.5cm]
+		&\text{ Hole(s)} \colon \psol{(3, \tfrac{2}{15})} \\
+		&\phantom{} \hspace{3.9in}
+		\end{aligned}}$
+	\end{minipage} \par\vspace{0.3cm}
+
+\vsol{\itshape\small \textbf{Domain:} We know the domain of a rational function is where the denominator is not zero. But if $x(x - 3)(x + 7)= 0$, then $x= 0$, $x - 3= 0$, or $x + 7= 0$, i.e. $x= 0, 3, -7$. We exclude these values. Therefore, the domain is $\mathbb{R} \setminus \{ -7, 0, 3 \}$. \vfill
+
+\textbf{$y$-intercept:} We know the $y$-intercept is the value when the input is 0, i.e. the value when $x= 0$. But $x= 0$ is not in the domain. Therefore, there is no $y$-intercept. \vfill
+
+\textbf{$x$-intercept:} We know the $x$-intercepts are the $x$-values when the function value is 0. For a rational function to be 0, its numerator must be 0. Therefore, $(x + 1)(x - 3)= 0$, so that $x + 1= 0$ or $x - 3= 0$, i.e. $x= -1, 3$. But $x= 3$ is not in the domain of the function. Therefore, the only zero is $x= -1$. \vfill
+
+\textbf{Horizontal Asymptotes:} The horizontal asymptotes of a rational function depend on the only on the degree of the numerator and denominator. The numerator has degree 2 while the denominator has degree 3. Therefore, the horizontal asymptote is $y= 0$. \vfill
+
+\textbf{Vertical Asymptotes:} The vertical asymptotes for a rational function correspond to values that are not in the domain of the rational function and its `reduced form.' We have\dots
+	\[
+	\dfrac{(x + 1)(x - 3)}{x(x - 3)(x + 7)} \; `=' \; \dfrac{(x + 1)\cancel{(x - 3)}}{x\cancel{(x - 3)}(x + 7)}= \dfrac{x + 1}{x(x + 7)}
+	\]
+The values that were not in the domain of the rational function and its reduced form are $x= 0$ and $x= -7$. Therefore, these are the vertical asymptotes. \vfill
+
+\textbf{Holes:} The holes for a rational function correspond to values that are not in the domain of the rational function but are in the domain of its `reduced form.' Examining the reduced form above, we see this is $x= 3$. Evaluating the reduced form at $x= 3$, we have\dots
+	\[
+	 \dfrac{x + 1}{x(x + 7)} \bigg|_{x=3}= \dfrac{3 + 1}{3(3 + 7)}= \dfrac{4}{30}= \dfrac{2}{15}
+	\]
+Therefore, there is a hole at $(3, \tfrac{2}{15})$.
+}
+
+
+
+% Question 8
+\newpage
+\question[10] Find the partial fraction decomposition of the following:
+	\[
+	\dfrac{x - 14}{x^2 - 3x - 4}
+	\] \par\vspace{0.5cm}
+
+\vsol{\itshape Observe that the degree of the numerator (which is 1) is less than the degree of the denominator (which is 2), so there is no need to polynomial long divide. We factor the denominator as $x^2 - 3x - 4= (x + 1)(x - 4)$. \par\vspace{0.3cm}
+
+The partial fraction decomposition then takes the form\dots
+	\[
+	\begin{aligned}
+	\dfrac{x - 14}{(x + 1)(x - 4)}&= \dfrac{A}{x + 1} + \dfrac{B}{x - 4} \\[0.3cm]
+	&= \dfrac{A(x - 4) + B(x + 1)}{(x + 1)(x - 4)}
+	\end{aligned}
+	\]
+Because the denominators are equal, the numerators must be equal. Therefore, we have\dots
+	\[
+	\begin{gathered}
+	x - 14= A(x - 4) + B(x + 1) \\[0.3cm]
+	x - 14= Ax - 4A + Bx + B \\[0.3cm]
+	x - 14= (A + B)x + (-4A + B)
+	\end{gathered}
+	\]
+Therefore, we have\dots \par
+	\[
+	\begin{aligned}
+	x&\colon & 1&= A + B \\[0.3cm]
+	1&\colon & -14&= -4A + B
+	\end{aligned}
+	\] \par\vspace{0.3cm}
+Subtracting the second equation from the first, we obtain $15= 5A$, i.e. $A= 3$. But because $1= A + B$, we then know $1= 3 + B$, i.e. $B= -2$. \par\vspace{0.3cm}
+
+Alternatively, by Heaviside's, we know that\dots \par\vspace{0.3cm}
+	\[
+	\begin{aligned}
+	A&= \dfrac{-1 - 14}{-1 - 4}= \dfrac{-15}{-5}= 3 \\[0.3cm]
+	B&= \dfrac{4 - 14}{4 + 1}= \dfrac{-10}{5}= -2
+	\end{aligned}
+	\] \par\vspace{0.3cm}
+Therefore, using either approach, we have\dots
+	\[
+	\boxed{\dfrac{x - 14}{x^2 - 3x - 4}= \dfrac{3}{x + 1} + \dfrac{-2}{x - 4}}
+	\]
+}
+
+
+
+% Question 9
+\newpage
+\question[10] Bruce Woolis is a rancher that is building a new rectangular pen for his sheep. He plans on building the new enclosure along a river so the sheep can drink easily and to save on fencing material (as that side will not need to be constructed). Find the largest fenced in area that can be constructed if the rancher will use 400 feet of fencing. \par\vspace{0.5cm}
+
+\vsol{\itshape We can sketch the scenario described:
+	\[
+	\begin{tikzpicture}
+	\node at (1.4,0.3) {$\ell$};
+	\node at (0,0.7) {$w$};
+	\draw[line width=0.03cm] (-1.2,0) -- (-1.2,0.5) -- (1.2,0.5) -- (1.2,0);
+	\draw[fill=blue,opacity=0.30] (-3,0) -- (3,0) -- (3,-0.7) -- (-3,-0.7) -- (-3,0);
+	\draw[draw=none,fill=green,opacity=0.30] (-3,0) -- (-3,1.1) -- (3,1.1) -- (3,0) -- (-3,0);
+	\end{tikzpicture}
+	\]
+We know the area of the fenced area is $A= \ell w$. But the total fencing used is 400~ft. The total fencing used will be the perimeter of the fence. We know the perimeter of the fencing is $P= 2\ell + w$. Therefore, we know
+	\[
+	\begin{gathered}
+	P= 2 \ell + w \\[0.3cm]
+	400= 2 \ell + w \\[0.3cm]
+	w= 400 - 2 \ell
+	\end{gathered}
+	\]
+Therefore, we have\dots\par\vspace{0.1cm}
+	\[
+	A= \ell w = \ell (400 - 2\ell)= 400\ell - 2 \ell^2
+	\] \par\vspace{0.1cm}
+But then $A(\ell)= 400 \ell - 2\ell^2$ is a quadratic function. Because $a= -2 < 0$, we know the quadratic function opens downwards, and so it has a maximum value. We know this occurs at the vertex. The vertex occurs at\dots
+	\[
+	\ell= -\dfrac{b}{2a}= -\dfrac{400}{2(-2)}= -\dfrac{400}{-4}= 100
+	\]
+But then the maximum area that can be enclosed is\dots \par\vspace{0.1cm}
+	\[
+	A(100)= 100(400 - 2 \cdot 100)= 100 (400 - 200)= 100(200)= 20,\!000 \text{ ft}^2
+	\] \par\vspace{0.1cm}
+Furthermore, because $w= 400 - 2\ell= 400 - 2(100)= 400 - 200= 200$, the dimensions of the enclosure will then be $100 \text{ ft} \times 200 \text{ ft}$. \par\vspace{0.5cm}
+	\[
+	\boxed{20,\!000 \text{ ft}^2 \text{ is the maximum enclosed area}}
+	\]
+}
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

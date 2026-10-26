@@ -1,0 +1,289 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 122: Exam 1}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{09/21/2024}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{true} % Student: True; Instructor: False
+
+\pgfplotsset{soldot/.style = {color=black,only marks,mark=*},
+		holdot/.style = {color=black,fill=white,only marks,mark=*},
+		compat = newest
+}
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+% Instruction Page
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.$_2$} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[16] Consider the function, $f(x)$, plotted below. \par
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style= {fill= blue!5!white},
+	xmin= -6.5, xmax=6.5,
+	ymin= -6.5, ymax=6.5,
+	xtick= {-10,-8,...,10},
+	ytick= {-10,-8,...,10},
+	minor tick = {-10,-9,...,10},
+	xlabel= \(x\), ylabel= \(y\)
+	]
+	\addplot[thick, samples=100, smooth, domain= -3:5.01] {-(1/20*(x-3)^2*(x+2)^2 - 4.95)};
+	\addplot[holdot] coordinates{(5,-5)};
+	\addplot[soldot] coordinates{(-3,3.1)};
+	
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \par\vspace{0.3cm}
+
+Based on the graph of $f(x)$, determine the following: \par\vspace{0.3cm}
+	\begin{enumerate}[(a)]
+	\item Domain of $f(x)$: \psol{$[-3, 5)$} \vfill
+	\item Range of $f(x)$: \psol{$(-5, 5]$} \vfill
+	\item Interval(s) where $f(x)$ is increasing: \psol{$(-3, -2) \cup (\tfrac{1}{2}, 3)$} \vfill
+	\item Interval(s) where $f(x)$ is decreasing: \psol{$(-2, \tfrac{1}{2}) \cup (3, 5)$} \vfill
+	\item Intervals(s) where $f(x)$ is convex: \psol{$(-1,2)$} \vfill
+	\item Interval(s) where $f(x)$ is concave: \psol{$(-3, -1) \cup (2, 5)$} \vfill
+	\item Identify any inflection points: \psol{$(-1, 4), \; (2, 4)$} \vfill
+	\end{enumerate}
+
+
+
+% Question 2
+\newpage
+\question[16] Showing all your work and fully justifying your reasoning, complete the following parts: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item Compute the average rate of change of $f(x)= 6.74x + 132.8$ on the interval $[-\sqrt[5]{\pi}, 92^{87}]$. \par\vspace{1.5cm}
+
+\psol{\itshape This seems difficult---especially as the $92^{87}$ causes a calculator overflow. However, we recognize this is a linear function, which has the same average rate of change over every interval. Indeed, linear functions have a constant average rate of change equal to their slope. Therefore, we have\dots}
+	\[
+	\psol{\boxed{\text{AROC } = 6.74}}
+	\] \par\vspace{1cm}
+
+% (b)
+\item Compute the average rate of change of $g(x)= 3x^2 - 2x + 4$ between $x= -1$ and $x= 4$. \par\vspace{0.2cm}
+
+\psol{\itshape The average rate of change (AROC) for a function $f(x)$ is the slope of the line through the `endpoints' of that interval. We have\dots}
+	\[
+	\begin{aligned}
+	\psol{g(4)}&\psol{= 3(4^2) - 2(4) + 4= 3(16) - 8 + 4= 48 - 8 + 4= 44} \\[0.3cm]
+	\psol{g(-1)}&\psol{= 3(-1)^2 - 2(-1) + 4= 3(1) + 2 + 4= 3 + 2 + 4= 9}
+	\end{aligned}
+	\]
+\psol{\itshape Therefore, the average rate of change is\dots}
+	\[
+	\psol{\boxed{\text{AROC } = \dfrac{g(4) - g(-1)}{4 - (-1)}= \dfrac{44 - 9}{4 + 1}= \dfrac{35}{5}= 7}}
+	\] \par\vspace{0.2cm}
+
+% (c)
+\item A rectangle has perimeter 140. Given a length of one of the rectangle's sides, $s$, find a function which gives the area of the rectangle, $A(s)$. \par\vspace{0.5cm}
+
+\psol{\itshape We know the area of the rectangle is given by $A= \ell w$, where $\ell$ is the length and $w$ is the width. Suppose the length, $\ell$, is the side given. So, $\ell = s$, and then $A= sw$. We need to replace $w$ in terms of $s$. But the perimeter of a rectangle is $P= 2\ell + 2w$. We know that $P= 140$. Therefore, $140= 2 \ell + 2w$. This implies $2w= 140 - 2\ell$, and dividing by 2, we see that $w= 70 - \ell= 70 - s$. Therefore, because $A= sw$, we have\dots} \par\vspace{0.3cm}
+	\[
+	\psol{\boxed{A= s(70 - s)}}
+	\]
+\end{enumerate}
+
+
+
+% Question 3
+\newpage
+\question[16] Brock Lee is open a savings account to have enough money for community college. He places \$4,100 in the account, which earns 0.12\% annual interest, compounded continuously. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item What is the nominal and effective interest rate for this account? \par\vspace{0.3cm}
+
+\psol{\itshape We nominal interest rate is the `advertised' interest rate---$0.12\%$. For continuous compound interest, we know the effective interest rate is the percentage increase in the amount that occurs over a single year. For continuous compounded interest, this is $e^r - 1$, where $r$ is the nominal rate (as a decimal). This is $e^{0.0012} - 1= 1.00120072 - 1= 0.00120072$, i.e. $0.12007\%$.} \par\vspace{0.2cm}
+	\[
+	\begin{aligned}
+	\psol{\text{\itshape Nominal Rate: } 0.12\%} \\[0.1cm]
+	\psol{\text{\itshape Effective Rate: } 0.12007\%}
+	\end{aligned}
+	\] \par\vspace{1cm}
+
+% (b)
+\item How much is in the account after 5~years? \par\vspace{0.3cm}
+
+	\[
+	\begin{gathered}
+	\psol{F= Pe^{rt}} \\[0.3cm]
+	\psol{F= 4\!,100 e^{0.0012(5)}} \\[0.3cm]
+	\psol{F= 4,\!100 e^{0.006}} \\[0.3cm]
+	\psol{F= 4,\!100(1.006018036)} \\[0.3cm]
+	\psol{\boxed{F \approx \$4,\!124.67}}
+	\end{gathered}
+	\] \par\vspace{0.7cm}
+
+% (c)
+\item If the cost of a year at the college is \$26,920, how much should have Lee placed in the account to have enough for his first full year at the college in 5 years? \par\vspace{0.3cm}
+
+	\[
+	\begin{gathered}
+	\psol{F= Pe^{rt}} \\[0.3cm]
+	\psol{26,\!920= P e^{0.0012(5)}} \\[0.3cm]
+	\psol{26,\!920= P e^{0.006}} \\[0.3cm]
+	\psol{26,\!920= P (1.006018036)} \\[0.3cm]
+	\psol{\boxed{P \approx \$26,\!758.96}}
+	\end{gathered}
+	\]
+\end{enumerate}
+
+
+
+% Question 4
+\newpage
+\question[16] Suppose that for a certain product, a company has revenue function given by $R(q)= 4.94q$ and costs given by $C(q)= 317 + 3.1q$, where $q$ is \textit{thousands of items} and $R,C$ are measured in \textit{tens of thousands of dollars}. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item Determine each of the following in \textit{dollars (per item)}: \par
+	\begin{table}[!ht]
+	\begin{tabular}{rl} 
+	Fixed Cost: & \psol{\itshape $317$ tens thousands $=$ \boxed{$\$3, \!170, \!000$}} \\[0.4cm]
+	Product Cost per Item (to Company): & \psol{\itshape $3.1$ tens thousands \$/thousands items $= \boxed{\$31 \text{ per item}}$} \\[0.4cm]
+	Product Cost per Item (to Consumer): & \psol{\itshape $4.94$ tens thousands \$/thousands items $= \boxed{\$49.40 \text{ per item}}$} \\[0.4cm]
+	Marginal Cost: & \psol{\itshape $\boxed{\$31 \text{ per item}}$} \\[0.3cm]
+	Marginal Revenue: & \psol{\itshape $\boxed{\$49.40 \text{ per item}}$}
+	\end{tabular}
+	\end{table} 
+	
+% (b)
+\item Find the profit function, $P(q)$, using the same units as $R,C$. \par\vspace{1.5cm}
+
+	\[
+	\psol{P(q)= R(q) - C(q)= 4.94q - (317 + 3.1q)= 4.94q - 317 - 3.1q= \boxed{1.84q - 317}}
+	\] \par\vspace{2.9cm}
+
+% (c)
+\item What is the smallest number of units the company must sell to turn a profit on this product? Be sure to state your units clearly. \par\vspace{0.3cm}
+	\[
+	\begin{gathered}
+	\psol{P(q)= 0} \\[0.3cm]
+	\psol{1.84q - 317= 0} \\[0.3cm]
+	\psol{1.84q= 317} \\[0.3cm]
+	\psol{q= 172.283 \text{ \itshape thousands items}}
+	\end{gathered}
+	\] \par\vspace{0.3cm}
+
+\psol{\itshape So, the company must sell 172.283~thousand items, i.e. 172,283~items, to break even. Therefore, to turn a profit, the company must sell at least $\boxed{172,284 \text{ items}}$ to break even.}
+\end{enumerate}
+
+
+
+% Question 5
+\newpage
+\question[16] Sue Flay is taking out a small business loan to open her dream bakery. The loan she takes out is for \$87,000 at a 6.27\% annual interest rate, compounded monthly. \par\vspace{0.2cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item How much does she owe after 6~years? \par\vspace{0.3cm}
+
+	\[
+	\begin{gathered}
+	\psol{F= P \left(1 + \dfrac{r}{k} \right)^{kt}} \\[0.3cm]
+	\psol{F= 87,\!000 \left(1 + \dfrac{0.0627}{12} \right)^{12(6)}} \\[0.3cm]
+	\psol{F= 87,\!000(1.005225)^{72}} \\[0.3cm]
+	\psol{F= 87,\!000 (1.4553124)} \\[0.3cm]
+	\psol{\boxed{F \approx \$126,\!612.18}}
+	\end{gathered}
+	\] \par\vspace{0.2cm}
+
+% (b)
+\item How much interest has she been charged after 6~years? \par\vspace{1.3cm}
+
+\psol{\itshape The only amount Sue will ever owe is the principal (\$87,000) and any interest accumulated. We know the total amount she owes after 6~years and the principal. Therefore, the interest charged must be\dots} \par\vspace{0.3cm}
+	\[
+	\psol{\text{Interest } = \text{Total Amount Owed} - \text{Principal}= \$126,\!612.18 - \$87,\!000= \$39,\!612.18}
+	\] \par\vspace{1.2cm}
+
+% (c)
+\item If Sue makes no payments on the loan, how long until the owes the bank \$150,000. \par\vspace{0.3cm}
+	\[
+	\begin{gathered}
+	\psol{F= P \left(1 + \dfrac{r}{k} \right)^{kt}} \\[0.1cm]
+	\psol{150000= 87000 \left(1 + \dfrac{0.0627}{12} \right)^{12t}} \\[0.1cm]
+	\psol{150000= 87000 \left(1.005225 \right)^{12t}} \\[0.1cm]
+	\psol{1.724137931= \left(1.005225 \right)^{12t}} \\[0.1cm]
+	\psol{\ln 1.724137931= \ln \left(1.005225 \right)^{12t}} \\[0.1cm]
+	\psol{\ln 1.724137931= 12 t \ln \left(1.005225 \right)} \\[0.1cm]
+	\psol{0.544727175= 0.0625367646 t} \\[0.1cm]
+	\psol{\boxed{t \approx 8.7105 \text{ \itshape years}}}
+	\end{gathered}
+	\]
+\end{enumerate}
+
+
+
+% Question 6
+\newpage
+\question[16] \textit{Cheesy Does It} is a cheese shop which sells a large variety of cheeses. Suppose they order gouda cheese from a local distributor at a rate of \$6.15 per pound (lb). They are charged a delivery fee of \$91.35 per order. To make a profit selling this cheese, they markup their purchased price by 63\%. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item Find the cost function, $C(q)$, for this product. \par\vspace{1.3cm}
+
+\psol{\itshape The fixed cost is the \$91.35 delivery fee. The variable costs are the \$6.15 per pound of cheese. So, ordering $q$~lbs of cheese costs $6.15q$. Therefore, the cost function is\dots}
+	\[
+	\psol{\boxed{C(q)= 6.15q + 91.35}}
+	\] \par\vspace{2.2cm}
+
+% (b)
+\item Find the revenue function, $R(q)$, for this product. \par\vspace{1.3cm}
+
+\psol{\itshape The sales price is marked up by 63\% from the order price. Therefore, the sales price is $6.15(1 + 0.63)= 6.15(1.63)= 10.02$. If $q$~lbs are sold, then the revenue is $10.02q$. Therefore, the revenue function is\dots}
+	\[
+	\psol{\boxed{R(q)= 10.02q}}
+	\] \par\vspace{1.6cm}
+
+% (c)
+\item Find the breakeven point for this product. \par\vspace{0.5cm}
+	\[
+	\begin{gathered}
+	\psol{R(q)= C(q)} \\[0.3cm]
+	\psol{10.02 = 6.15q + 91.35} \\[0.3cm]
+	\psol{3.87q= 91.35} \\[0.3cm]
+	\psol{\boxed{q \approx 23.60 \text{ \itshape lbs}}}
+	\end{gathered}
+	\]
+\end{enumerate}
+
+
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

@@ -37,6 +37,8 @@
     \end{tikzpicture}%
 }
 
+\usepackage{polynom}	% Polynomial Long Divide
+
 % -------------------
 % Content
 % -------------------
@@ -232,16 +234,193 @@ We stop here because it is already evident that this is not `optimal' in compari
 \sol The statement is \textit{false}. Recall that the if the `base' irreducible term is quadratic, then the corresponding factor in the numerator of the partial fraction decomposition is a linear term. Therefore, the correct partial fraction decomposition of this rational function is\dots
 	\[
 	\dfrac{x + 3}{x(x^2 + 4)}= \dfrac{A}{x} + \dfrac{Bx + C}{x^2 + 4}
+	\] \par\vspace{1.3cm}
+
+
+
+% 09/08
+\checkin{09/08} The partial fraction decomposition of $\dfrac{x^2}{x^2 + 1}$ will have the form $\dfrac{Ax + B}{x^2 + 1}$. \pspace
+
+\sol The statement is \textit{false}. A partial fraction decomposition requires that the degree of the numerator is \textit{less} than that of the denominator. Here, the degree of the numerator is 2, which is equal to the degree of the denominator. So, one should polynomial long divide first. So, we have\dots
+	\[
+	\polylongdiv{x^2}{x^2 + 1}
 	\]
+So, the quotient is 1 and the remainder is $-1$. Therefore, we have\dots
+	\[
+	\dfrac{x^2}{x^2 + 1}= 1 + \dfrac{-1}{x^2 + 1}
+	\]
+As $x^2 + 1$ does not factor, in fact, $\tfrac{-1}{x^2 + 1}$ is its own partial fraction decomposition. We then would have\dots
+	\[
+	\int \dfrac{x^2}{x^2 + 1} \;dx= \int \left(1 + \dfrac{-1}{x^2 + 1} \right) \;dx= x - \arctan x + C
+	\] \par\vspace{1.3cm}
 
-% 8
-%The partial fraction decomposition of $\dfrac{x^2}{x^2 + 1}$ will have the form $\dfrac{Ax + B}{x^2 + 1}$.
 
-% 10
-%Heaviside's method will find the entire partial fraction decomposition of $\dfrac{1 - x}{-2x^2 - 5x + 3}$.
 
-% 15
-%$\ds\int_{-1}^2 \dfrac{1}{x} \;dx = \ln|x| \,\bigg|_{-1}^2= \ln|2| - \ln|-1|= \ln 2 - 0= \ln 2$
+\newpage
+
+
+
+% 09/10
+\checkin{09/10} Heaviside's method will find the entire partial fraction decomposition of $\dfrac{1 - x}{-2x^2 - 5x + 3}$. \pspace
+
+\sol The statement is \textit{true}. We have\dots
+	\[
+	\dfrac{1 - x}{-2x^2 - 5x + 3}= \dfrac{1 - x}{-(2x^2 + 5x - 3)}= \dfrac{x - 1}{(2x - 1)(x + 3)}
+	\]
+But this has partial fraction decomposition\dots 
+	\[
+	\dfrac{x - 1}{(2x - 1)(x + 3)}= \dfrac{A}{2x - 1} + \dfrac{B}{x + 3}
+	\]
+Because each of the terms are linear and the highest power of each is 1 (as na\"ive Heaviside's only obtain's the highest power of linear terms), Heaviside's will obtain the partial fraction decomposition of this rational function. We have\dots
+	\[
+	\begin{aligned}
+	A&= \dfrac{x - 1}{\boxed{(2x - 1)} (x + 3)} \bigg|_{x=\tfrac{1}{2}}= \dfrac{\tfrac{1}{2} - 1}{\tfrac{1}{2} + 3}= -\dfrac{1}{7} \\[0.1cm]
+	B&= \dfrac{x - 1}{(2x - 1) \boxed{(x + 3)}} \bigg|_{x= -3}= \dfrac{-3 - 1}{2(-3) - 1}= \dfrac{4}{7}
+	\end{aligned}
+	\]
+Therefore, we have\dots
+	\[
+	\dfrac{1 - x}{-2x^2 - 5x + 3}= \dfrac{-\tfrac{1}{7}}{2x - 1} + \dfrac{\tfrac{4}{7}}{x + 3}
+	\] \par\vspace{0.9cm}
+
+
+
+% 09/15
+\checkin{09/15} $\ds\int_{-1}^2 \dfrac{1}{x} \;dx= \ln|x| \,\bigg|_{-1}^2= \ln|2| - \ln|-1|= \ln 2 - 0= \ln 2$ \pspace
+
+\sol The statement is \textit{false}. Because $f(x)= \tfrac{1}{x}$ is undefined at $x= 0$, the integral of $f(x)$ on the interval $[-1, 2]$ is improper, because $0 \in [-1, 2]$. As the `improper point' is in the interior of the integral, we must break up this integral into two separate integrals. For the given improper integral to exist, \textit{both} integrals must exist individually. If so, the integral converges to the sum of their values; otherwise, the integral diverges. Therefore, we have\dots
+	\[
+	\int_{-1}^2 \dfrac{1}{x} \;dx:= \lim_{b \to 0^-} \int_{-1}^b \dfrac{1}{x} \;dx + \lim_{b \to 0^+} \int_b^2 \dfrac{1}{x} \;dx
+	\]
+We know that $\ds\int \dfrac{1}{x} \;dx= \ln|x| + C$. But then\dots
+	\[
+	\begin{aligned}
+	\lim_{b \to 0^-} \int_{-1}^b \dfrac{1}{x} \;dx&= \lim_{b \to 0^-} \ln|x| \bigg|_{-1}^b= \lim_{b \to 0^-} \ln|b| - \ln|-1|= -\infty \\[0.3cm]
+	\lim_{b \to 0^+} \int_b^2 \dfrac{1}{x} \;dx&= \lim_{b \to 0^+} \ln|x| \bigg|_b^2= \ln|2| - \lim_{b \to 0^+} \ln|b|= \infty
+	\end{aligned}
+	\]
+Because these integrals do not converge, the integral $\ds\int_{-1}^2 \dfrac{1}{x} \;dx$ does not converge. \par\vspace{1.3cm}
+
+
+
+% 09/17
+\checkin{09/17} The surface area given by revolving the portion of the curve $y= x^2$ between $x= 0$ and $x= 1$ around the $y$-axis is given by $\ds\int_0^1 x^2 \sqrt{1 + (2x)^2} \;dx$. \pspace
+
+\sol The statement is \textit{false}. Generally, we know that the surface area resulting from revolving a portion of a curve $f(x)$ about an axis is $\ds 2\pi \int_a^b r \cdot s \;d-$, where we are revolving the portion of the curve between $x= a$ and $x= b$, $r$ is the distance from a `bit of arclength' to the axis being revolved around, and `$s$` is a bit of arclength. Here, we have $[a, b]= [0, 1]$. We have $f(x)= x^2$, so that $f'(x)= 2x$. The distance from a bit of arclength to the $y$-axis is $x$. Finally, the length of a `bit of arclength' is $\sqrt{1 + [f'(x)]^2} \;dx= \sqrt{1 + (2x)^2} \;dx$. Therefore, the total arclength is given by\dots
+	\[
+	2\pi \int_0^1 x \sqrt{1 + (2x)^2} \;dx
+	\]
+Observe that the given integral has an incorrect radius and is missing the $2\pi$. \par\vspace{1.3cm}
+
+
+
+% 09/29
+\checkin{09/29} The series $\ds\sum_{n=14}^\infty \cos\left( \dfrac{13n - 4}{1 - 6n} \right)$ diverges. \pspace
+
+\sol The statement is \textit{true}. We have\dots
+	\[
+	\lim_{n \to \infty} \cos\left( \dfrac{13n - 4}{1 - 6n} \right)= \cos\left( -\dfrac{13}{6} \right) \neq 0
+	\]
+But then the given series diverges by the Divergence Test. [To see the nonzero-ness of the limit, we know that $\cos x$ is only zero at the values $\tfrac{\pi}{2} \pm n \pi$, where $n$ is an integer. Certainly, $-\tfrac{13}{6}$ is not such a value. ] \par\vspace{1.3cm}
+
+
+
+% 10/01
+\checkin{10/01} The series $\ds\sum_{n=0}^\infty \left( - \dfrac{e}{\pi} \right)^n$ converges to $\dfrac{\pi}{\pi + e}$. \pspace
+
+\sol The statement is \textit{true}. Recall that a geometric series has the form $\ds\sum^\infty A r^n$. This is a geometric series with $A= 1$ and $r= -\tfrac{e}{\pi}$. Because $|r|= \tfrac{e}{\pi} < 1$, the series converges. [Recall, $e \approx 2.7$ and $\pi \approx 3.1$, so $\tfrac{e}{\pi} < 1$.] Furthermore, we know the series converges to\dots
+	\[
+	\dfrac{\text{first term}}{1 - r}= \dfrac{\left( -\tfrac{e}{\pi} \right)^0}{1 - \left( -\tfrac{e}{\pi} \right)}= \dfrac{1}{1 + \tfrac{e}{\pi}} \cdot \dfrac{\pi}{\pi}= \dfrac{\pi}{\pi + e} \approx 0.536119
+	\] \par\vspace{1.3cm}
+
+
+
+\newpage
+
+
+
+% 10/06
+\checkin{10/06} To find the sum $\ds\sum_{n=1}^\infty \dfrac{(-1)^{n+1}}{\sqrt{n}}$ with an accuracy of at least $0.1$, one can minimally sum 101 terms of the series. \pspace
+
+\sol The statement is \textit{false}.
+
+The series is alternating. Because $\ds\lim_{n \to \infty} \tfrac{1}{\sqrt{n}}= 0$ and the sequence $\left\{ \tfrac{1}{\sqrt{n}} \right\}$ is decreasing, we know that the series converges by the Alternating Series Test. The Alternating Series Test states that summing the first $n$-terms of a convergent alternating series results in a value that has an error at most the magnitude of the $(n+1)$st term of the series. We want the error to be less than $0.1= \tfrac{1}{10}$. Suppose that we sum $n$-terms of the series. The $(n+1)$st term of the series is $\tfrac{1}{\sqrt{n + 1}}$. So, we want\dots
+	\[
+	\dfrac{1}{\sqrt{n + 1}} < \dfrac{1}{10} \quad\Longrightarrow\quad \sqrt{n + 1} > 10 \quad\Longrightarrow\quad (\sqrt{n + 1})^2 > 10^2 \quad\Longrightarrow\quad n + 1 > 100 \quad\Longrightarrow\quad n > 99
+	\]
+So, we minimally need to use more than 99 terms, i.e. at least 100 terms of the series. So, we do not need to sum 101 terms to achieve the desired error. Of course, this is just a predicted minimum. In practice, fewer terms may do. In fact, the series converges to $(1 - \sqrt{2}) \zeta \left( \tfrac{1}{2} \right) \approx 0.604899$. Summing the first 25 terms of the series obtains a sum of $0.703899$, which has an error magnitude of $0.0990005$, which is within the desired error. \par\vspace{1.3cm}
+
+
+
+% 10/08
+\checkin{10/08} The series $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^2 + 1}$ behaves `like' $\ds\sum_{n=1}^\infty \dfrac{n}{n^2}= \sum_{n=1}^\infty \dfrac{1}{n}$ by the Limit Comparison Test because $\ds\lim_{n \to \infty} \dfrac{\;\;\tfrac{n}{n^2 + 1}\;\;}{\tfrac{1}{n}}= \lim_{n \to \infty} \dfrac{n^2}{n^2 + 1}= 1 < \infty$ and finite. Because $\sum_{n=1}^\infty \dfrac{1}{n}$ diverges (it is the Harmonic Series), it must be that $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^2 + 1}$ diverges (by the Limit Comparison Test). \pspace
+
+\sol The statement is \textit{false}. Recall that the Limit Comparison Test requires that every term of the series be positive; otherwise, the test does not apply. Observe that the given series has negative terms. In fact, the given series is alternating. We know $\ds\lim_{n \to \infty} \tfrac{n}{n^2 + 1}= 0$ and $\left\{ \tfrac{n}{n^2 + 1} \right\}$ is eventually decreasing. Therefore, the series $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^2 + 1}$ converges by the Alternating Series Test. So, we see how incorrectly applying the Limit Comparison Test can yield incorrect results. However, the given proof would work if one removed the $(-1)^n$---making all the terms of the series positive. That is, the series $\ds\sum_{n=1}^\infty \dfrac{n}{n^2 + 1}$ indeed diverges by the Limit Comparison Test. One should always carefully check the conditions of a series test before applying it. \par\vspace{1.3cm}
+
+
+
+\newpage
+
+
+
+% 10/13
+\checkin{10/13} We know $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^3 + 1} \leq \sum_{n=1}^\infty (-1)^n \dfrac{n}{n^3}= \sum_{n=1}^\infty (-1)^n \dfrac{1}{n^2}$. Because $\ds\sum_{n=1}^\infty (-1)^n \dfrac{1}{n^2}$ converges by the Alternating Series Test, the series $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^3 + 1}$ converges by the Direct Comparison Test. \pspace
+
+\sol The statement is \textit{false}. The Direct Comparison Test requires that the summand always be positive. Otherwise, the test does not apply. In fact, if $a < b$, then $-a > -b$. So, an inequality with an alternating series' summand will likely `flip' with each $n$. That is, if $a_n < b_n$ for all $n$, then $a_n= (-1)^n a_n < (-1)^n b_n= b_n$ for even $n$ but $-a_n= (-1)^n a_n > (-1)^n b_n= -b_n$ for odd $n$. However, the result is correct, in that $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^3 + 1}$ does converge. We see that the series is alternating. Observe $\ds\lim_{n \to \infty} \tfrac{n}{n^3 + 1}= 0$ and the sequence $\left\{ \tfrac{n}{n^3 + 1} \right\}$ is eventually decreasing. Therefore, the series $\ds\sum_{n=1}^\infty (-1)^n \dfrac{n}{n^3 + 1}$ converges by the Alternating Series Test. In fact, the given series converges absolutely. \par\vspace{1.3cm}
+
+
+
+% 10/20
+\checkin{10/20} The Ratio Test cannot be used to determine the convergence of $\ds\sum_{n=1}^\infty (-1)^n\, \dfrac{n}{n^2 + 1}$. \pspace
+
+\sol The statement is \textit{true}. For series which (might) converge only conditionally, the Ratio/Root Test will be typically by inconclusive. This is especially true for rational (-like) summands. Observe that\dots
+	\[
+	\lim_{n \to \infty} \left| \dfrac{ (-1)^{n+1}\, \tfrac{n+1}{(n+1)^2 + 1}}{(-1)^n\, \tfrac{n}{n^2 + 1}} \right|= \lim_{n \to \infty} \dfrac{n + 1}{(n^2 + 2n + 1) + 1} \cdot \dfrac{n^2 + 1}{n}= \lim_{n \to \infty} \dfrac{n + 1}{n} \cdot \dfrac{n^2 + 1}{n^2 + 2n + 2}= 1 \cdot 1= 1
+	\]
+Therefore, the Ratio Test will be inconclusive. As for the Root Test, we have (recalling $\ds\lim_{n \to \infty} n^{1/n}= 1$)\dots
+	\[
+	\lim_{n \to \infty} \left| (-1)^n\, \dfrac{n}{n^2 + 1} \right|^{1/n}= \lim_{n \to \infty} \dfrac{n^{1/n}}{(n^2 + 1)^{1/n}}= \lim_{n \to \infty} \dfrac{n^{1/n}}{\big(n^2 (1 + \tfrac{1}{n^2}) \big)^{1/n}}= \lim_{n \to \infty} \dfrac{n^{1/n}}{(n^{1/n})^2 \cdot \left(1 + \tfrac{1}{n^2} \right)^{1/n}}= \dfrac{1}{1^2 \cdot 1^0}= 1
+	\]
+Therefore, the Root Test will be inconclusive. \par\vspace{1.3cm}
+
+
+
+% 10/22
+\checkin{10/22} The series $\ds\sum_{n=0}^\infty (-1)^n \,\dfrac{n^2}{e^{n^2}}$ converges absolutely. \pspace
+
+\sol The statement is \textit{true}. We use the Root Test (recall $\ds\lim_{n \to \infty} n^{1/n}= 1$):
+	\[
+	\lim_{n \to \infty} \left| (-1)^n \,\dfrac{n^2}{e^{n^2}} \right|^{1/n}= \lim_{n \to \infty} \dfrac{(n^2)^{1/n}}{e^{n^2/n}}= \lim_{n \to \infty} \dfrac{(n^{1/n})^2}{e^n}= 0 < 1
+	\]
+Alternatively, using the Ratio Test, we have\dots
+	\[
+	\hspace{-1cm} \lim_{n \to \infty} \left| \dfrac{(-1)^{n+1}\, \tfrac{(n + 1)^2}{e^{(n+1)^2}}}{(-1)^n \,\tfrac{n^2}{e^{n^2}}} \right|= \lim_{n \to \infty} \dfrac{(n + 1)^2}{e^{n^2 + 2n + 1}} \cdot \dfrac{e^{n^2}}{n^2}= \lim_{n \to \infty} \dfrac{(n + 1)^2}{n^2} \cdot \dfrac{e^{n^2}}{e^{n^2 + 2n + 1}}= \lim_{n \to \infty} \left( \dfrac{n + 1}{n} \right)^2 \cdot \dfrac{e^{n^2}}{e^{n^2} e^{2n + 1}}=  1 \cdot 0= 0 < 1
+	\]
+In either case, because $0 < 1$, the series converges absolutely by the Root (Ratio) Test. \par\vspace{1.3cm}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

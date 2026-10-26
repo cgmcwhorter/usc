@@ -40,11 +40,112 @@
 \newpage
 
 
-%9 
-%If the price of an item is $P$, then the price after it has been increased by 15\% a total of 10 times is $P(1 + 10 \cdot 0.15)= P(1 + 1.5) = 2.5P$.
 
-% 14
-%The amount of money in an account starting with \$5,000 that earns 2.1\% annual interest, compounded monthly, after 5 years is given by $5000 \left( 1 + \dfrac{0.021}{12} \right)^{60}$.
+% 09/09
+\checkin{09/09} If the price of an item is $P$, then the price after it has been increased by 15\% a total of 10 times is $P(1 + 10 \cdot 0.15)= P(1 + 1.5) = 2.5P$. \pspace
+
+\sol The statement is \textit{false}. The price after a single increase of 15\% is $P(1 + 0.15)= P(1.15)$. If the price is increased by another 15\%, then the new price is $[P(1.15)] (1 + 0.15)= [P(1.15)] (1.15)= P(1.15)^2$. Following this logic, the new price after 10 consecutive 15\% price increases is $P(1.15)^{10}$. Generally, consecutively increasing/decreasing a number $P$ by percentage $r$ (written as a decimal) a total of $n$ times is given by $P(1 \pm r)^n$, where `$+$' is chosen for percentage increase and `$-$' for percentage decrease. Finally, observe that this is \textit{not} the same as increasing the price by $15\% \cdot 10= 150\%$. If so, the price would be $P(1 + 1.50)= P(2.50)= 2.5P$. However, observe the final price is $P(1.15)^{10} \approx P(4.0456)= P(1 + 3.0456)$. This is equivalent to a $304.56\%$ increase. \par\vspace{1.3cm}
+
+
+
+% 09/14
+\checkin{09/14} The amount of money in an account starting with \$5,000 that earns 2.1\% annual interest, compounded monthly, after 5 years is given by $5000 \left( 1 + \dfrac{0.021}{12} \right)^{60}$. \pspace
+
+\sol The statement is \textit{true}. Recall that the value of a principal, $P$, earning interest at a rate $r$ (as a decimal) compounded $k$ times per year after $t$ years is given by $\ds P \left(1 + \dfrac{r}{k} \right)^{kt}$. Here, we have $P= \$5000$, $r= 0.021$, $k= 12$, and $t= 5$. Therefore, the amount is $\ds 5000 \left( 1 + \dfrac{0.021}{12} \right)^{60} \approx 5553.04$. That is, the money has earned $\$5553.04 - \$5000= \$553.04$ in interest. \par\vspace{1.3cm}
+
+
+
+% 09/16
+\checkin{09/16} $\sqrt[6]{x^5}= x^{5/6}$ \pspace
+
+\sol The statement is \textit{true}. Recall that $\sqrt[n]{x^m}= x^{m/n}$. Here, we have $n= 6$ and $m= 5$. \par\vspace{1.3cm}
+
+
+
+% 09/28
+\checkin{09/28} The slope of the tangent line to $f(x)$ at $x= a$ is $f'(a)$. \pspace
+
+\sol The statement is \textit{true}. By definition, the value of the derivative of $f(x)$ at $x= a$ (if it exists) is the slope of the tangent line to $f(x)$ at $x= a$. Recall that the tangent line to $f(x)$ at $x= a$ is the line resulting from examining what happens to the slope of the secant lines through $\big(a, f(a) \big)$ and $\big( b, f(b) \big)$, where $b$ is chosen very, very `close' to $x= a$ (infinitesimally close). So, for instance, the tangent line to $f(x)= \ln x$ at $x= 3$ should be approximately the slope of the line through $(3, \ln 3)$ and $\big(3.00001, \ln(3.00001) \big)$. This is\dots
+	\[
+	f'(3) \approx \dfrac{\ln(3.00001) - \ln(3)}{3.00001 - 3}= \dfrac{1.098615621996 - 1.098612288668}{0.00001}= 0.33333279998437604
+	\]
+In fact, the exact value is $f'(3)= \tfrac{1}{3}= 0.3333333\overline{3}$. \par\vspace{1.3cm}
+
+
+
+% 09/30
+\checkin{09/30} $\dfrac{d}{dx} \left( \dfrac{1}{x^4} \right)= -4 x^{-3}$ \pspace
+
+\sol The statement is \textit{false}. Recall that the derivative of $x^n$ is $\tfrac{d}{dx} \, x^n= n x^{n - 1}$. We then have $\tfrac{d}{dx} \left( \tfrac{1}{x^4} \right)= \tfrac{d}{dx} \, x^{-4}= -4 x^{-4-1}= -4 x^{-5}= \tfrac{-4}{x^5}$. \par\vspace{1.3cm}
+
+
+
+% 10/05
+\checkin{10/05} $\dfrac{d}{dx} \left(4 - x \right)^{2006}= 2006(4 - x)^{2005}$ \pspace
+
+\sol The statement is \textit{false}. We need the chain rule: $\tfrac{d}{dx} \, f\big( g(x) \big)= f\big( g(x) \big) \cdot g'(x)$. Here, we have $f(x)= x^{2006}$ and $g(x)= 4 - x$, so that $f'(x)= 2006x^{2005}$ and $g'(x)= -1$. Therefore, we have $\ds\dfrac{d}{dx} \, \left(4 - x \right)^{2006}= 2006(4 - x)^{2005} \cdot -1= -2006 (4 - x)^{2005}$. \par\vspace{1.3cm}
+
+
+
+% 10/07
+\checkin{10/07} $\dfrac{d}{dx} \left( \dfrac{3x + 4}{1 - 3x^2} \right)= \dfrac{3(1 - 3x^2) + 6x (3x + 4)}{(1 - 3x^2)^2}$ \pspace
+
+\sol The statement is \textit{true}. Recall the quotient rule: $\tfrac{d}{dx} \,\tfrac{f}{g}= \tfrac{f' g - g' f}{g^2}$. Here, we have $f(x)= 3x + 4$ (so $f'(x)= 3$) and $g(x)= 1 - 3x^2$ (so $g'(x)= -6x$. Therefore, we have\dots
+	\[
+	\dfrac{d}{dx} \left( \dfrac{3x + 4}{1 - 3x^2} \right)= \dfrac{3(1 - 3x^2) -  (-6x) (3x + 4)}{(1 - 3x^2)^2}= \dfrac{3(1 - 3x^2) + 6x (3x + 4)}{(1 - 3x^2)^2}
+	\] \par\vspace{1.3cm}
+
+
+
+% 10/12
+\checkin{10/12} If $f'(a) > 0$, then $f(x)$ is positive and increasing. \pspace
+
+\sol The statement is \textit{false}. It is true that if $f'(a) > 0$, then $f(x)$ is increasing at $x= a$ (but \textit{not} necessarily everywhere). One can see this from the tangent line. We know $f'(a)$ is the slope of the tangent line to $f(x)$ at $x= a$. If $f'(a) > 0$, the slope is positive, so the tangent line (and hence the function) is `sloped upwards.' However, this does \textit{not} mean that the function is positive. Functions can be negative and increasing. For instance, a function which has value $-10$ but then increases to $-9$ is increasing but in each case the function value is negative. This is like paying down a student loan---the amount is still negative, but less so after each payment. So, derivatives only give information about how a function's value is changing---not what the value is. \par\vspace{1.3cm}
+
+
+
+% 10/14
+\checkin{10/14} Suppose that $f(x)$ is a function that has only the critical value $x= 2$. If $f'(1.9)= -5$ and $f'(2.1)= 6$, then $f(2)$ is a local minima. \pspace
+
+\sol The statement is \textit{true}. Because $x= 2$ is the only critical value, we know $f'(x)$ is only zero or undefined at $x= 2$. Everywhere else, $f'(x)$ must be positive or negative. Because $f'(1.9)= -5 < 0$, we know $f'(x) < 0$ on $(-\infty, 2)$, so that $f(x)$ is decreasing on $(-\infty, 2)$. Because $f'(2.1)= 6 > 0$, we know $f'(x) > 0$ on $(2, \infty)$, so that $f(x)$ is increasing on $(2, \infty)$. But then $f(x)$ decreased up until $x= 2$, and then $f(x)$ increased. Therefore, $x= 2$ must be a local minimum for $f(x)$. We can also see this from a sign chart for $f'(x)$. \par
+	\[
+	\begin{tikzpicture}
+	\draw[line width=0.03cm,<->] (-3,0) -- (3,0);
+	\draw[line width=0.03cm] (0,-0.1) -- (0,0.1);
+	\node at (-0.12,-0.35) {$-2$};
+	\node at (-1.3,0.3) {$-$};
+	\node at (1.3,0.3) {$+$};
+	\node at (3.7,0) {$f'(x)$};
+	\draw[line width=0.02cm] (-0.3,0.6) -- (-0.1,0.3) -- (0.1,0.3) -- (0.3,0.6);
+	\end{tikzpicture}
+	\]
+
+
+
+% 10/19
+\checkin{10/19} If $x= 3$ is a critical value and $f''(3) > 0$, then $x= 3$ is a local maximum for $f(x)$. \pspace
+
+\sol The statement is \textit{false}. This is the second derivative test. However, the test is `backwards'. Let $x= a$ be a critical value. If $f''(a) > 0$, then $x= a$ is a local minimum because $f(x)$ `bends up' from the value at $x= a$. If $f''(a) < 0$, then $x= a$ is a local maximum because $f(x)$ `bends down' from the value at $x= a$. We can see this from a quick sketch from what is happening at $x= a$. \par
+	\[
+	\begin{tikzpicture}[domain=-1:1]
+	\draw[line width=0.03cm,<->] (-3,0) -- (3,0);
+	\draw[line width=0.03cm] (0,-0.1) -- (0,0.1);
+	\node at (-0.12,-0.35) {$-2$};
+	\node at (3.7,0) {$f''(x)$};
+	\draw[black,line width=0.03cm]   plot[smooth,domain= -0.3:0.3] (\x, {6*(\x)^2 + 0.2});
+	\end{tikzpicture}
+	\]
+
+
+
+
+
+
+
+
+
+
+
 
 
 

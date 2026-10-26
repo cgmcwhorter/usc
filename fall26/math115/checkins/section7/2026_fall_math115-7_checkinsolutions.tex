@@ -2,6 +2,7 @@
 \usepackage[lmargin=1in,rmargin=1in,bmargin=1in,tmargin=1in]{geometry}
 \usepackage{checkins}
 
+\usepackage{polynom}	% Use PolyLongDivision
 
 % -------------------
 % Content
@@ -52,40 +53,269 @@ In fact, every quadratic function with discriminant $-16$ has the form $ax^2 + b
 
 
 
-%% 08/31
-%\checkin{08/31} The domain and range of a polynomial of odd degree must be all real numbers. Therefore, every odd degree polynomial has a real root and must factor over the reals---even if not `nicely.' \pspace
-%
-%\sol The statement is \textit{true}. We know the domain of \textit{any} polynomial is all real numbers, $\mathbb{R}$. Because the `ends' of an odd degree polynomial point in opposite directions, we know the range of an odd degree polynomial must be all real numbers, i.e. $\mathbb{R}$. But then $0$ must be in the range of an odd degree polynomial, i.e. the polynomial must have a zero. By the Fundamental Theorem of Algebra, we know the polynomial factors as $a(x - r_1)(x - r_2) \cdots (x - r_{2n}) (x - r_{2n+1})$---at least over the complex numbers. As at least one of the roots is real, we know the polynomial must at least partially factor over the reals---even if not `nicely.' \par\vspace{1.3cm}
+% 08/31
+\checkin{08/31} The domain and range of a polynomial of odd degree must be all real numbers. Therefore, every odd degree polynomial has a real root and must factor over the reals---even if not `nicely.' \pspace
+
+\sol The statement is \textit{true}. We know the domain of \textit{any} polynomial is all real numbers, $\mathbb{R}$. Because the `ends' of an odd degree polynomial point in opposite directions, we know the range of an odd degree polynomial must be all real numbers, i.e. $\mathbb{R}$. But then $0$ must be in the range of an odd degree polynomial, i.e. the polynomial must have a zero. By the Fundamental Theorem of Algebra, we know the polynomial factors as $a(x - r_1)(x - r_2) \cdots (x - r_{2n}) (x - r_{2n+1})$---at least over the complex numbers. As at least one of the roots is real, we know the polynomial must at least partially factor over the reals---even if not `nicely.' \par\vspace{1.3cm}
 
 
 
-%% 09/01
-%\checkin{09/01} The rational function $f(x)= \dfrac{x(x + 4)}{x(x + 2)}$ has a hole at $(0, 2)$.
+% 09/01
+\checkin{09/01} The rational function $f(x)= \dfrac{x(x + 4)}{x(x + 2)}$ has a hole at $(0, 2)$. \pspace
+
+\sol The statement is \textit{true}. Recall that a rational function $\tfrac{p(x)}{q(x)}$ has a hole at $x= a$ if $a$ is not in the domain of $f(x)$ but is in the domain of the `reduced' $f(x)$. If we reduce $f(x)$, we have $\dfrac{\cancel{x}(x + 4)}{\cancel{x}(x + 2)}= \dfrac{x + 4}{x + 2}$. Observe $x= 0$ is not in the domain of $f(x)$ (because the denominator is 0 at $x= 0$), but $x= 0$ is in the domain of $\dfrac{x + 4}{x + 2}$ (because the denominator is not zero at $x= 0$). We have $\dfrac{x + 4}{x + 2} \,\bigg|_{x=0}= \dfrac{0 + 4}{0 + 2}= \dfrac{4}{2}= 2$. Therefore, $f(x)$ has a hole at $(0, 2)$. \par\vspace{1.3cm}
+
+
+
+% 09/02
+\checkin{09/02} The rational function $f(x)= \dfrac{(x + 1)(x - 3)}{(x - 3)(x + 2)}$ has domain $\mathbb{R} \setminus \{ -2 \}$. \pspace
+
+\sol The statement is \textit{false}. Yes, the rational function can be `simplified': $\dfrac{(x + 1) \cancel{(x - 3)}}{\cancel{(x - 3)}(x + 2)}= \dfrac{x + 1}{x + 2}$. However, this is no longer the same function as $f(x)$. To find the domain of a rational function, one must find where the `\textit{original}', unsimplified denominator is nonzero. So, we find where $(x - 3)(x + 2)$ is zero. If $(x - 3)(x + 2)= 0$, then $x - 3= 0$, i.e. $x= 3$, or $x + 2= 0$, i.e. $x= -2$. So, the domain is $\mathbb{R} \setminus \{ -2, 3 \}$. \par\vspace{1.3cm}
+
+
+
+% 09/03
+\checkin{09/03} One can long divide $x^2 + x - 1$ by $2x^2 + 6x + 3$. \pspace
+
+\sol The statement is \textit{true}. One can divide one polynomial by another (properly) if the degree of polynomial being divided has degree greater than or equal to the degree of the divisor polynomial. Here, they both have degree 2, so we can polynomial long divide. In fact, we have\dots
+	\[
+	\polylongdiv{x^2 + x - 1}{2x^2 + 6x + 3}
+	\]
+So, the quotient is $\tfrac{1}{2}$ and the remainder is $-2x - \tfrac{5}{2}$. Therefore, we have\dots
+	\[
+	\dfrac{x^2 + x - 1}{2x^2 + 6x + 3}= 1 + \dfrac{-2x - \tfrac{5}{2}}{2x^2 + 6x + 3}
+	\] \par\vspace{1.3cm}
+
+
+
+% 09/08
+\checkin{09/08} The rational function $\dfrac{x^2}{x^2 + 1}$ cannot be polynomial long divided. \pspace
+
+\sol The statement is \textit{false}. A partial fraction decomposition requires that the degree of the numerator is \textit{less} than that of the denominator. Here, the degree of the numerator is 2, which is equal to the degree of the denominator. So, the rational function can be polynomial long divided. We have\dots
+	\[
+	\polylongdiv{x^2}{x^2 + 1}
+	\]
+So, the quotient is 1 and the remainder is $-1$. Therefore, we have\dots
+	\[
+	\dfrac{x^2}{x^2 + 1}= 1 + \dfrac{-1}{x^2 + 1}
+	\]
+As $x^2 + 1$ does not factor, in fact, $\tfrac{-1}{x^2 + 1}$ is its own partial fraction decomposition. \par\vspace{1.3cm}
+
+
+
+% 09/09
+\checkin{09/09} All rational functions have a vertical asymptote at some $x$-value. \pspace
+
+\sol The statement is \textit{false}. We know that a vertical asymptote must occur at a value for which a rational function $\tfrac{p(x)}{q(x)}$ has a zero in the denominator, i.e. $q(x)= 0$. [Though, such a value need not necessarily be a vertical asymptote---it could be a hole.] So, to disprove the given statement, we need only find a rational function where the denominator is never 0. This is simple: $\tfrac{x + 3}{x^2 + 1}$. While the numerator can be 0 (at $x= -3$), the denominator is never 0 as the only solution(s) to $x^2 + 1= 0$ are $x= \pm \sqrt{-1}= \pm i$. \par\vspace{1.3cm}
+
+
+
+% 09/10
+\checkin{09/10} The partial fraction decomposition of $\dfrac{6x^2 - 4x + 3}{x^2(x - 1)}$ has the form $\dfrac{Ax + B}{x^2} + \dfrac{C}{x - 1}$. \pspace
+
+\sol The statement is \textit{false}. We know that linear terms get constants in the numerator while (irreducible) quadratic terms get linear terms in the numerator. But it is about the \textit{base} term. The term $x^2$ is a power of a linear term, i.e. $x^2= (x - 0)^2$. Therefore, its numerator in the decomposition has only linear terms. Furthermore, we must have each power from $1, 2, \ldots$ of the linear term appearing. As we have $x^2= (x - 0)^2$, we must also have $(x - 0)^1$ appearing in the decomposition. So, the correct decomposition is\dots
+	\[
+	\dfrac{6x^2 - 4x + 3}{x^2(x - 1)}= \dfrac{A}{x} + \dfrac{B}{x^2} + \dfrac{C}{x - 1}
+	\]
+Observe, this is what we obtain by performing algebra on the given decomposition: $\tfrac{Ax + B}{x^2}= \tfrac{Ax}{x^2} + \tfrac{B}{x^2}= \tfrac{A}{x} + \tfrac{B}{x^2}$. \par\vspace{1.3cm}
+
+
+
+% 09/14
+\checkin{09/14} The partial fraction decomposition of $\dfrac{x^2}{x^2 + 1}$ will have the form $\dfrac{Ax + B}{x^2 + 1}$. \pspace
+
+\sol The statement is \textit{false}. A partial fraction decomposition requires that the degree of the numerator is \textit{less} than that of the denominator. Here, the degree of the numerator is 2, which is equal to the degree of the denominator. So, one should polynomial long divide first. So, we have\dots
+	\[
+	\polylongdiv{x^2}{x^2 + 1}
+	\]
+So, the quotient is 1 and the remainder is $-1$. Therefore, we have\dots
+	\[
+	\dfrac{x^2}{x^2 + 1}= 1 + \dfrac{-1}{x^2 + 1}
+	\]
+As $x^2 + 1$ does not factor, in fact, $\tfrac{-1}{x^2 + 1}$ is its own partial fraction decomposition. \par\vspace{1.3cm}
+
+
+
+% 09/15
+\checkin{09/15} One can polynomial long divide $\dfrac{x^{10} - 4x^3 + x - 6}{x^3(x^2 + 3)^4}$. \pspace
+
+\sol The statement is \textit{false}. One can polynomial long divide a rational function $\tfrac{p(x)}{q(x)}$ if the degree of $p(x)$ is not less than the degree of $q(x)$. Here, we have $p(x)= x^{10} - 4x^3 + x - 6$, which has degree 10, and $q(x)= x^3(x^2 + 3)^4$, which has degree $3 + 2 \cdot 4= 3 + 8= 11$. Therefore, $\deg q(x) > \deg p(x)$, so that one cannot polynomial long divide here (at least not nontrivially). \par\vspace{1.3cm}
+
+
+
+% 09/22
+\checkin{09/22} The exponential function $f(x)= 2 \left( \dfrac{1}{3} \right)^{-x}$ is exponentially increasing. \pspace
+
+\sol The statement is \textit{true}. The function has the form $Ab^{cx}$, where $A= 2 > 0$, $b= \tfrac{1}{3}$ (so that $0 < b < 1$), and $c= -1 < 0$. Therefore, the function is exponentially increasing. We can see this with the `flipping behavior'. That is, $Ab^{cx}$ will `naturally' exponentially increase, unless the behavior has been flipped to decreasing. The behavior flips if $A < 0$, $0 < b < 1$, or $c < 0$. Here, we see that $A > 0$ (no flip), $0 < b < 1$ (one flip), and $c < 0$ (one flip), so that the function is exponentially increasing. Alternatively, we can see this with some algebra: 
+	\[
+	f(x)= 2 \left( \dfrac{1}{3} \right)^{-x}= 2 \left[ \left( \dfrac{1}{3} \right)^{-1} \right]^x= 2 (3^x)
+	\]
+which is clearly exponentially increasing. \par\vspace{1.3cm}
+
+
+
+% 09/23
+\checkin{09/23} If $f(x)$ is an exponential function that is positive with form $Ab^x$ and $f(1) < f(3)$, then it must be that $b > 1$. \pspace
+
+\sol The statement is \textit{true}. If $f(x)= Ab^x$, then $f(x) > 0$ (is positive) or $f(x) < 0$ (is negative) for all values of $x$, and this depends only on the value of $A$. If $A$ is positive, the former occurs, and if $A$ is negative, the latter occurs. Because the function is positive, we know that $A > 0$. We know also that an exponential function $f(x)= Ab^x$ is always increasing or always decreasing---depending only on the values of $A, b$. Because $A > 0$, we know that $f(x)$ is increasing if $b > 1$ and decreasing if $0 < b < 1$. We know that $f(1) < f(3)$, so that the value of $f(x)$ at $x= 1$ is less than the value at $x= 3$. But then the function must be increasing. But then it must be that $b > 1$. \par\vspace{1.3cm}
+
+
+
+% 09/24
+\checkin{09/24} Suppose $b > 0$ is a base which is \textit{not} perfect square. We know $\log_b(1)= 0$ and $4 \log_b(4)= \log_b(256)$. \pspace
+
+\sol The statement is \textit{true}. We know for any base $b > 0$, $\log_b(1)= 0$ (because $b^0= 1$) and $c \log_b(a)= \log_b(a^c)$. This has nothing to do with whether the base is a perfect square or not (or even an integer). We then know $\log_b(1)= 0$ and $4 \log_b(4)= \log_b(4^4)= \log_b(256)$. \par\vspace{1.3cm}
+
+
+
+% 09/28
+\checkin{09/28} $\ln(5)= \ln(2 + 3)= \ln 2 + \ln 3$ \pspace
+
+\sol The statement is \textit{false}. Logarithms do not distribute over addition/subtraction. That is, $\log_b(x \pm y) \neq \log_b(x) \pm \log_b(y)$. We can see this directly: $\ln 5 \approx 1.60944$ while $\ln 2 + \ln 3 \approx 1.79176$. \par\vspace{1.3cm}
+
+
+
+% 09/29
+\checkin{09/29} $\log_2(\pi)= \dfrac{\ln(\pi)}{\ln(2)}$ \pspace
+
+\sol The statement is \textit{true}. Recall the change-of-base formula: $\log_b(a)= \dfrac{\log_c(a)}{\log_c(b)}$. Applying this to the case where $\log_2 x$, i.e. the case where $b= 2$, and changing to base $c= e$ (so that $\log_c x= \ln x$), we have\dots
+	\[
+	\log_2(\pi)= \dfrac{\ln(\pi)}{\ln(2)}
+	\]
+This is often how logarithms in bases other than $e$, i.e. other than $\ln x$, are computed, in practice. \par\vspace{1.3cm}
+
+
+
+% 09/30
+\checkin{09/30} $\ln\left( \dfrac{1}{4} \right)= -\dfrac{2}{\log_2(e)}$ \pspace
+
+\sol The statement is \textit{true}. Recall the change-of-base formula: $\log_b(a)= \dfrac{\log_c(a)}{\log_c(b)}$. Applying this to the case where $\log_b x= \ln x$, i.e. the case where $b= e$, and changing to base $c= 2$, we have $\ln(a)= \dfrac{\log_2(a)}{\log_2(e)}$. Recall $\log_b(a^x)= x \log_b(a)$ and observe $\log_2(4)= 2$ (because $2^2= 4$). But then\dots
+	\[
+	\ln\left( \dfrac{1}{4} \right)= \dfrac{\log_2 \left( \tfrac{1}{4} \right)}{\log_2(e)}= \dfrac{\log_2 \left( 4^{-1} \right)}{\log_2(e)}= \dfrac{-\log_2 \left( 4 \right)}{\log_2(e)}= -\dfrac{2}{\log_2(e)}
+	\] \par\vspace{1.3cm}
+
+
+
+% 10/01
+\checkin{10/01} $\ln(1 + 2 + 3)= \ln 1 + \ln 2 + \ln 3$ \pspace
+
+\sol The statement is \textit{true}. This relies on two logarithm properties: $\ln(1)= 0$ and $\ln a + \ln b= \ln(ab)$. We have $\ln(1 + 2 + 3)= \ln(6)$ and $\ln 1 + \ln 2 + \ln 3= 0 + \ln(2 \cdot 3)= \ln(6)$. \par\vspace{1.3cm}
+
+
+
+% 10/05
+\checkin{10/05} If $\log_2(x + 1) + 10= 2$, then $x= -4$. \pspace
+
+\sol The statement is \textit{false}. Observe that if $x= -4$, then $\log_2 \big( -4 + 1)= \log_2(-3)$; however, $\log_b \boxed{\phantom{x}}$ is only defined if $\boxed{\phantom{x}} > 0$. So, $\log_2(-3)$ is undefined. Therefore, $x= -4$ cannot be a solution. Solving the equation properly, we have\dots
+	\[
+	\begin{gathered}
+	\log_2(x + 1) + 10= 2 \\[0.3cm]
+	\log_2(x + 1)= -8 \\[0.3cm]
+	2^{\log_2(x + 1)}= 2^{-8} \\[0.3cm]
+	x + 1= \dfrac{1}{256} \\[0.3cm]
+	x= -\dfrac{255}{256} \approx -0.996094
+	\end{gathered}
+	\] \par\vspace{1.3cm}
+
+
+
+% 10/06
+\checkin{10/06} The expression $\ln(-1)$ is undefined. \pspace
+
+\sol The statement is \textit{true}. Remember, $\log_b \boxed{\phantom{x}}$ is only defined if $\boxed{\phantom{x}} > 0$. The function $\ln x$ is merely $\log_e(x)$, where $e \approx 2.71828\ldots$. \par\vspace{1.3cm}
+
+
+
+% 10/07
+\checkin{10/07} The equation $\log_2(x^2)= 4$ has only the solution $x= 4$ because $x$ cannot be $-4$. \pspace
+
+\sol The statement is \textit{false}. It is true that $\log_b \boxed{\phantom{x}}$ is only defined if $\boxed{\phantom{x}} > 0$. However, $x < 0$ does not necessarily mean $\boxed{\phantom{x}} < 0$. Observe that if $x= -4$, we have $\log_2 \big( (-4)^2 \big)= \log_2(16)= 4$, so that $x= -4$ is a solution to the equation. We can also solve this directly:
+	\[
+	\begin{gathered}
+	\log_2(x^2)= 4 \\[0.3cm]
+	2^{\log_2(x^2)}= 2^4 \\[0.3cm]
+	x^2= 16 \\[0.3cm]
+	x= \pm \sqrt{16} \\[0.3cm]
+	x= \pm 4
+	\end{gathered}
+	\] 
+We can verify: $\log_2 \big( (-4)^2 \big)= \log_2(16)= 4$ and $\log_2 \big( 4^2 \big)= \log_2(16)= 4$. \par\vspace{1.3cm}
+
+
+
+% 10/08
+\checkin{10/08} $\dfrac{\ln(5)}{\ln(10)}= \ln\left( \dfrac{5}{10} \right)= \ln\left( \dfrac{1}{2} \right)= \ln(2^{-1})= -\ln 2$ \pspace
+
+\sol The statement is \textit{false}. We know logarithms turn division into subtraction, not the other way around. That is, $\log_b \left( \tfrac{x}{y} \right)= \log_b(x) - \log_b(y)$. Alternatively, logarithms turn subtraction into division, i.e. $\log_b(x) - \log_b(y)= \log_b \left( \tfrac{x}{y} \right)$. We can verify this is not the case directly: $\tfrac{\ln(5)}{\ln(10)} \approx 0.69897$ but $-\ln 2= -0.693147$. Even without a calculator, we can see that $\tfrac{\ln(5)}{\ln(10)} > 0$ because $5, 10 > 1$ (so that the logarithms will both be positive), but $\ln 2 > 0$ (because $2 > 1$), so that $-\ln 2 < 0$. But then the two expressions cannot be equal. \par\vspace{1.3cm}
+
+
+
+% 10/12
+\checkin{10/12} $w= \log_b(b^w)$ \pspace
+
+\sol The statement is \textit{true}. This is a property of logarithms: $\log_b(b^x)= x$. Recall, logarithms ($\log_b(x)$) ask the question, ``what power of $b$ yields $x$.'' If this power were $y$, then $b^y= x$. Well, what power of $b$ gives $b^x$? Clearly, $x$! But then, $\log_b(b^x)= x$. So, we can see this must be a property of logarithms. \par\vspace{1.3cm}
+
+
+
+% 10/13
+\checkin{10/13} If $3^x + 5^x = 12$, then $\ln(3^x + 5^x)= \ln 12$, so $x \ln(3 + 5)= \ln 12$. \pspace
+
+\sol The statement is \textit{false}. We know that $\log_b(a^x)= x \log_b a$. However, observe there is no addition/subtraction in this logarithm. Logarithms do not `distribute' over additional and subtraction. That is, $\log_b(a^x + c^x) \neq \log_b(a^x) + \log_b(c^x)$. Furthermore, one cannot `pull out' powers over addition/subtraction. So, while $a^x b^x= (ab)^x$, it is not true that $a^x + b^x= (a + b)^x$. If the given reasoning were true, then $x= \tfrac{\ln 12}{\ln(3 + 5)}= \tfrac{\ln 12}{\ln 8} \approx 1.19499$. However, $3^{1.19499} + 5^{1.19499} \approx 10.5599 \neq 12$. Approximating a true solution to this equation, we can find $x \approx 1.28425$. \par\vspace{1.3cm}
+
+
+
+% 10/20
+\checkin{10/20} The length of the arc between angle $0^\circ$ and $30^\circ$ on a circle of radius 4 is $4 \cdot 30= 120$~units. \pspace
+
+\sol The statement is \textit{false}. We know the length of the arc on a circle of radius $r$ subtended by an angle of $\theta$ is given by $s= r\theta$; however, $\theta$ \textit{must} be measured in radians. We know that an angle of $30^\circ - 0^\circ= 30^\circ$ in radians is $30^\circ \cdot \tfrac{\pi}{180}= \tfrac{\pi}{6}$. Therefore, the arclength is $s= r\theta= 4 \cdot \tfrac{\pi}{6}= \tfrac{2\pi}{3} \approx 2.0944$. \par\vspace{1.3cm}
+
+
+
+% 10/21
+\checkin{10/21} The angles $-\tfrac{\pi}{4}$~radians and $315^\circ$ are coterminal. \pspace
+
+\sol The statement is \textit{true}. Plotting both these angles results in the same diagram. \par
+	\[
+	\begin{tikzpicture}[scale=1.2]
+	\draw[line width=0.03cm,<->] (-1,0) -- (1,0);
+	\draw[line width=0.03cm,<->] (0,-1) -- (0,1);
+	\draw[line width=0.03cm,red] (0,0) -- (1/1.414,-1/1.414);
+	\end{tikzpicture}
+	\]
+
+We can see this algebraically as well. Observe that $-\tfrac{\pi}{4}$ is $45^\circ$ `below' the $+x$-axis. Furthermore, the angle $315^\circ$ is also $45^\circ$ from `arriving' at $+x$-axis. So, these angles must be coterminal. \par\vspace{1.3cm}
+
+
+
+% 10/22
+\checkin{10/22} If $180^\circ < \theta < 270^\circ$, then $\sin \theta= -\sin(\theta - 180^\circ)$. \pspace
+
+\sol The statement is \textit{true}. We know that the value of a trigonometric function is, up to the sign of the value, the same as the trigonometric function evaluated at a reference angle. If $180^\circ < \theta < 270^\circ$, we know that the reference angle is $\theta - 180^\circ$. For instance, if $\theta= 210^\circ$, then $\theta$ is only $30^\circ$ from the $-x$-axis. But $210^\circ - 180^\circ= 30^\circ$. So, $\sin \theta$ and $\sin(\theta - 180^\circ)$ have the `same value', but not necessarily the same sign. We know $\theta$ is in Quadrant~III because $180^\circ < \theta < 270^\circ$, and $\sin \theta$ is negative in Quadrant~III. Therefore, $\sin \theta= -\sin(\theta - 180^\circ)$. \par\vspace{1.3cm}
 
 
 
 
 
-%% 09/02
-%\checkin{09/02} The rational function $f(x)= \dfrac{(x + 1)(x - 3)}{(x - 3)(x + 2)}$ has domain $\mathbb{R} \setminus \{ -2 \}$.
 
 
 
-%% 09/03
-%\checkin{09/03} One can long divide $x^2 + x - 1$ by $2x^2 + 6x + 3$.
 
 
-%8
-%The rational function $\dfrac{x^2}{x^2 + 1}$ cannot be polynomial long divided. 
 
-%9
-%All rational functions have a vertical asymptote at some $x$-value
 
-% 10
-%The partial fraction decomposition of $\dfrac{6x^2 - 4x + 3}{x^2(x - 1)}$ has the form $\dfrac{Ax + B}{x^2} + \dfrac{C}{x - 1}$.
 
-% 14
-%%The partial fraction decomposition of $\dfrac{x^2}{x^2 + 1}$ will have the form $\dfrac{Ax + B}{x^2 + 1}$.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
