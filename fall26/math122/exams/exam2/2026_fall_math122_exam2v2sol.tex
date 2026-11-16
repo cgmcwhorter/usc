@@ -1,0 +1,449 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 122: Exam 2}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{10/21/2024}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{false} % Student: True; Instructor: False
+
+\definecolor{darkred}{rgb}{0.8,0.0,0.0} % Dark Red
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+% Instruction Page
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.$_2$} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[10] Showing any necessary work, compute the following derivatives. You \textit{do not} need to simplify your answer. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% a
+\item $\dfrac{d}{dx} \, \left[ 6 \left( x^3 - x \right)^{12} \right]$ \vfill
+	\[
+	\psol{\dfrac{d}{dx} \, \left[ 6 \left( x^3 - x \right)^{12} \right]= 12 \cdot 6(x^3 - x)^{11} \cdot (3x^2 - 1)= \boxed{72(x^3 - x)^{11} \cdot (3x^2 - 1)}}
+	\] \vfill
+
+% b
+\item $\dfrac{d}{dx} \, \big( x^5 \, 3^x \big)$ \vfill
+	\[
+	\psol{\dfrac{d}{dx} \, \big( x^5 \, 3^x \big)= \boxed{5x^4 \cdot 3^x + 3^x \ln 3 \cdot x^5}}
+	\] \vfill
+
+% c
+\item $\dfrac{d}{dx} \, \left( \dfrac{\log_5(x)}{2x - 1} \right)$ \vfill
+	\[
+	\psol{\dfrac{d}{dx} \, \left( \dfrac{\log_5(x)}{2x - 1} \right)= \boxed{\dfrac{(2x - 1) \cdot \dfrac{1}{x \ln 5}  - 2 \cdot (\log_5 x)}{(2x - 1)^2}}}
+	\] \vfill
+\end{enumerate}
+
+
+
+% Question 2
+\newpage
+\question[10] Showing any necessary work, compute the following derivatives. You \textit{do not} need to simplify your answer. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% a
+\item $\dfrac{d}{dx} \, \left( \dfrac{1}{x^3} + \sqrt[3]{x^5} - \pi^3 \right)$ \vfill
+	\[
+	\psol{\dfrac{d}{dx} \, \left( \dfrac{1}{x^3} + \sqrt[3]{x^5} - \pi^3 \right)= \dfrac{d}{dx} \, \left( x^{-3} + x^{5/3} - \pi^3 \right)= -3 x^{-4} + \tfrac{5}{3}\, x^{2/3} - 0= \boxed{\dfrac{-3}{x^4} + \tfrac{5}{3}\, x^{2/3}}}
+	\] \vfill
+
+% b
+\item $\dfrac{d}{dx} \, \big( e^{-x} \ln(1 - 4x) \big)$ \vfill
+	\[
+	\psol{\dfrac{d}{dx} \, \big( e^{-x} \ln(1 - 4x) \big)= \boxed{\left( e^{-x} \cdot -1 \right) \cdot \ln(1 - 4x) + \left( \dfrac{1}{1 - 4x} \cdot -4 \right) \cdot e^{-x}}}
+	\] \vfill
+
+% c
+\item $\dfrac{d}{dx} \, \left( \dfrac{\sqrt{x} \, 3^x}{5x^5 - 2x} \right)$ \vfill
+	\[
+	\psol{\dfrac{d}{dx} \, \left( \dfrac{\sqrt{x} \, 3^x}{5x^5 - 2x} \right)= \boxed{\dfrac{(5x^5 - 2x) \cdot \left( \dfrac{1}{2 \sqrt{x}} \cdot 3^x + 3^x \ln 3 \cdot \sqrt{x} \right) - (25x^4 - 2) \cdot \left( \sqrt{x}\, 3^x \right)}{(5x^5 - 2x)^2}}}
+	\] \vfill
+\end{enumerate}
+
+
+
+% Question 3
+\newpage
+\question[10] Below is the graph of a \textit{function}, $f(x)$.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1.3,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -10.5, xmax=10.5,
+	ymin= -10.5, ymax=10.5,
+	xtick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	ytick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	minor tick = {-10,-9,...,10},
+	]
+	\node at (7.5,-5) {\LARGE $f(x)$};
+	\addplot[line width= 0.02cm,samples=150,domain= -8:10] ({x},{-(1/20*(x + 5.4)*x*(x - 8))});
+	\vsol{\draw[draw=none,fill=blue] (-3,-3.96) circle (0.3);} % f(-3)
+	\vsol{\draw[line width=0.03cm,blue] (-4.5,-3.96) -- (-1.5,-3.96);} % f'(-3)
+	\vsol{\draw[line width=0.03cm,blue,->] (-3,-3.96) -- (-3,-3);} % f''(-3)
+
+	\vsol{\draw[line width=0.03cm,blue] (0,-0.03) -- (2,4.51);} % f'(1)
+
+	\vsol{\draw[draw=none,fill=blue] (6,6.84) circle (0.3);} % f(6)
+	\vsol{\draw[line width=0.03cm,blue] (5,8.52) -- (7,5.16);} % f'(6)
+	\vsol{\draw[line width=0.03cm,blue,->] (6,6.84) -- (6,5.5);} % f''(6)
+			
+	\vsol{\draw[draw=none,fill=red] (0.867, 1.937) circle (0.3);} % Inflection
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \par
+Based on this graph, answer the following:
+	\begin{enumerate}[(a)]
+	% a
+	\item Determine whether the following are positive ($> 0$), negative ($< 0$), or zero ($=0$). \par\vspace{1cm}
+		\begin{3enumeratei}
+		% a
+		\hitem \;\;$f(-3)$ \usol{0.6cm}{$<$} $0$ & \hitem \;\;$f'(-3)$ \usol{0.6cm}{$=$} $0$ & \hitem $f''(-3)$ \usol{0.6cm}{$>$} $0$ \\[2cm]
+		% b
+		\hitem \;$f(1)$ \usol{0.6cm}{$>$} $0$ & \hitem \;\;\;$f'(1)$ \usol{0.6cm}{$>$} $0$ & \hitem $f''(1)$ \usol{0.6cm}{$=$} $0$ \\[2cm]
+		% c
+		\hitem $f(6)$ \usol{0.6cm}{$>$} $0$ & \hitem $f'(6)$ \usol{0.6cm}{$<$} $0$ & \hitem $f''(6)$ \usol{0.6cm}{$<$} $0$ \\
+		\end{3enumeratei} \par\vspace{1cm}
+	
+	% b
+	\item Identify any points of inflection on $f(x)$. \par\vspace{1cm}
+	
+	\psol{\itshape The only point of inflection on $f(x)$ is $(0.867, 1.937)$, sketched on the graph in red.}
+	\end{enumerate}
+
+
+
+% Question 4
+\newpage
+\question[20] Below is the graph of a \textit{derivative} of a function $f(x)$, i.e. the graph of $f'(x)$.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1.1,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -10.5, xmax=10.5,
+	ymin= -10.5, ymax=10.5,
+	xtick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	ytick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	minor tick = {-10,-9,...,10},
+	]
+	\node at (5.7,4) {\LARGE $f'(x)$};
+	\addplot[line width= 0.02cm,samples=150,domain= -10:10] ({x},{-(1/15.4*x^2*(x + 4)*(x - 4))});
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\]
+Based on this graph, answer the following:
+	\begin{enumerate}[(a)]
+	% a
+	\item Determine the interval(s) where $f(x)$ is increasing.
+	
+		\[ \psol{\boxed{(-4, 0) \cup (0, 4)}} \] \par\vspace{0.3cm}\vfill
+	
+	% b
+	\item Determine the interval(s) where $f(x)$ is decreasing.
+		
+		\[ \psol{\boxed{(-\infty, -4) \cup (4, \infty)}} \] \par\vspace{0.3cm}\vfill
+	
+	% c
+	\item Determine the interval(s) where $f(x)$ is concave up.
+	
+		\[ \psol{\boxed{(-\infty,-3) \cup (0, 3)}} \] \par\vspace{0.3cm}\vfill
+	
+	% d
+	\item Determine the interval(s) where $f(x)$ is concave down.
+	
+		\[ \psol{\boxed{(-3, 0) \cup (3, \infty)}} \] \par\vspace{0.3cm}\vfill
+	
+	% e
+	\item Determine the $x$-coordinate of any points of inflection for $f(x)$.
+	
+		\[ \psol{\boxed{x= -3, \;\; 0, \;\; 3}} \] \par\vspace{0.3cm}\vfill
+	
+	% f
+	\item Find and classify any extrema for $f(x)$. \par\vspace{0.3cm}
+	
+	\phantom{.} \hfill \begin{tikzpicture}[scale=0.75]
+	\vsol{\draw[line width=0.03cm,<->] (-3,0) -- (3,0);}
+	\vsol{\draw[line width=0.02cm] (-1.5,-0.2) -- (-1.5,0.2);}
+	\vsol{\draw[line width=0.02cm] (0,-0.2) -- (0,0.2);}
+	\vsol{\draw[line width=0.02cm] (1.5,-0.2) -- (1.5,0.2);}
+	\vsol{\node at (3.3,0) {$f'$};}
+	\vsol{\node at (-1.6,-0.5) {$-4$};}
+	\vsol{\node at (-0.1,-0.5) {$0$};}
+	\vsol{\node at (1.5,-0.5) {$4$};}
+	
+	\vsol{\node at (-2.2,0.3) {$+$};}
+	\vsol{\node at (-0.8,0.3) {$-$};}
+	\vsol{\node at (0.8,0.3) {$-$};}
+	\vsol{\node at (2.2,0.3) {$+$};}
+	
+	\vsol{\draw[line width=0.02cm] (-1.7,1) -- (-1.6,0.6) -- (-1.4,0.6) -- (-1.3,1);}
+	\vsol{\draw[line width=0.02cm] (-0.2,0.2) -- (-0.1,0.6) -- (0.1,0.6) -- (0.2,1);}
+	\vsol{\draw[line width=0.02cm] (1.3,0.6) -- (1.4,1) -- (1.6,1) -- (1.7,0.6);}
+	
+	\draw[line width=0.02cm,white] (-2,-0.8) -- (2,-0.8);
+	\end{tikzpicture} \hfill \phantom{.}
+	
+	\[ \psol{\boxed{x= -4\;\; \text{\itshape local min} \qquad \psol{\text{\itshape \&}} \qquad x= 4\;\; \text{\itshape local max}}} \]
+	\end{enumerate}
+
+
+
+% Question 5
+\newpage
+\question[10] Suppose the cost function for producing $q$ items of a certain product is $C(q)= 0.4q^2 + 142.9q + 41000$. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% a
+\item Determine the fixed costs. \par\vspace{0.3cm}
+
+\psol{\itshape These are the costs regardless of the level of production. But then the fixed costs will be the costs when one produces nothing, i.e. $C(0)$. We have\dots}
+	\[
+	\psol{C(0)= 0.4(0^2) + 142.9(0) + 41000= 0 + 0 + 41000= \boxed{\$41,\!000}}
+	\]
+\psol{\itshape Therefore, the fixed costs are \$41,000.} \vfill
+
+% b
+\item Determine the marginal cost at a production level of 300~items. \par\vspace{0.3cm}
+
+\psol{\itshape We know the marginal cost at a production level of $q$ is $C'(q)$. So, the marginal cost at a production level of $q= 300$ items is $C'(300)$. We have\dots}
+	\[
+	\begin{aligned}
+	\psol{C'(q)}&\psol{= 0.8q + 142.9} \\[0.3cm]
+	\psol{C'(200)}&\psol{= 0.8(300) + 142.9= \boxed{\$382.90/\text{item}}}
+	\end{aligned}
+	\]
+\psol{\itshape Therefore, the marginal cost at a production level of 300~items is \$382.90/item. That is, each additional item produced at a production level of 300~items should result in approximately \$382.90 more in cost.} \vfill
+
+% c
+\item What is the average cost of producing 300~items? \par\vspace{0.3cm}
+
+\psol{\itshape We know the average cost of production would be the cost divided by the number of items, i.e. $\tfrac{C(q)}{q}$. Therefore, the average cost of producing 200~items is $\tfrac{C(200)}{200}$. We have\dots}
+	\[
+	\begin{aligned}
+	\psol{C(200)}&\psol{= 0.4(300^2) + 142.9(300) + 41000= 36000 + 42870 + 41000= \$119,\!870} \\[0.3cm]
+	&\psol{\text{Average Cost}= \dfrac{C(300)}{300}= \dfrac{119870}{300}= \boxed{\$399.57\text{/item}}}
+	\end{aligned}
+	\]
+\psol{\itshape Therefore, the average cost per item at a production level of 300~items is \$399.57 per item.} \vfill
+\end{enumerate}
+
+
+
+% Question 6
+\newpage
+\question Showing all your work, answer the following: \par\vspace{0.3cm}
+
+\begin{parts}
+% a
+\part[6] Find the tangent line to $f(x)= x^3 - 4x + 2$ at $x= -3$ in point-slope form. \par\vspace{0.3cm}
+
+\psol{\itshape We know a line (tangent line or otherwise) is given by (in point-slope form) $y= y_0+ m (x - x_0)$, where $(x_0, y_0)$ is a point and $m$ is the slope. We know the point will be $\big(-3, f(-3) \big)$ and that the slope will be given by the derivative, i.e. $m= f'(2)$. We have\dots}
+	\[
+	\begin{aligned}
+	\psol{f(-3)}&\psol{= (-3)^3 - 4(-3) + 2= -27 + 12 + 2= -13} \\[0.5cm]
+	\psol{f'(x)}&\psol{= 3x^2 - 4} \\[0.3cm]
+	\psol{f'(-3)}&= \psol{3(-3)^2) - 4= 3(9) - 4= 27 - 4= 23}
+	\end{aligned}
+	\] \par\vspace{0.3cm}
+\psol{\itshape Therefore, the tangent line is\dots}
+	\[
+	\psol{y= -13 + 23 \big(x - (-3) \big)= \boxed{-13 + 23(x + 3)}}
+	\] \vfill
+
+% b
+\part[4] The tangent line to a function $f(x)$ at $x= 5$ is $y= -3.5x + 4.9$. What are $f(5)$ and $f'(5)$? \par\vspace{0.3cm}
+
+\psol{\itshape We know the tangent line to a function pass through the graph of the function at that point. That is, if $y(x)$ is the tangent line to $f(x)$ at $x= 5$, then $f(5)= y(5)$. But then\dots}
+	\[
+	\psol{f(5)= y(5)= -3.5(5) + 4.9= -17.5 + 4.9= -12.6 \Longrightarrow \boxed{f(5)= -12.6}}
+	\]
+\psol{\itshape We know the derivative of a function at some $x$-value is the slope of the tangent line there. Therefore, we know that $f'(5)$ is the slope of $y= -3.5x + 4.9$. Therefore, \dots}
+	\[
+	\psol{\boxed{f'(5)= -3.5}}
+	\] \vfill
+\end{parts}
+
+
+
+% Question 7
+\newpage
+\question[10] Recall the definition of the derivative:
+	\[
+	f'(x) \approx \dfrac{f(x + h) - f(x)}{h}
+	\]
+Use the definition of the derivative with $h= 0.003$ to estimate the derivative of $f(x)= x \ln(2x + 1)$ at $x= 5$. {\itshape While you may check your answer using derivative rules, no credit will be given for computing this exactly using derivative rules. You should maintain at least 5 decimal digits at all times.} \par\vspace{1cm}
+
+\psol{\itshape We know $x= 5$ and $h= 0.003$. So, we know $x + h= 5 + 0.003= 5.003$. So, we need to compute\dots}
+	\[
+	\psol{\dfrac{f(5.003) - f(5)}{0.003}}
+	\]
+\psol{\itshape We merely need to compute these pieces.} \par\vspace{0.3cm}
+	\[
+	\begin{aligned}
+	\psol{f(5.003)}&\psol{= 5.003 \ln( 2 \cdot 5.003 + 1)= 5.003 \ln(11.006)= 5.003 (2.39844057864)= 11.9993982149} \\[0.3cm]
+	\psol{f(5)}&\psol{= 5 \ln(2 \cdot 5 + 1)= 5 \ln(11)= 5(2.397895272798)= 11.9894763640}
+	\end{aligned}
+	\]
+\psol{\itshape So, we have\dots} \par\vspace{0.3cm}
+	\[
+	\psol{f'(5) \approx \dfrac{f(5.003) - f(5)}{0.003}= \dfrac{11.9993982149 - 11.9894763640}{0.003}= \dfrac{0.0099218509}{0.003}= 3.30728}
+	\] \par\vspace{0.3cm}
+\psol{Therefore, we have\dots}
+	\[
+	\psol{\boxed{f'(5) \approx 3.30728}}
+	\] \par\vspace{0.3cm}
+\psol{\itshape We can compare this to the exact value to see if this is plausible. We have\dots}
+	\[
+	\begin{aligned}
+	\psol{f'(x)}&\psol{= 1 \cdot \ln(2x + 1) + \left( \dfrac{1}{2x + 1} \cdot 2 \right) \cdot x= \ln(2x + 1) + \dfrac{2x}{2x + 1}} \\[0.3cm]
+	\psol{f'(5)}&\psol{= \ln(11) + \dfrac{10}{11} \approx 3.30699}
+	\end{aligned}
+	\] \par\vspace{0.3cm}
+\psol{\itshape This is only a 0.009\% error!}
+
+
+
+% Question 8
+\newpage
+\question[10] A department store manager wants to build a 900~square foot rectangular enclosure on the store's parking lot in order to display some equipment. Three sides of the enclosure will be built of red wood fencing, at a cost of \$25 per running foot. The remaining side will be built of cement blocks, at a cost of \$47 per running foot. What dimensions will minimize the total cost of the building materials? \par\vspace{0.7cm}
+
+\vsol{%
+	\[
+	\begin{tikzpicture}
+	\node at (0,0.4) {$c$};
+	\draw[draw=none,fill=gray] (-2,0) -- (2,0) -- (2,0.2) -- (-2,0.2) -- (-2,0);
+	\node at (2.4,-0.5) {$f$};
+	\draw[line width= 0.1cm,color=darkred] (-1.95,0) -- (-1.95,-1) -- (1.95,-1) -- (1.95,0);
+	\end{tikzpicture}
+	\] \par\vspace{0.3cm}
+}
+\psol{\itshape The cost to produce $c$~ft of cement wall is $33c$. The cost to $f$~ft of red wood fence is $11f$. Therefore, looking at the picture above, the total cost, $C$, to make the enclosure is\dots}
+	\[
+	\psol{C= 47c + 25f + 25c + 25f= 72c + 50f}
+	\]
+\psol{\itshape We know the area of the enclosure is $A= \ell w$. So, the area is $A= c f$. But we know the area should be 800~square feet. So, $900= cf$. But then $c= \tfrac{900}{f}$. But then the cost is given by\dots}
+	\[
+	\psol{C= 72c + 50f= 72 \cdot \dfrac{900}{f} + 50f= \dfrac{64800}{f} + 50f}
+	\]
+\psol{\itshape We now minimize this cost using the derivative: $C'(f)= -\dfrac{64800}{f^2} + 50$. We now find the critical values.}
+	\[
+	\begin{gathered}
+	\psol{C'(f)= 0} \\
+	\psol{-\dfrac{64800}{f^2} + 50= 0} \\
+	\psol{\dfrac{64800}{f^2}= 50} \\
+	\psol{50f^2= 64800} \\
+	\psol{f^2= 1296} \\
+	\psol{f= \pm \sqrt{1296}} \\
+	\psol{f= 36}
+	\end{gathered}
+	\]
+\psol{\itshape But then $c= \tfrac{900}{40}= 25$. We can confirm that this minimizes the cost with the first derivative test:}
+\vsol{%
+	\[
+	\begin{tikzpicture}[scale=0.75]
+	\vsol{\draw[line width=0.03cm,<->] (-2,0) -- (2,0);}
+	\vsol{\draw[line width=0.02cm] (0,-0.2) -- (0,0.2);}
+	\vsol{\node at (2.5,0) {$C'$};}
+
+	\vsol{\node at (-0.1,-0.5) {$36$};}
+	
+	\vsol{\node at (-1,0.3) {$-$};}
+	\vsol{\node at (1,0.3) {$+$};}
+	
+	\vsol{\draw[line width=0.02cm] (-0.2,1) -- (-0.1,0.6) -- (0.1,0.6) -- (0.2,1);}
+	\end{tikzpicture}
+	\]
+}
+\psol{\itshape Alternatively, we can use the second derivative test: $C''(q)= \tfrac{129600}{f^3}$ and $C''(36)= \tfrac{25}{9} > 0$. Therefore, the optimal dimensions are\dots} \par\vspace{0.3cm}
+	\[
+	\psol{\boxed{25 \,\text{\itshape ft} \times 36 \,\text{\itshape ft}}}
+	\]
+
+
+
+% Question 9
+\newpage
+\question[10] Suppose that $P(t)$ is the profit (in thousands of dollars) for a company $t$ years after 2020.
+
+\begin{enumerate}[(a)]
+% a
+\item State the meaning of $P(3)= 105.2$ in a complete English sentence. Be sure to include units. \par\vspace{0.3cm}
+
+\psol{\itshape We know that $t= 3$~years after 2020, i.e. $2023$. We also know $P(3)= 105.2$~thousand dollar, i.e. $105.2 \cdot 1000= \$105,\!200$. Therefore, $P(3)= 105.2$ means\dots}
+	\[
+	\psol{\boxed{\text{\itshape The profit in 2023 was \$105,200.}}}
+	\] \vfill
+
+% b
+\item State the meaning of $P'(3)= -11.9$ in a complete English sentence. Be sure to include units. \par\vspace{0.3cm}
+
+\psol{\itshape We know that $t= 3$~years after 2020, i.e. $2023$. We also know $P'(3)= -11.9$~thousand dollars per year, i.e. the amount is decreasing by $11.9 \cdot 1000= \$11,\!900$ per year. Therefore, $P'(3)= -11.9$ means\dots}
+	\[
+	\psol{\boxed{\text{\itshape The profit in 2023 was decreasing by \$11,900 per year.}}}
+	\] \vfill
+
+% c
+\item Express the following in an equivalent mathematical equation using $P(t)$: the profit in $2024$ was $\$120,500$. \par\vspace{0.3cm}
+
+\psol{\itshape We know $2022$ was $4$ years after $2020$, i.e. $t= 4$. We know $\$120,500$ is $120.5$~thousand dollars. But then we have\dots}
+	\[
+	\psol{\boxed{P(4)= 120.5}}
+	\] \vfill
+
+% d
+\item Express the following in an equivalent mathematical equation using $P(t)$: profits in $2024$ were decreasing at a rate of $\$6,200$ per year. \par\vspace{0.3cm}
+
+\psol{\itshape We know $2024$ was $4$ years after $2020$, i.e. $t= 4$. We know $\$6,200$ is $6.2$~thousand dollars. As the amount is decreasing, we know the rate is negative. Therefore, we have\dots}
+	\[
+	\psol{\boxed{P'(4)= -6.2}}
+	\] \vfill
+
+% e
+\item Express the following in an equivalent mathematical equation using $P(t)$: the company made $29$~thousand more in profit $2026$ than it did in $2021$. \par\vspace{0.3cm}
+
+\psol{\itshape We know the profit made in $2026$, i.e. $t= 6$~years after $2020$, is $P(7)$. The profit in $2021$, i.e. $t= 1$~years after $2020$ is $P(1)$. We know if we add $29$~thousand dollars to the profit in $2021$, we get the profit in $2026$. But then\dots}
+	\[
+	\psol{\boxed{P(6)= P(1) + 29}}
+	\] \vfill
+\end{enumerate}
+
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

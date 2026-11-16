@@ -1,0 +1,292 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 142: Exam 2}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{10/27/2026}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{false} % Student: True; Instructor: False
+
+\usepackage{cancel}		% Use Cancel
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your\textsubscript{\textsubscript{2}} work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.
+} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[12] Determine whether the series given below converges or diverges. Be sure to show all your work and to fully justify any series test used.
+	\[
+	\sum_{n=0}^\infty \dfrac{3^{2n}}{5^{n + 1}}
+	\] \par\vspace{0.2cm}
+
+\vsol{\itshape Observe that\dots
+	\[
+	\sum_{n=0}^\infty \dfrac{3^{2n}}{5^{n + 1}}= \sum_{n=0}^\infty \dfrac{(3^2)^n}{5^n 5^1}= \sum_{n=0}^\infty \dfrac{1}{5} \cdot \dfrac{9^n}{5^n}= \sum_{n=0}^\infty \dfrac{1}{5} \left( \dfrac{9}{5} \right)^n
+	\]
+This series is geometric with $r= \tfrac{9}{5}$. Because $|r|= \tfrac{9}{5} \geq 1$, the series diverges by the Geometric Series Test. 
+
+\vfill {\hfill \bfseries OR \hfill } \vfill
+
+Using the Ratio Test,
+	\[
+	\lim_{n \to \infty} \left| \dfrac{\;\;\dfrac{3^{2(n+1)}}{5^{(n+1) + 1}}\;\;}{\dfrac{3^{2n}}{5^{n+1}}} \right|= \lim_{n \to \infty} \dfrac{3^{2n + 2}}{5^{n+2}} \cdot \dfrac{5^{n+1}}{3^{2n}}= \lim_{n \to \infty} \dfrac{3^{2n} \cdot 3^2}{3^{2n}} \cdot \dfrac{5^n \cdot 5}{5^n \cdot 5^2}= \lim_{n \to \infty} \dfrac{\cancel{3^{2n}} \cdot 3^2}{\cancel{3^{2n}}} \cdot \dfrac{\cancel{5^n} \cdot \cancel{5}}{\cancel{5^n} \cdot 5^{\cancel{2}}}= \dfrac{9}{5} > 1
+	\]
+Because $\tfrac{9}{5} > 1$, the series diverges by the Ratio Test. 
+
+\vfill {\hfill \bfseries OR \hfill } \vfill
+
+Using the Root Test,\dots
+	\[
+	\lim_{n \to \infty} \left| \dfrac{3^{2n}}{5^{n+1}} \right|^{1/n} = \lim_{n \to \infty} \dfrac{3^{(2n)/n}}{5^{(n+1)/n}}= \lim_{n \to \infty} \dfrac{3^2}{5^{1 + \tfrac{1}{n}}}= \dfrac{3^2}{5^{1 + 0}}= \dfrac{9}{5} > 1
+	\]
+Because $\tfrac{8}{7} > 1$, the series diverges by the Root Test. 
+
+\vfill {\hfill \bfseries OR \hfill } \vfill
+
+We have\dots
+	\[
+	\lim_{n \to \infty} \dfrac{3^{2n}}{5^{n + 1}}= \lim_{n \to \infty} \dfrac{(3^2)^n}{5^n 5^1}= \lim_{n \to \infty} \dfrac{1}{5} \left( \dfrac{9}{5} \right)^n= \infty \neq 0
+	\]
+Therefore, the series diverges by the Divergence Test.}
+
+
+
+% Question 2
+\newpage
+\question[12] Determine whether the series given below converges or diverges. Be sure to show all your work and to fully justify any series test used.
+	\[
+	\sum_{n=1}^\infty \dfrac{4n^2}{(n - 1)!}
+	\] \pspace
+
+\vsol{\itshape We use the Root Test:
+	\[
+	\begin{aligned}
+	\lim_{n \to \infty} \left| \dfrac{\;\;\dfrac{4(n + 1)^2}{\big((n + 1) - 1)!}\;\;}{\dfrac{4n^2}{(n - 1)!}} \right|&= \lim_{n \to \infty} \dfrac{4(n + 1)^2}{n!} \cdot \dfrac{(n - 1)!}{4n^2} \\[0.3cm]
+	&= \lim_{n \to \infty} \dfrac{4(n + 1)^2}{4n^2} \cdot \dfrac{(n - 1)!}{n!} \\[0.3cm]
+	&= \lim_{n \to \infty} \left( \dfrac{n + 1}{n} \right)^2 \cdot \dfrac{(n - 1)!}{n(n - 1)!} \\[0.3cm]
+	&= \lim_{n \to \infty} \left(1 + \tfrac{1}{n} \right)^2 \cdot \dfrac{1}{n} \\[0.3cm]
+	&= (1 + 0)^2 \cdot 0 \\[0.3cm]
+	&= 0 < 1
+	\end{aligned}
+	\]
+Because $0 < 1$, the series converges absolutely by the Ratio Test.}
+
+
+
+% Question 3
+\newpage
+\question Consider the following infinite series: $\ds\sum_{n=1}^\infty \dfrac{1}{e^{3n}}$
+
+\begin{parts}
+% (a)
+\part[6] Use the Integral Test to show that the series \textit{converges}. Be sure to fully justify the test and formally write up the necessary improper integral. \par\vspace{1cm}
+
+\psol{\itshape Let $f(x)= \dfrac{1}{e^{3x}}= e^{-3x}$. Observe that this function is positive (as $e^x > 0$ for all $x$), continuous (as $-3x$ and $e^x$ are continuous, their composition is continuous, and $e^{3x} \neq 0$ for all $x$ so the quotient $f(x)= \tfrac{1}{e^{3x}}$ is continuous), and decreasing (because $f'(x)= -3 e^{-3x} < 0$). Therefore, the Integral Test applies. We have\dots}
+	\[
+	\begin{aligned}
+	\psol{\int_1^\infty e^{-3x} \;dx} &\psol{:= \lim_{b \to \infty} \int_1^b e^{-3x} \;dx} \\[0.3cm]
+	&\psol{= \lim_{b \to \infty} -\tfrac{1}{3} e^{-3x} \bigg|_1^b} \\[0.3cm]
+	&\psol{= \lim_{b \to \infty} e^{-3b} - \left(-\tfrac{1}{3} e^{-3} \right)} \\[0.3cm]
+	&\psol{= 0 + \tfrac{1}{3} \cdot e^{-3}} \\[0.3cm]
+	&\psol{= \frac{1}{3e^3}}
+	\end{aligned}
+	\]
+\psol{\itshape Because the integral converges, by the Integral Test, the series $\ds\sum_{n=1}^\infty \dfrac{1}{e^{3n}}$ also converges.} \par\vspace{1.2cm}
+
+% (b)
+\part[6] Treating the series as a Geometric Series, find the sum of this series. You do not need to justify that the series converges---merely find the sum.  \pspace
+
+\vsol{\itshape Observe that $\ds\sum_{n=1}^\infty \dfrac{1}{e^{3n}}= \sum_{n=1}^\infty \left( \dfrac{1}{e^3} \right)^n$. This series is then geometric with $r= \tfrac{1}{e^3}$. Because $e^3 > 1$, we know that $\left| \tfrac{1}{e^3} \right| < 1$, so that the series converges by the Geometric Series Test. Furthermore, we know the series converges to\dots
+	\[
+	\sum_{n=1}^\infty \dfrac{1}{e^{3n}}= \dfrac{\text{first term}}{1 - r}= \dfrac{\tfrac{1}{e^{3(1)}}}{1 - \tfrac{1}{e^3}} \cdot \dfrac{e^3}{e^3}= \dfrac{1}{e^3 - 1} \approx 0.0523957
+	\]
+}
+\end{parts}
+
+
+
+% Question 4
+\newpage
+\question Consider the series given below.
+	\[
+	\sum_{n=1}^\infty \dfrac{(-1)^n}{n^3}= -1 + \dfrac{1}{8} - \dfrac{1}{27} + \dfrac{1}{64} - \dfrac{1}{125} + \cdots
+	\]
+
+\begin{parts}
+% (a)
+\part[6] Use an appropriate series test to show the series converges. Be sure to fully justify your series test. \par\vspace{2cm}
+
+\psol{\itshape The given series is alternating. Observe that the sequence $\left\{ \tfrac{1}{n^3} \right\}$ is decreasing (as $\tfrac{d}{dn} \left( \tfrac{1}{n^3} \right)= \tfrac{-3}{n^4} < 0$) and $\ds\lim_{n \to \infty} \tfrac{1}{n^3}= 0$. Therefore, the given series converges by the Alternating Series Test.} \par\vspace{2.7cm}
+
+% (b)
+\part[3] Find an upper bound on the maximum possible error in using the sum of the first 8~terms of the series to approximate the sum of the entire series. Justify your error bound.  \pspace
+
+\psol{\itshape The Alternating Series Test states that adding the first $n$ terms of a convergent alternating series has error (in magnitude) of at most $|a_{n+1}|$. Therefore, adding the first 11~terms of the series results in an error with magnitude of at most\dots}
+	\[
+	\psol{\left|a_{8+1} \right|= |a_{9}|= \left| \dfrac{(-1)^{9}}{9^2} \right|= \dfrac{1}{81}}
+	\] \par\vspace{0.5cm}
+
+% (c)
+\part[3] How many of the initial terms of the series should one sum to approximate the sum of the infinite series with an error of at most $0.000001= \tfrac{1}{10^6}$. Justify your reasoning. \pspace
+
+\psol{\itshape We know the error (in magnitude) of adding $n$ terms is at most $|a_{n+1}|$. So, to guarantee this error (or less) we need only make sure $|a_{n+1}| < \tfrac{1}{10^6}$. But then\dots}
+	\[
+	\psol{|a_{n+1}| < \tfrac{1}{10^6} \Longrightarrow \left| \dfrac{(-1)^{n+1}}{(n + 1)^3} \right| < \dfrac{1}{10^6} \Longrightarrow \dfrac{1}{(n + 1)^3} < \dfrac{1}{10^6} \Longrightarrow (n + 1)^3 > 10^6 \Longrightarrow n + 1 > 10^2}
+	\]
+\psol{\itshape But then $n + 1 > 100$, so that $n > 99$. So, one need only sum at least $100$ terms of the series.}
+\end{parts}
+
+
+
+% Question 5
+\newpage
+\question[12] Determine whether the series given below converges or diverges. Be sure to show all your work and to fully justify any series test used.
+	\[
+	\sum_{n=1}^\infty \dfrac{-6n}{\left(2 + \tfrac{1}{n} \right)^{3n}}
+	\] \par\vspace{0.3cm}
+
+\vsol{\itshape\footnotesize Using the Root Test, using the fact that $\ds\lim_{n \to \infty} a^{1/n}= 1$ for all $a >0$ and $\ds\lim_{n \to \infty} n^{1/n}= 1$, we have\dots
+	\[
+	\lim_{n \to \infty} \left| \dfrac{-6n}{\left(2 + \tfrac{1}{n} \right)^{3n}} \right|^{1/n}= \lim_{n \to \infty} \dfrac{(6n)^{1/n}}{\left(2 + \tfrac{1}{n} \right)^{3n/n}}= \lim_{n \to \infty} \dfrac{6^{1/n} \cdot n^{1/n}}{\left(2 + \tfrac{1}{n} \right)^3}= \dfrac{1 \cdot 1}{(2 + 0)^3}= \dfrac{1}{8} < 1
+	\]
+Because $\tfrac{1}{8} < 1$, the series $\ds\sum_{n=1}^\infty \dfrac{-6n}{\left(2 + \tfrac{1}{n} \right)^{3n}}$ converges absolutely by the Root Test. 
+
+\vfill {\hfill \bfseries OR \hfill } \vfill
+
+Using the Ratio Test, we have\dots
+	\[
+	\lim_{n \to \infty} \left| \dfrac{\;\;\dfrac{-6(n+1)}{\left(2 + \tfrac{1}{n+1} \right)^{3(n+1)}}\;\;}{\dfrac{-6n}{\left(2 + \tfrac{1}{n} \right)^{3n}}} \right|= \lim_{n \to \infty} \dfrac{6(n + 1)}{\left(2 + \tfrac{1}{n+1} \right)^{3(n+1)}} \cdot \dfrac{\left(2 + \tfrac{1}{n} \right)^{3n}}{6n}= \lim_{n \to \infty} \dfrac{6(n + 1)}{6n} \cdot \dfrac{\left(2 + \tfrac{1}{n} \right)^{3n}}{\left(2 + \tfrac{1}{n+1} \right)^{3(n+1)}}
+	\]
+Observe that\dots
+	\[
+	\left(2 + \tfrac{1}{n+1} \right)^{3(n+1)}= \left(2 \left(1 + \tfrac{1}{2(n+1)} \right) \right)^{3n+3}= 2^{3n+3} \left(1 + \tfrac{1}{2(n+1)} \right)^{3(n+1)}= 2^{3n+3} \left[ \left(1 + \tfrac{1}{2(n+1)} \right)^{2(n+1)} \right]^{3/2}
+	\]
+and $\left(2 + \tfrac{1}{n} \right)^{3n}= \left(2 \left(1 + \tfrac{1}{2n} \right) \right)^{3n}= 2^{3n} \left(1 + \tfrac{1}{2n} \right)^{3n}= 2^{3n} \left[ \left(1 + \tfrac{1}{2n} \right)^{2n} \right]^{3/2}$. Recall that $\ds\lim_{n \to \infty} \left(1 + \tfrac{1}{n} \right)^n= e$. So, we know that $\ds\lim_{n \to \infty} \left(1 + \tfrac{1}{2(n+1)} \right)^{2(n+1)}= e$ and $\ds\lim_{n \to \infty} \left(1 + \tfrac{1}{2n} \right)^{2n}= e$. But then\dots
+	\[
+	\hspace{-1cm} \lim_{n \to \infty} \dfrac{6(n + 1)}{6n} \cdot \dfrac{\left(2 + \tfrac{1}{n} \right)^{3n}}{\left(2 + \tfrac{1}{n+1} \right)^{3(n+1)}}= \lim_{n \to \infty} \left(1 + \tfrac{1}{n} \right) \cdot \dfrac{2^{3n} \left[ \left(1 + \tfrac{1}{2n} \right)^{2n} \right]^{3/2}}{2^{3n+3} \left[ \left(1 + \tfrac{1}{2(n+1)} \right)^{2(n+1)} \right]^{3/2}}= (1 + 0) \cdot \dfrac{e^{3/2}}{2^3 \cdot e^{3/2}}= \dfrac{1}{8} < 1
+	\]
+Because $\tfrac{1}{8} < 1$, the series $\ds\sum_{n=1}^\infty \dfrac{-6n}{\left(2 + \tfrac{1}{n} \right)^{3n}}$ converges absolutely by the Ratio Test. 
+
+\vfill {\hfill \bfseries OR \hfill } \vfill
+
+We know the series $\ds\sum_{n=1}^\infty \dfrac{-6n}{\left(2 + \tfrac{1}{n} \right)^{3n}}$ converges if and only if $\ds\sum_{n=1}^\infty \dfrac{n}{\left(2 + \tfrac{1}{n} \right)^{3n}}$ converges. We know the series $\ds\sum_{n=1}^\infty \tfrac{2^n}{2^{3n}}= \sum_{n=1}^\infty \tfrac{1}{2^{2n}}= \sum_{n=1}^\infty \left( \tfrac{1}{2^2} \right)^n= \sum_{n=1}^\infty \left( \tfrac{1}{4} \right)^n$ converges by the Geometric Series Test, because $|r|= \tfrac{1}{4} < 1$. But then because\dots
+	\[
+	\sum_{n=1}^\infty \dfrac{n}{\left(2 + \tfrac{1}{n} \right)^{3n}} < \sum_{n=1}^\infty \dfrac{2^n}{\left(2 + 0 \right)^{3n}}= \sum_{n=1}^\infty \left( \dfrac{1}{4} \right)^n
+	\]
+The series $\ds\sum_{n=1}^\infty \dfrac{n}{\left(2 + \tfrac{1}{n} \right)^{3n}}$ converges by the Direct Comparison Test (and hence the original series does also).}
+
+
+
+% Question 6
+\newpage
+\question[12] Determine whether the series given below converges or diverges. Be sure to show all your work and to fully justify any series test used.
+	\[
+	\sum_{n=2}^\infty \dfrac{4n^2 - 1}{n^3 - 6}
+	\] \pspace
+
+\vsol{\itshape The series $\ds\sum_{n=2}^\infty \dfrac{1}{n}$ diverges by the $p$-test with $p= 1 \leq 1$ (it is the Harmonic Series). Observe that\dots
+	\[
+	\lim_{n \to \infty} \dfrac{\;\;\dfrac{4n^2 - 1}{n^3 - 6}\;\;}{\dfrac{1}{n}}= \lim_{n \to \infty} \dfrac{(4n^2 - 1)n}{n^3 - 6}= \lim_{n \to \infty} \dfrac{4n^3 - n}{n^3 - 6}= 4 < \infty \;\;\text{ \& } \neq 0
+	\]
+Therefore, by the Limit Comparison Test, the series $\ds\sum_{n=2}^\infty \dfrac{4n^2 - 1}{n^3 - 6}$ must also diverge. \pspace
+
+{\hfill \bfseries OR \hfill } \pspace
+
+Alternatively, the series $\ds\sum_{n=2}^\infty \dfrac{1}{n}$ diverges by the $p$-test with $p= 1 \geq 1$ (it is the Harmonic Series). Observe that\dots
+	\[
+	\sum_{n=2}^\infty \dfrac{4n^2 - 1}{n^3 - 6} > \sum_{n=2}^\infty \dfrac{4n^2 - n^2}{n^3}= \sum_{n=2}^\infty \dfrac{3n^2}{n^3}= 3 \sum_{n=2}^\infty \dfrac{1}{n}
+	\]
+Therefore, the series $\ds\sum_{n=2}^\infty \dfrac{4n^2 - 1}{n^3 - 6}$ diverges by the Direct Comparison Test.}
+
+
+
+% Question 7
+\newpage
+\question Showing all your work and completely justifying your reasoning, complete the following parts:
+
+\begin{parts}
+% (a)
+\part[6] Determine whether the following series converges or diverges:
+	\[
+	\sum_{n=1}^\infty \dfrac{n(n + 6)}{(3n - 1)(n + 5)}
+	\]  \par\vspace{1.5cm}
+
+\psol{\itshape Observe\dots}
+	\[
+	\psol{\lim_{n \to \infty} \dfrac{n(n + 6)}{(3n - 1)(n + 5)}= \dfrac{1 \cdot 1}{3 \cdot 1}= \dfrac{1}{3} \neq 0}
+	\] \pspace
+\psol{\itshape Therefore, the series $\ds\sum_{n=1}^\infty \dfrac{n(n + 6)}{(3n - 1)(n + 5)}$ diverges by the Divergence Test.} \par\vspace{3.4cm}
+
+% (b)
+\part[6] Find the sum of the following series:
+	\[
+	\sum_{n=1}^\infty \left( \dfrac{3}{n^2} - \dfrac{3}{(n + 1)^2} \right)
+	\]  \pspace
+
+\psol{\itshape Observe that, by definition, we have\dots}
+	\[
+	\begin{aligned}
+	\psol{\sum_{n=1}^\infty \left( \dfrac{3}{n^2} - \dfrac{3}{(n + 1)^2} \right)}&\psol{:= \lim_{N \to \infty} \sum_{n=1}^N \left( \dfrac{3}{n^2} - \dfrac{3}{(n + 1)^2} \right)} \\[0.2cm]
+	&\psol{= \lim_{n \to \infty} \left( \dfrac{3}{1^2} - \dfrac{3}{2^2} \right) + \left( \dfrac{3}{2^2} - \dfrac{3}{3^2} \right) + \left( \dfrac{3}{3^2} - \dfrac{3}{4^2} \right) + \cdots + \left( \dfrac{3}{N} - \dfrac{3}{(N + 1)^2} \right)} \\[0.2cm]
+	&\psol{= \lim_{n \to \infty} \left( \dfrac{3}{1^2} - \cancel{\dfrac{3}{2^2}} \right) + \left( \cancel{\dfrac{3}{2^2}} - \cancel{\dfrac{3}{3^2}} \right) + \left( \cancel{\dfrac{3}{3^2}} - \cancel{\dfrac{3}{4^2}} \right) + \cdots + \left( \cancel{\dfrac{3}{N}} - \dfrac{3}{(N + 1)^2} \right)} \\[0.2cm]
+	&\psol{= \lim_{N \to \infty} \left(3 - \dfrac{3}{(N + 1)^2} \right)} \\[0.2cm]
+	&\psol{= 3}
+	\end{aligned}
+	\]
+\end{parts} 
+
+
+
+% Question 8
+\newpage
+\question[16] Consider the series given below. Determine whether this series diverges, converges conditionally, or converges absolutely. Be sure to show all your work and to fully justify any series test used.
+	\[
+	\sum_{n=1}^\infty \dfrac{(-1)^{n+1}}{4 + \sqrt{n}}
+	\] \pspace
+
+\vsol{\itshape Observe that the given series is alternating. We know $\ds\lim_{n \to \infty} \dfrac{1}{4 + \sqrt{n}}= 0$ and the sequence $\left\{ \dfrac{1}{4 + \sqrt{n}} \right\}$ is decreasing. Therefore, the series $\ds\sum_{n=1}^\infty \dfrac{(-1)^{n+1}}{4 + \sqrt{n}}$ converges by the Alternating Series Test. \pspace
+
+We know consider the series $\ds\sum_{n=1}^\infty \dfrac{1}{4 + \sqrt{n}}$. Observe that the series $\ds\sum_{n=1}^\infty \dfrac{1}{\sqrt{n}}$ diverges by the $p$-test with $p= \tfrac{1}{2} \leq 1$. Furthermore, we have\dots
+	\[
+	\sum_{n=1}^\infty \dfrac{1}{4 + \sqrt{n}} > \sum_{n=1}^\infty \dfrac{1}{4\sqrt{n} + \sqrt{n}}= \sum_{n=1}^\infty \dfrac{1}{5\sqrt{n}}= \dfrac{1}{5} \sum_{n=1}^\infty \dfrac{1}{\sqrt{n}}
+	\]
+Therefore, the series $\ds\sum_{n=1}^\infty \dfrac{1}{4 + \sqrt{n}}$ diverges by the Direct Comparison Test. \pspace
+
+Alternatively, we have\dots
+	\[
+	\lim_{n \to \infty} \dfrac{\;\;\dfrac{1}{4 + \sqrt{n}}\;\;}{\dfrac{1}{\sqrt{n}}}= \lim_{n \to \infty} \dfrac{\sqrt{n}}{4 + \sqrt{n}}= 1 < \infty \;\;\text{ \& } \neq 0
+	\]
+Therefore, the series $\ds\sum_{n=1}^\infty \dfrac{1}{4 + \sqrt{n}}$ diverges by the Limit Comparison Test. \pspace
+
+Therefore, the series $\ds\sum_{n=1}^\infty \dfrac{(-1)^{n+1}}{4 + \sqrt{n}}$ converges conditionally.}
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

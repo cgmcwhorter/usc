@@ -1,0 +1,395 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 115: Exam 2}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{10/13/2024}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{true} % Student: True; Instructor: False
+
+\usepackage{cancel}		% Use Cancel
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+% Instruction Page
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.$_2$} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[10] Determine whether the following exponential functions have exponential growth or exponential decay. No justification is necessary. \par\vspace{1cm}
+	\begin{enumerate}[(a)]
+	\item \usol{2.3cm}{\itshape Decay}: $f(x)= 6 e^{-3x}$ \vfill % a
+	\item \usol{2.153cm}{\itshape Growth}: $f(x)= \dfrac{1}{5}\, (2.9)^x$ \vfill % b
+	\item \usol{2.153cm}{\itshape Growth}: $f(x)= 3 \left( \dfrac{1}{5} \right)^{-0.1x}$ \vfill % c
+	\item \usol{2.3cm}{\itshape Decay}: $f(x)= 12 \left( \dfrac{15}{11} \right)^{-x}$ \vfill % d
+	\item \usol{2.3cm}{\itshape Decay}: $f(x)= 25(0.71)^x$ \vfill % e
+	\end{enumerate}
+
+
+
+% Question 2
+\newpage
+\question Consider the exponential function $f(x)= 5 \left( \dfrac{1}{3} \right)^{1 - 2x}$. \par\vspace{0.3cm}
+
+\begin{parts}
+% a
+\part[4] Write $f(x)$ in the form $Ab^x$. \vfill
+	\[
+	\psol{5 \left( \dfrac{1}{3} \right)^{1 - 2x}= 5 \cdot \left( \dfrac{1}{3} \right)^1 \cdot \left( \dfrac{1}{3} \right)^{-2x}= 5 \cdot \dfrac{1}{3} \cdot \left( \left( \dfrac{1}{3} \right)^{-2} \right)^x= \dfrac{5}{3} \left( 3^2 \right)^x= \boxed{\tfrac{5}{3} (9^x)}}
+	\] \vfill
+
+% b
+\part[2] Determine the $y$-intercept of $f(x)$. \vfill
+	\[
+	\psol{f(0)= 5 \left( \dfrac{1}{3} \right)^{1 - 2(0)}= 5 \left( \dfrac{1}{3} \right)^1= \boxed{\dfrac{5}{3}} \quad \text{\itshape OR} \quad \boxed{A= \tfrac{5}{3}}}
+	\] \vfill
+
+% c
+\part[2] Compute $f(-1)$. \vfill
+	\[
+	\psol{f(-1)= 5 \left( \dfrac{1}{3} \right)^{1 - 2(-1)}= 5 \left( \dfrac{1}{3} \right)^{1 + 2}= 5 \left( \dfrac{1}{3} \right)^{3}= 5 \left( \dfrac{1}{27} \right)= \boxed{\dfrac{5}{27}}}
+	\] \vfill
+
+% d
+\part[2] Identify any horizontal/vertical asymptotes for $f(x)$. \vfill
+
+\psol{\itshape Because $f(x)$ can be placed in the form $Ab^x$, the only asymptote is the horizontal asymptote $y= 0$.}
+	\[
+	\psol{\boxed{y=0}}
+	\] \vfill
+\end{parts}
+
+
+
+% Question 3
+\newpage
+\question[10] Sketch the exponential function $f(x)= 5 - 2^x$ on the graph below. Your plot should include any horizontal/vertical asymptotes for $f(x)$, correctly represent whether the function is has exponential growth or decay, and correctly label any $x$- or $y$-intercepts. \par\vspace{0.3cm}
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1.75,every node/.style={scale=0.35}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -10.5, xmax=10.5,
+	ymin= -10.5, ymax=10.5,
+	xtick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	ytick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\vsol{\draw[line width=0.03cm,red,thick,dashed] (-10.5,5) -- (10.5,5);}
+	\vsol{\addplot[line width=0.03cm,domain= -10.5:4,samples=100] ({x},{5 - 2^x});}
+	\vsol{\draw[draw=none,fill=red] (0,4) circle (0.2);}
+	\vsol{\draw[draw=none,fill=red] ({ln(5)/ln(2)},{0}) circle (0.2);}
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \par\vspace{1cm}
+
+\psol{\itshape We know $f(x)= 5 - 2^x= -2^x + 5$. The function $y= 2^x= 1(2^x)$ has $y$-intercept $(0, 1)$ has horizontal asymptote $y= 0$. But then the function $y= -2^x= -1(2^x)$ has $y$-intercept $(0, -1)$ and horizontal asymptote $y= 0$. Therefore, $f(x)= -2^x + 5$ has $y$-intercept $(0, 4)$ and horizontal asymptote $y= 5$.} \par\vspace{0.3cm} 
+
+\psol{Finally, the $x$-intercept(s) are the value(s) where $f(x)= 0$. But then $5 - 2^x= 0$, so that $2^x = 5$. Therefore, $x= \log_2(5)$. Because $2^2= 4$ and $2^3= 8$, we know that $2 < \log_2(5) < 3$. So, we include the point $(\log_2 5, 0)$, i.e. a point on the $x$-axis between $2$ and $3$.}
+
+
+
+% Question 4
+\newpage
+\question[10] For each of the equations given below, either write the exponential equation in terms of logarithms or write the logarithmic equation in terms of exponentials. \par\vspace{0.7cm}
+
+\begin{enumerate}[(a)]
+% a
+\item $\log_8(4096)= 4$ \vfill
+	\[
+	\psol{\log_8(4096)= 4 \quad \Longleftrightarrow \quad \boxed{8^4= 4096}}
+	\] \vfill
+
+% b
+\item $42^2= 1764$ \vfill
+	\[
+	\psol{42^2= 1764 \quad \Longleftrightarrow \quad \boxed{\log_{42}(1764)= 2}}
+	\] \vfill
+
+% c
+\item $e^x= \sqrt{7}$ \vfill
+	\[
+	\psol{e^x= \sqrt{7} \quad \Longleftrightarrow \quad \boxed{\ln(\sqrt{7})= x}}
+	\] \vfill
+
+% d
+\item $\ln(x)= -9.7$ \vfill
+	\[
+	\psol{\ln(x)= -9.7 \quad \Longleftrightarrow \quad \boxed{e^{-9.7}= x}}
+	\] \vfill
+
+% e
+\item $x^7= 4$ \vfill
+	\[
+	\psol{x^7= 4 \quad \Longleftrightarrow \quad \boxed{\log_{x}(4)= 7}}
+	\] \vfill
+\end{enumerate}
+
+
+
+% Question 5
+\newpage
+\question[10] Compute the values of the following---no work is necessary. \par\vspace{1cm}
+	\begin{enumerate}[(a)]
+	\item $\log_2(64)= \psol{\log_2(2^6)= \boxed{6}}$ \vfill % a
+	\item $\ln(1)= \psol{\boxed{0}}$ \vfill % b
+	\item $\ln(\sqrt[7]{e})= \psol{\ln(e^{1/7})= \boxed{\dfrac{1}{7}}}$ \vfill % c
+	\item $\log_2 \left( \dfrac{1}{16} \right)= \psol{\log_2(16^{-1})= \log_2 \big( \left(2^4 \right)^{-1} \big)= \log_2(2 ^{-4})= \boxed{-4}}$ \vfill % d
+	\item $\log_9(27)= \psol{\dfrac{\log_3(27)}{\log_3(9)}= \boxed{\dfrac{3}{2}}}$ \vfill % e
+	\end{enumerate}
+
+
+
+% Question 6
+\newpage
+\question Showing all your work, complete the following parts: \par\vspace{0.3cm}
+
+\begin{parts}
+% a
+\part[5] Express the following as the logarithm of a single expression.
+	\[
+	6 \log_7(x^3) - \log_7(y) + 3 \log_7(z) + 1
+	\] \vfill
+	
+	\[
+	\begin{gathered}
+	\psol{6 \log_7(x^3) - \log_7(y) + 3 \log_7(z) + 1} \\[0.3cm]
+	\psol{\log_7 \left( (x^3)^6 \right) - \log_7(y) + \log_7(z^3) + \log_7(7^1)} \\[0.3cm]
+	\psol{\log_7(x^{18}) - \log_7(y) + \log_7(z^3) + \log_7(7)} \\[0.3cm]
+	\psol{\log_7 \left( \dfrac{x^{18}}{y} \right) + \log_7(7 z^3)} \\[0.3cm]
+	\psol{\boxed{\log_7 \left( \dfrac{7 x^{18} z^3}{y} \right)}}
+	\end{gathered}
+	\] \vfill
+
+% b
+\part[5] Express the following in terms of $\ln x$, $\ln y$, and $\ln z$. 
+	\[
+	\ln\left( \dfrac{y^5 z^4}{\sqrt[6]{x}} \right)
+	\] \vfill
+	
+	\[
+	\begin{gathered}
+	\psol{\ln\left( \dfrac{y^5 z^4}{\sqrt[6]{x}} \right)} \\[0.3cm]
+	\psol{\ln(y^5 z^4) - \ln(\sqrt[6]{x})} \\[0.3cm]
+	\psol{\ln(y^5) + \ln(z^4) - \ln(x^{1/6})} \\[0.3cm]
+	\psol{\boxed{5 \ln y + 4 \ln z - \dfrac{1}{6}\, \ln x}}
+	\end{gathered}
+	\] \vfill
+\end{parts}
+
+
+
+% Question 7
+\newpage
+\question[10] Showing all your work, find the solution(s) to the following equations: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% a
+\item 
+	\[
+	4(7^x) + 6= 26
+	\] \par\vspace{0.5cm}
+	
+	\[
+	\begin{gathered}
+	\psol{4(7^x) + 6= 26} \\[0.3cm]
+	\psol{4(7^x)= 20} \\[0.3cm]
+	\psol{7^x= 5} \\[0.3cm]
+	\psol{\log_7(7^x)= \log_7(5)} \\[0.3cm]
+	\psol{\boxed{x= \log_7(5)= \dfrac{\ln(5)}{\ln(7)} \approx 0.827087}}
+	\end{gathered}
+	\] \par\vspace{2cm}\vfill
+
+% b
+\item 
+	\[
+	3 \log_5(x) + 8= 7
+	\] \par\vspace{0.5cm}
+	
+	\[
+	\begin{gathered}
+	\psol{3 \log_5(x) + 8= 7} \\[0.3cm]
+	\psol{3 \log_5(x)= -1} \\[0.3cm]
+	\psol{\log_5(x)= -\dfrac{1}{3}} \\[0.3cm]
+	\psol{5^{\log_5 x}= 5^{-1/3}} \\[0.3cm]
+	\psol{\boxed{x = \dfrac{1}{\sqrt[3]{5}} \approx 0.584804}}
+	\end{gathered}
+	\] \vfill
+\end{enumerate}
+
+
+
+% Question 8
+\newpage
+\question[10] Showing all your work, find all the solutions to the following: \par\vspace{0.3cm}
+	\[
+	e^{2x}= e^x + 20
+	\] \par\vspace{1cm}
+
+	\[
+	\begin{gathered}
+	\psol{e^{2x}= e^x + 20} \\[0.3cm]
+	\psol{e^{2x} - e^x - 20= 0} \\[0.3cm]
+	\psol{(e^x)^2 - e^x - 20= 0} 
+	\end{gathered}
+	\]
+
+\psol{\itshape We now let $y= e^x$. So, we have\dots}
+
+	\[
+	\begin{gathered}
+	\psol{(e^x)^2 - e^x - 20= 0} \\[0.3cm]
+	\psol{y^2 - y - 20= 0} \\[0.3cm]
+	\psol{(y - 5)(y + 4)= 0} \\[0.3cm]
+	\psol{y= 5 \quad \text{\itshape or } \quad y= -4}
+	\end{gathered}
+	\]
+
+\psol{\itshape But then, we have\dots}
+
+	\[
+	\begin{gathered}
+	\psol{y= 5 \quad \text{\itshape or } \quad y= -4} \\[0.3cm]
+	\psol{e^x= 5 \quad \text{\itshape or } \quad e^x= -4} \\[0.3cm] 
+	\end{gathered}
+	\]
+
+\psol{\itshape We know $e^x= -4$ is impossible, because $e^x > 0$. Finally, if $e^x= 5$, then $x= \ln(5)$.}
+
+	\[
+	\psol{\boxed{x= \ln 5 \approx 1.60944}}
+	\]
+
+
+
+% Question 9
+\newpage
+\question[10] Showing all your work (you \textit{may not} simply `guess and check' a solution), solve the following equation: \par\vspace{0.3cm}
+	\[
+	\log_3(x) + \log_3(x - 2)= 1
+	\] \par\vspace{1cm}
+
+	\[
+	\begin{gathered}
+	\psol{\log_3(x) + \log_3(x - 2)= 1} \\[0.3cm]
+	\psol{\log_3 \big( x(x - 2) \big)= 1 } \\[0.3cm]
+	\psol{3^{\log_3 \big( x(x - 2) \big)}= 3^1 } \\[0.3cm]
+	\psol{x(x - 2)= 3} \\[0.3cm]
+	\psol{x^2 - 2x= 3} \\[0.3cm]
+	\psol{x^2 - 2x - 3= 0} \\[0.3cm]
+	\psol{(x - 3)(x + 1)= 0} \\[0.3cm]
+	\psol{x= 3 \quad \text{\itshape or } \quad x= -1}
+	\end{gathered}
+	\] \par\vspace{0.5cm}
+
+\psol{\itshape However, observe the original logarithms are not defined if $x= -1$. For instance, on the left side of the equation, we would have $\log_3(-1) + \log_3(-3)$, which is clearly undefined over the reals. Therefore, the only solution is $x= 3$, which is easily confirmed: $\log_3(3) + \log_3(3 - 2)= 1 + 0= 1$.}
+
+	\[
+	\psol{\boxed{x= 3}}
+	\]
+
+
+
+% Question 10
+\newpage
+\question Consider the equation given below. \par\vspace{0.1cm}
+	\[
+	5^{x + 2}= 7^x
+	\] \par\vspace{0.3cm}
+
+\begin{parts}
+% a
+\part[6] Solve the equation using the natural logarithm, $\ln x$. \par\vspace{0.3cm}
+	\[
+	\begin{gathered}
+	\psol{5^{x + 2}= 7^x} \\[0.3cm]
+	\psol{\ln \left(5^{x + 2} \right)= \ln \left(7^x \right)} \\[0.3cm]
+	\psol{(x + 2) \ln 5= x \ln 7} \\[0.3cm]
+	\psol{x \ln 5 + 2 \ln 5= x \ln 7} \\[0.3cm]
+	\psol{x \ln 5 - x \ln 7= -2 \ln 5} \\[0.3cm]
+	\psol{x(\ln 5 - \ln 7)= -2 \ln 5} \\[0.3cm]
+	\psol{\boxed{x= \dfrac{-2 \ln 5}{\ln 5 - \ln 7} \approx 9.56654}}
+	\end{gathered}
+	\] \vfill
+
+% b
+\part[4] Solve the equation by rewriting the equation so that it has the form $b^x= C$ for some $b$ and $C$, and then use a logarithm base-$b$.
+	\[
+	\begin{gathered}
+	\psol{5^{x + 2}= 7^x} \\[0.3cm]
+	\psol{5^x \cdot 5^2= 7^x} \\[0.3cm]
+	\psol{\dfrac{5^x}{7^x}= \dfrac{1}{5^2}} \\[0.3cm]
+	\psol{\left( \dfrac{5}{7} \right)^x= \dfrac{1}{25}} \\[0.3cm]
+	\psol{\log_{5/7} \left( \dfrac{5}{7} \right)^x= \log_{5/7} \left( \dfrac{1}{25} \right)} \\[0.3cm]
+	\psol{\boxed{x= \log_{5/7} \left( \tfrac{1}{25} \right)}}
+	\end{gathered}
+	\] \vfill
+\end{parts}
+
+\vfill {\psol{\tiny\itshape Note. These can be seen to be the same by using change-of-base $\log_b(a)= \tfrac{\ln a}{\ln b}$: $x= \tfrac{-2 \ln 5}{\ln 5 - \ln 7}= \tfrac{\ln(5^{-2})}{\ln(\tfrac{5}{7})}= \tfrac{\ln(1/25)}{\ln(5/7)}= \log_{5/7}(\tfrac{1}{25})$.}}
+
+
+
+% Bonus
+\newpage
+\noindent {\bfseries Bonus.} (10 points) Acebutolol is a beta blocker for the treatment of hypertension and arrhythmias. It has a half-life in the bloodstream of 3.5~hours. Suppose a patient takes 200~mg in the morning. Let $A(t)$ denote the amount of acebutolol in the patient's bloodstream $t$ hours after their dosage. 
+
+\begin{enumerate}[(a)]
+% a
+\item (2 points) Find $A(t)$ in the form $a \left( \tfrac{1}{2} \right)^{t/k}$ for some $a, k$. \par\vspace{0.3cm}
+	\[
+	\psol{\boxed{A(t)= 200 \left( \dfrac{1}{2} \right)^{t/3.5}}}
+	\] \vfill
+
+% b
+\item (5 points) Find how long until the patient has only 30~mg remaining in their bloodstream. \par\vspace{0.3cm}
+	\[
+	\begin{gathered}
+	\psol{A(t)= 30} \\[0.3cm]
+	\psol{200 \left( \dfrac{1}{2} \right)^{t/3.5}= 30} \\[0.3cm] 
+	\psol{\left( \dfrac{1}{2} \right)^{t/3.5}= \tfrac{3}{20}} \\[0.3cm]
+	\psol{\tfrac{t}{3.5} \ln(\tfrac{1}{2})= \ln(\tfrac{3}{20})} \\[0.3cm] 
+	\psol{\boxed{t= \dfrac{3.5 \ln(\tfrac{3}{20})}{\ln(\tfrac{1}{2})} \approx 9.58 \text{ hrs}}}
+	\end{gathered}
+	\] \vfill
+
+% c
+\item (3 points) The function $A(t)$ can be expressed in the from $a e^{kt}$ for some $k$, find $k$. \par\vspace{0.5cm}
+	\[
+	\psol{A(t)= 200 \left( \dfrac{1}{2} \right)^{t/3.5}= 200 (e^{\ln(1/2)})^{t/3.5}= 200 e^{(\ln(\tfrac{1}{2})/3.5) t} \quad \Longrightarrow \quad \boxed{k= \dfrac{\ln(1/2)}{3.5} \approx -0.198042}}
+	\]
+\end{enumerate}
+
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}
