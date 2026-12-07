@@ -316,25 +316,142 @@ We can see this algebraically as well. Observe that $-\tfrac{\pi}{4}$ is $45^\ci
 
 
 
+% 10/27
+\checkin{10/27} Because the angle $\theta$ and $\theta \pm 2\pi$ are coterminal, $f(\theta)= f(\theta \pm 2\pi)$ for any trigonometric function $f(\theta)$, i.e. $\sin \theta, \cos \theta, \tan \theta$, etc. \pspace
+
+\sol The statement is \textit{true}. The values of the trigonometric functions only depend on the ratio of the signed sides of the triangle formed on the unit circle at angle $\theta$. Because the angles $\theta$ and $\theta \pm 2 \pi$ are coterminal, they form the same triangles. This means the signed ratios are the same---hence, the trigonometric values are the same. Furthermore, we know any periodic function $f(x)$ with period $c$ has the property that $f(x \pm c)= f(x)$. But then if $n$ is an integer, we have $f(x \pm nc)= f(x)$. For instance, $f(x + 3c)= f(x + 2c)= f(x + c)= f(x)$, i.e. $f(x + 3c)= f(x)$. As all the trigonometric functions have a period that is a multiple of $2\pi$, we know that $f(\theta)= f(\theta \pm 2\pi)$ for all the trigonometric functions. \par\vspace{1.3cm}
 
 
 
+% 10/28
+\checkin{10/28} For all $x$, $|4 \sin(3x)| \leq 4$ \pspace
+
+\sol The statement is \textit{true}. We know that $|\sin x| \leq 1$ for all $x$. But then $|\sin(3x)| \leq 1$ for all $x$. Finally, we know that $|4 \sin(3x)|= 4 |\sin(3x)| \leq 4 \cdot 1= 4$ for all $x$. \par\vspace{1.3cm}
 
 
 
+\newpage
 
 
 
+% 10/29
+\checkin{10/29} The range of $3 \cos(4x + \pi) - 1$ is $[-4, 2]$. \pspace
+
+\sol The statement is \textit{true}. We know that the range of $\cos(x)$ is $[-1, 1]$. But then the range of $\cos(4x + \pi)$ is $[-4, 2]$. [This uses the fact that $4x + \pi$ is a nonconstant linear function, and thus has range $\mathbb{R}$.] But then the range of $3 \cos(4x + \pi)$ is $[-3, 3]$. Therefore, the range of $3 \cos(4x + \pi) - 1$ is $[-4, 2]$. \par\vspace{1.3cm}
 
 
 
+% 11/02
+\checkin{11/02} $(2 - 2\sin x)(2 + 2\sin x)= 4 \cos^2 x$ \pspace
+
+\sol The statement is \textit{true}. Recall that $\sin^2 x + \cos^2 x= 1$ for all $x$. But then $\cos^2 x= 1 - \sin^2 x$. We then have\dots
+	\[
+	(2 - 2\sin x)(2 + 2\sin x)= 4 - 4 \sin x + 4 \sin x - 4 \sin^2 x= 4 - 4 \sin^2 x= 4(1 - \sin^2 x)= 4 \cos^2 x
+	\] \par\vspace{1.3cm}
 
 
 
+% 11/04
+\checkin{11/04} For all $\theta$, we know $\sin(3\theta) \cos(3\theta)= \dfrac{\sin(6\theta)}{2}$. \pspace
+
+\sol The statement is \textit{true}. We know that $\sin(2\theta)= 2 \sin \theta \cos \theta$. But then $\sin \theta \cos \theta= \dfrac{\sin(2\theta)}{2}$. Replacing $\theta$ with $3\theta$, we then have $\sin(3\theta) \cos(3\theta)= \dfrac{\sin\big(2 \cdot (3\theta) \big)}{2}= \dfrac{\sin(6\theta)}{2}$. \par\vspace{1.3cm}
 
 
 
+% 11/05
+\checkin{11/05} $\sin^4(x) - \cos^4(x)= -\cos(2x)$ \pspace
 
+\sol The statement is \textit{true}. Recall that $\cos(2x)= \cos^2 x - \sin^2 x$ and $\sin^2 x + \cos^2 x= 1$. But then factoring as a difference of perfect squares, i.e. $a^4 - b^4= (a^2 - b^2)(a^2 + b^2)$, we have\dots
+	\[
+	\sin^4(x) - \cos^4(x)= (\sin^2 x - \cos^2 x)(\sin^2 x + \cos^2 x)= -(\cos^2 x - \sin^2 x) \cdot 1= -\cos(2x)
+	\] \par\vspace{1.3cm}
+
+
+
+% 11/10
+\checkin{11/10} $\sin \left( \arccos\left( -\dfrac{4}{5} \right) \right)= \dfrac{3}{5}$ \pspace
+
+\sol The statement is \textit{}. Let $\theta= \arccos\left(-\tfrac{4}{5}\right)$, i.e. $\cos \theta= -\tfrac{4}{5}$. We know that $\arccos x$ returns an angle between $0$ and $\pi$ radians, i.e. in Quadrant~I or Quadrant~II. Because $\cos \theta= -\tfrac{4}{5} < 0$, $\theta$ must be in Quadrant~II, where $\cos \theta$ is negative. So, we construct a (signed) right triangle in Quadrant~II `at angle $\theta$' such that $\cos \theta= -\tfrac{4}{5}$, as shown below. \par
+	\[
+	\begin{tikzpicture}[scale=1.2]
+	\draw[line width=0.03cm,<->] (-1,0) -- (1,0);
+	\draw[line width=0.03cm,<->] (0,-1) -- (0,1);
+	\draw[line width=0.03cm,red] (0,0) -- (-0.8,0) -- (-0.8,1) -- (0,0);
+	\node at (-0.5,-0.2) {$-4$};
+	\node at (-0.3,0.7) {$5$};
+	\node at (-1,0.5) {$s$};
+	\end{tikzpicture}
+	\]
+Using the Pythagorean Theorem, we have $s^2 + (-4)^2= 5^2$, i.e. $s^2 + 16= 25$. So, $s^2= 9$, i.e. $s= \sqrt{9}= 3$ (because $s \geq 0$). We know that $\sin \theta= \tfrac{\text{opp}}{\text{hyp}}$. But then $\sin \left( \arccos\left( -\dfrac{4}{5} \right) \right)= \sin \theta= \tfrac{3}{5}$. [This uses the fact that $\sin(\theta)= \sin(\pi - \theta)$.] \par\vspace{1.3cm}
+
+
+
+% 11/11
+\checkin{11/11} If a trig equation has a solution, then it \textit{must} have infinitely many solutions. \pspace
+
+\sol The statement is \textit{true}. Moving everything over to one side of the equality, we can write a trigonometric equation as $f(\theta)= 0$, where $f(\theta)$ is a function of trigonometric functions. But we know that $f(\theta)= f(\theta \pm 2\pi n)$, where $n$ is an integer. But then there are infinitely many solutions to $f(\theta)= 0$, and hence the original equation. For instance, if we want to solve $4 \sin \theta= 2$, we can write this as $2 \sin \theta - 4= 0$, so that $f(\theta)= 4 \sin \theta - 2$. We know this has a solution $\theta= \tfrac{\pi}{6}$ (though this is not the only solution on $[0, 2\pi)$). But then $\theta \pm 2 \pi n= \tfrac{\pi}{6} \pm 2 \pi n$ are solutions to $4 \sin \theta - 2= 0$. But then $4 \sin \left( \tfrac{\pi}{6} \pm 2 \pi n \right) - 2= 0$, so that $4 \sin \left( \tfrac{\pi}{6} \pm 2 \pi n \right)= 2$, which shows that the original equation has infinitely many solutions. \par\vspace{1.3cm}
+
+
+
+% 11/12
+\checkin{11/12} Without a calculator, $\theta= 101^\circ$ \textit{could} be a solution to $\sin(2\theta)= 3 + 2\cos(\theta)$. \pspace
+
+\sol The statement is \text{false}. We know that $-1 \leq \cos(\theta) \leq 1$, so that $-2 \leq 2 \cos \theta \leq 2$, which forces $1 \leq 3 + 2 \cos \theta \leq 5$; that is, $3 + 2 \cos \theta$ is always at least 1. But $2 \cdot 101^\circ= 202^\circ$, which is in Quadrant~III, where $\sin \theta$ is negative. It cannot then be that $\sin(2\theta)= 3 + 2\cos(\theta)$, which would imply a positive equaled a negative. In fact, the only possible solutions would be a angle where $2 \theta$ was $\tfrac{\pi}{2} \pm 2 \pi n$ for some $n$, i.e. where $\sin(2\theta)= 1$. [Otherwise, the value of $3 + 2 \cos \theta$ would be outside the range of $\sin(2\theta)$.] But at these values, we know that $\theta= \tfrac{\pi}{4} \pm \pi n$ and $3 + 2 \cos \left( \tfrac{\pi}{4} \pm \pi n \right)= 3 + 2 \cdot \tfrac{1}{\sqrt{2}}= 3 + \sqrt{2} > 1$. So, there can be no solutions to the given equation. \par\vspace{1.3cm}
+
+
+
+% 11/16
+\checkin{11/16} For a triangle with sides $4, 5, 6$ and angles $41.4^\circ, 55.8^\circ, 82.8^\circ$, it must be true that $\dfrac{4}{\sin 41.4^\circ}= \dfrac{6}{\sin 82.8^\circ}$. \pspace
+
+\sol The statement is \textit{true}. By the Law of Sines, we know that $\tfrac{a}{\sin A}= \tfrac{b}{\sin B}$, where $a$ and $A$ are corresponding sides and angles of the triangle. We know the largest side corresponds to the largest angle, the smallest side corresponds to the smallest angle, and the most `medium' side corresponds to the most `medium' angle in a triangle. But then, the sides $4$ and $41.4^\circ$, and $6$ and $82.8^\circ$, respectively, must correspond. Therefore, by Law of Sines, we have $\dfrac{4}{\sin 41.4^\circ}= \dfrac{6}{\sin 82.8^\circ}$. \par\vspace{1.3cm}
+
+
+
+\newpage
+
+
+
+% 11/17
+\checkin{11/17} Law of Cosines is the generalization of the Pythagorean Theorem to any triangle. \pspace
+
+\sol The statement is \textit{true}. We know the Law of Cosines gives $c^2= a^2 + b^2 - 2ab \cos C$, where $a, b, c$ are sides of a triangle and $C$ is the angle corresponding to side $c$. Applying this to a right-triangle (choosing $c$ to be the hypotenuse and $C$ to be the right angle), we have\dots
+	\[
+	c^2= a^2 + b^2 - 2ab \cos C= a^2 + b^2 - 2ab \cos(90^\circ)= a^2 + b^2 - 2ab(0)= a^2 + b^2
+	\]
+That is, $c^2= a^2 + b^2$ for a right triangle. But the Law of Cosines is true for \textit{any} triangle, not just right triangles like the Pythagorean Theorem. Therefore, the Law of Cosines is the generalization of the Pythagorean Theorem to any triangle. \par\vspace{1.3cm}
+
+
+
+% 11/18
+\checkin{11/18} $\csc\left(\dfrac{7\pi}{3} \right)= \dfrac{2}{\sqrt{3}}$ \pspace
+
+\sol The statement is \textit{true}. We know the reference angle for $\tfrac{7\pi}{3}$ is $\tfrac{\pi}{3}$. The angle $\tfrac{7\pi}{3}$ is in Quadrant~I, where $\csc \theta$ is positive. We know that $\sin \left( \tfrac{\pi}{3} \right)= \tfrac{\sqrt{3}}{2}$. Therefore, $\csc\left(\tfrac{7\pi}{3} \right)= \dfrac{\;\;1\;\;}{\sin \left( \tfrac{\pi}{3} \right)}= \tfrac{2}{\sqrt{3}}$. \par\vspace{1.3cm}
+
+
+
+% 12/01
+\checkin{12/01} The average rate of change for $f(x)$ on an interval $[a, b]$ is the slope of the line through the points $\big(a, f(a) \big)$ and $\big(b, f(b) \big)$. \pspace
+
+\sol The statement is \textit{true}. The average rate of change for a function is the slope of the line through the endpoints of that interval. So, the average rate of change for a function $f(x)$ on an interval $[a, b]$ is\dots
+	\[
+	\dfrac{f(b) - f(a)}{b - a}
+	\] \pspace
+	
+
+
+% 12/02
+\checkin{12/02} The vertex form of $-x^2 - 6x - 11$ is $2 - (x - 3)^2$. \pspace 
+
+\sol The statement is \textit{false}. We can see this clearly by simply expanding $2 - (x - 3)^2$ to obtain the standard form: $2 - (x - 3)^2= 2 - (x^2 - 6x + 9)= 2 - x^2 + 6x - 9= -x^2 - 6x - 7 \neq -x^2 - 6x - 11$. Of course, we can find the vertex form of $-x^2 - 6x - 11$. For instance, using the evaluation method, we know the vertex occurs at $x= -\tfrac{b}{2a}= -\tfrac{-6}{2(-1)}= -\tfrac{6}{2}= -3$. The $y$-coordinate at $x= -3$ is $-(-3)^2 - 6(-3) - 11= -9 + 18 - 11= 9 - 11= -2$. Therefore, the vertex form is $a(x - P)^2 + Q= -1\big(x - (-3) \big)^2 + (-2)= -(x + 3)^2 - 2$. Of course, we can also find the vertex form by completing the square:
+	\[
+	\begin{gathered}
+	-x^2 - 6x - 11 \\
+	-(x^2 + 6x + 11) \\
+	-\left( x^2 + 6x + 9 - 9 + 11 \right) \\
+	-\left( \big(x + 3 \big)^2 + 2 \right) \\
+	-(x + 3)^2 - 2
+	\end{gathered}
+	\]
 
 
 \end{document}

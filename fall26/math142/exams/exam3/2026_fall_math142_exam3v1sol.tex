@@ -1,0 +1,324 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 142: Exam 3}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{11/19/2026}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{false} % Student: True; Instructor: False
+
+\usepackage{cancel}		% Use Cancel
+\DeclareMathOperator{\sech}{sech}
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your\textsubscript{\textsubscript{1}} work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.
+} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[10] Indicate whether each of the statements below is true (T) or false (F). \par\vspace{1.5cm}
+
+\begin{enumerate}[(a)]
+\item \underline{\hspace{0.75cm}\psol{\itshape F}\hspace{0.75cm}}: A function's Taylor series centered at a point \textit{must} converge to that function throughout its interval of convergence. \vfill
+
+\item \underline{\hspace{0.75cm}\psol{\itshape T}\hspace{0.75cm}}: \textit{Every} power series converges for some $x$. \vfill
+
+\item \underline{\hspace{0.75cm}\psol{\itshape T}\hspace{0.75cm}}: If a power series centered at $x= 2$ converges at $x= -3$, then it \textit{must} also converge at $x= 6$. \vfill
+
+\item \underline{\hspace{0.75cm}\psol{\itshape T}\hspace{0.75cm}}: It is \textit{impossible} to find a power series with an interval of convergence $[6, \infty)$. \vfill
+
+\item \underline{\hspace{0.75cm}\psol{\itshape T}\hspace{0.75cm}}: If the power series $\ds\sum_{n=0}^\infty a_n x^n$ diverges at $x= 4$, then the radius of convergence \textit{must} be at most $4$. \vfill
+\end{enumerate}
+
+
+
+% Question 2
+\newpage
+\question[15] Determine the center, interval of convergence, and radius of convergence for the power series given below. Be sure to fully justify your answers by showing all your work and using appropriate series tests. 
+	\[
+	\sum_{n=1}^\infty \dfrac{(x + 3)^n}{n^3 \, 5^n}
+	\] \par\vspace{0.2cm}
+
+\vsol{\itshape\scriptsize Using the Root Test, we have\dots
+	\[
+	\lim_{n \to \infty} \left| \dfrac{(x + 3)^n}{n^3 \, 5^n} \right|^{1/n}= \lim_{n \to \infty} \left| \dfrac{x + 3}{n^{3/n} 5} \right|= \left| \dfrac{x + 3}{1 \cdot 5} \right|= \left| \dfrac{x + 3}{5} \right|
+	\]
+Alternatively, using the Ratio Test, we have\dots
+	\[
+	\begin{aligned}
+	\lim_{n \to \infty} \left| \dfrac{\;\;\tfrac{(x + 3)^{n+1}}{(n + 1)^3 \, 5^{n+1}}\;\;}{\tfrac{(x + 3)^n}{n^3 \, 5^n}} \right|&= \lim_{n \to \infty} \left| \dfrac{(x + 3)^{n+1}}{(n + 1)^3 \, 5^{n+1}} \cdot \dfrac{n^3 \, 5^n}{(x + 3)^n} \right| \\
+	&= \lim_{n \to \infty} \left| \dfrac{(x + 3)^{n+1}}{(x + 3)^n} \cdot \dfrac{n^3}{(n + 1)^3} \cdot \dfrac{5^n}{5^{n+1}} \right| \\
+	&= \lim_{n \to \infty} \left| \dfrac{(x + 3)^n (x + 3)}{(x + 3)^n} \cdot \left( \dfrac{n}{n + 1} \right)^3 \cdot \dfrac{5^n}{5^n \cdot 5} \right| \\
+	&= \lim_{n \to \infty} \left| (x + 3) \cdot \left( \dfrac{n}{n + 1} \right)^3 \cdot \dfrac{1}{5} \right| \\
+	&= \left| (x + 3) \cdot 1 \cdot \dfrac{1}{5} \right| \\
+	&= \left| \dfrac{x + 3}{5} \right|
+	\end{aligned}
+	\]
+In either case, we know the series converges if $\left| \tfrac{x + 3}{5} \right| < 1$, which implies $-1 < \tfrac{x + 3}{5} < 1$. This means $-5 < x + 3 < 5$, which implies $-8 < x < 2$. We need to test the endpoints:
+
+% x= -8
+\noindent\underline{$x= -8$}: If $x= -8$, the series is\dots
+	\[
+	\sum_{n=1}^\infty \dfrac{(-8 + 3)^n}{n^3 \, 5^n}= \sum_{n=1}^\infty \dfrac{(-5)^n}{n^3 \, 5^n}= \sum_{n=1}^\infty \dfrac{(-1)^n 5^n}{n^3 \, 5^n}= \sum_{n=1}^\infty \dfrac{(-1)^n}{n^3}
+	\]
+This series is alternating. Observe that $\ds\lim_{n \to \infty} \tfrac{1}{n^3}= 0$ and the sequence $\ds\left\{ \tfrac{1}{n^3} \right\}$ is decreasing. Therefore, the series $\ds\sum_{n=1}^\infty \dfrac{(-1)^n}{n^3}$ converges by the Alternating Series Test. \par\vspace{0.2cm}
+
+% x= 2
+\noindent\underline{$x= 2$}: If $x= 2$, the series is\dots
+	\[
+	\sum_{n=1}^\infty \dfrac{(2 + 3)^n}{n^3 \, 5^n}= \sum_{n=1}^\infty \dfrac{5^n}{n^3 \, 5^n}= \sum_{n=1}^\infty \dfrac{1}{n^3}
+	\]
+The series $\ds\sum_{n=1}^\infty \dfrac{1}{n^3}$ converges by the $p$-test with $p= 3 > 1$. [Note. One could have simply proved this series converges, as $\ds\sum_{n=1}^\infty \left| \dfrac{(-1)^n}{n^3} \right|= \sum_{n=1}^\infty \dfrac{1}{n^3}$, which converges absolutely---giving the $x= -8$ endpoint `for free.'] \par\vspace{0.2cm}
+
+% Conclusion
+Therefore, the interval of convergence is $[-8, 2]$. It is clear that the center is $x= -3$. The radius of convergence is $R= \tfrac{2 - (-8)}{2}= \tfrac{10}{2}= 5$. 
+	\[
+	\boxed{%
+	\begin{gathered}
+	\text{Center: } x= -3 \\
+	R= 5 \\ 
+	\text{Interval of Convergence: } [-8, 2]
+	\end{gathered}%
+	}
+	\]
+}
+
+
+
+% Question 3
+\newpage
+\question[15] Determine the center of the power series given below, then determine the radius and interval of convergence using an appropriate series test. Confirm your answers by recognizing the power series as the Taylor series for a specific function. 
+	\[
+	\sum_{n=0}^\infty \dfrac{x^n}{n!}
+	\] \pspace
+
+\vsol{\itshape Using the Ratio Test, we have\dots
+	\[
+	\begin{aligned}
+	\lim_{n \to \infty} \left| \dfrac{\;\;\tfrac{x^{n+1}}{(n + 1)!}\;\;}{\tfrac{x^n}{n!}} \right|&= \lim_{n \to \infty} \left| \dfrac{x^{n+1}}{(n + 1)!} \cdot \dfrac{n!}{x^n} \right| \\[0.3cm]
+	&= \lim_{n \to \infty} \left| \dfrac{x^{n+1}}{x^n} \cdot \dfrac{n!}{(n + 1)!} \right| \\[0.3cm]
+	&= \lim_{n \to \infty} \left| \dfrac{x^n \cdot x}{x^n} \cdot \dfrac{n!}{(n + 1)n!} \right| \\[0.3cm]
+	&= \lim_{n \to \infty} \left| x \cdot \dfrac{1}{n + 1} \right| \\[0.3cm]
+	&= 0 < 1
+	\end{aligned}
+	\]
+Observe that this limit is always less than 1, so that the Ratio Test gives convergence for all $x$. Therefore, the interval of convergence is $(-\infty, \infty)$, which forces the radius of convergence to be $R= \infty$. To confirm this answer, we can observe that the given series is the Maclaurin series for $e^x$. This series converges to $e^x$ on $(-\infty, \infty)$, which is the same answer we previously obtained. 
+	\[
+	\boxed{%
+	\begin{gathered}
+	\text{Center: } x= 0 \\
+	R= \infty \\
+	\text{Interval of Convergence: } (-\infty, \infty) \\
+	e^x= \sum_{n=0}^\infty \dfrac{x^n}{n!}
+	\end{gathered}}
+	\]
+}
+
+
+
+% Question 4
+\newpage
+\question[15] Determine the Taylor series for $f(x)= \dfrac{2}{x^3}$ centered at $x= 5$. \pspace
+
+\vsol{\itshape The Taylor series for $f(x)$ centered at $x= 5$ is\dots
+	\[
+	\sum_{n=0}^\infty \dfrac{f^{(n)}(5)}{n!} \, (x - 5)^n
+	\]
+We need only find a formula for $f^{(n)}(5)$. Observe that\dots
+	\[
+	\begin{aligned}
+	n=0 &\colon &\qquad &f(x)= \dfrac{2}{x^3} \\[0.3cm]
+	n=1 &\colon &\qquad &f'(x)= \dfrac{2 \cdot -3}{x^4} \\[0.3cm]
+	n=2 &\colon &\qquad &f''(x)= \dfrac{2 \cdot 3 \cdot 4}{x^5} \\[0.3cm]
+	n=3 &\colon &\qquad &f'''(x)= \dfrac{-2 \cdot 3 \cdot 4 \cdot 5}{x^6} \\[0.3cm]
+	\end{aligned}
+	\]
+We can observe that $f^{(n)}(x)= (-1)^n \, \dfrac{(n + 2)!}{x^{n+3}}$. Therefore, $f^{(n)}(5)= (-1)^n \, \dfrac{(n + 2)!}{5^{n+3}}$. But then we have\dots
+	\[
+	\begin{aligned}
+	\sum_{n=0}^\infty \dfrac{f^{(n)}(5)}{n!} \, (x - 5)^n&= \sum_{n=0}^\infty \dfrac{(-1)^n \, \dfrac{(n + 2)!}{5^{n+3}}}{n!} \, (x - 5)^n \\[0.3cm]
+	&= \sum_{n=0}^\infty (-1)^n \, \dfrac{(n + 2)!}{5^{n+3}} \cdot \dfrac{1}{n!} \, (x - 5)^n \\[0.3cm]
+	&= \sum_{n=0}^\infty (-1)^n \, \dfrac{(n + 2)(n + 1)n!}{5^{n+3}} \cdot \dfrac{1}{n!} \, (x - 5)^n \\[0.3cm]
+	&= \boxed{\sum_{n=0}^\infty (-1)^n \, \dfrac{(n + 2)(n + 1)}{5^{n+3}} \, (x - 5)^n} \\[0.3cm]
+	\end{aligned}
+	\]
+}
+
+
+
+% Question 5
+\newpage
+\question[16] Use a known Maclaurin series to compute the following sums:
+
+\begin{enumerate}[(a)]
+% (a)
+\item
+	\[
+	-1 + \dfrac{1}{3} - \dfrac{1}{5} + \dfrac{1}{7} - \dfrac{1}{9} + \cdots
+	\] \par\vspace{1.5cm}
+
+\psol{\itshape We know that $\arctan(x)= \ds\sum_{n=0}^\infty (-1)^n \, \dfrac{x^{2n + 1}}{2n + 1}= x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \dfrac{x^7}{7} + \cdots$ for all $x \in (-1, 1]$. But then evaluating this series at $x= -1$, we have\dots}
+	\[
+	\begin{gathered}
+	\psol{\arctan(x) \bigg|_{x=-1} = x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \dfrac{x^7}{7} + \cdots \bigg|_{x=-1}} \\[0.3cm]
+	\psol{\arctan(-1)= -1 + \dfrac{1}{3} - \dfrac{1}{5} + \dfrac{1}{7} - \dfrac{1}{9} + \cdots} \\[0.3cm]
+	\psol{\boxed{-\dfrac{\pi}{4}= -1 + \dfrac{1}{3} - \dfrac{1}{5} + \dfrac{1}{7} - \dfrac{1}{9} + \cdots \approx -0.785398}}
+	\end{gathered}
+	\] \par\vspace{1.2cm}
+
+% (b)
+\item 
+	\[
+	\sum_{n=0}^\infty (-1)^n \dfrac{\pi^{2n}}{(2n)!}
+	\] \par\vspace{1.5cm}
+
+\psol{\itshape We know that $\cos x= \ds\sum_{n=0}^\infty (-1)^n \, \dfrac{x^{2n}}{(2n)!}= 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dfrac{x^6}{6!} + \cdots$ for all $x \in (-\infty, \infty)$. But then evaluating this series at $x= \pi$, we have\dots}
+	\[
+	\begin{gathered}
+	\psol{\cos x \bigg|_{x=\pi} = \sum_{n=0}^\infty (-1)^n \, \dfrac{x^{2n}}{(2n)!} \bigg|_{x=\pi}} \\[0.3cm]
+	\psol{\cos(\pi)= \sum_{n=0}^\infty (-1)^n \, \dfrac{\pi^{2n}}{(2n)!}} \\[0.3cm]
+	\psol{\boxed{-1= \sum_{n=0}^\infty (-1)^n \, \dfrac{\pi^{2n}}{(2n)!}}}
+	\end{gathered}
+	\]
+
+
+\newpage
+
+
+% (c)
+\item 
+	\[
+	\sum_{n=0}^\infty (-1)^n \, \dfrac{\pi^{2n+1}}{4^{2n+1} (2n+1)!}
+	\] \par\vspace{1.5cm}
+
+\psol{\itshape We know that $\sin x = \ds\sum_{n=0}^\infty (-1)^n\, \dfrac{x^{2n+1}}{(2n + 1)!}= x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \dfrac{x^7}{7!} + \cdots$ for all $x \in (-\infty, \infty)$. But then evaluating the series at $x= \tfrac{\pi}{4}$, we have\dots}
+	\[
+	\begin{gathered}
+	\psol{\sin x \bigg|_{x=\tfrac{\pi}{4}} = \sum_{n=0}^\infty (-1)^n\, \dfrac{x^{2n+1}}{(2n + 1)!} \bigg|_{x=\tfrac{\pi}{4}}} \\[0.3cm]
+	\psol{\sin \left( \tfrac{\pi}{4} \right)= \sum_{n=0}^\infty (-1)^n\, \dfrac{\left( \tfrac{\pi}{4} \right)^{2n+1}}{(2n + 1)!}} \\[0.3cm]
+	\psol{\boxed{\dfrac{1}{\sqrt{2}}= \sum_{n=0}^\infty (-1)^n \, \dfrac{\pi^{2n+1}}{4^{2n+1} (2n+1)!} \approx 0.707107}}
+	\end{gathered}
+	\] \par\vspace{0.55cm}
+
+% (d)
+\item
+	\[
+	1 + \dfrac{1}{3} + \dfrac{1}{9 \cdot 2!} + \dfrac{1}{27 \cdot 3!} + \dfrac{1}{81 \cdot 4!} + \cdots
+	\] \par\vspace{1.5cm}
+
+\psol{\itshape We know that $e^x= \ds\sum_{n=0}^\infty \dfrac{x^n}{n!}= 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dfrac{x^4}{4!} + \cdots$ for all $x \in (-\infty, \infty)$. But then evaluating the series at $x= \tfrac{1}{3}$, we have\dots}
+	\[
+	\begin{gathered}
+	\psol{e^x \bigg|_{x=\tfrac{1}{3}}= 1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \dfrac{x^4}{4!} + \cdots \bigg|_{x=\tfrac{1}{3}}} \\[0.3cm]
+	\psol{e^{1/3}= 1 + \dfrac{1}{3} + \dfrac{\left( \tfrac{1}{3} \right)^2}{2!} + \dfrac{\left( \tfrac{1}{3} \right)^3}{3!} + \dfrac{\left( \tfrac{1}{3} \right)^4}{4!} + \cdots} \\[0.3cm]
+	\psol{\boxed{\sqrt[3]{e}= 1 + \dfrac{1}{3} + \dfrac{1}{9 \cdot 2!} + \dfrac{1}{27 \cdot 3!} + \dfrac{1}{81 \cdot 4!} + \cdots \approx 1.39561}}
+	\end{gathered}
+	\]
+\end{enumerate}
+
+
+
+% Question 6
+\newpage
+\question[14] Use known Maclaurin series to obtain a power series representation for each expression below. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item $\dfrac{x}{1 + x^2}$ \par\vspace{1.5cm}
+
+\psol{\itshape Observe that\dots}
+	\[
+	\psol{\dfrac{x}{1 + x^2}= x \cdot \dfrac{1}{1 + x^2}= x \cdot \dfrac{1}{1 - (-x^2)}}
+	\]
+\psol{\itshape We know the Maclaurin series for $\tfrac{1}{1 - x}$ is $\dfrac{1}{1- x}= \sum_{n=0}^\infty x^n$. But then we have\dots}
+	\[
+	\psol{x \cdot \dfrac{1}{1 - (-x^2)}= x \cdot \dfrac{1}{1 - (-x^2)}= x \sum_{n=0}^\infty (-x^2)^n= x \sum_{n=0}^\infty (-1)^n x^{2n}= \boxed{\sum_{n=0}^\infty (-1)^n x^{2n + 1}}}
+	\] \par\vspace{3.2cm}
+
+% (b)
+\item $\ds\int_0^x e^{-t^3} \;dt$ \par\vspace{0.6cm}
+
+\psol{\itshape We know that $\ds e^x= \ds\sum_{n=0}^\infty \dfrac{x^n}{n!}$, but then $e^{-t^3}= \ds\sum_{n=0}^\infty \dfrac{(-t^3)^n}{n!}= \sum_{n=0}^\infty (-1)^n\, \dfrac{t^{3n}}{n!}$. Therefore, we have\dots}
+	\[
+	\begin{aligned}
+	\psol{\int_0^x e^{-t^3} \;dt}&\psol{= \int_0^x \sum_{n=0}^\infty (-1)^n\, \dfrac{t^{3n}}{n!} \;dx} \\[0.3cm]
+	&\psol{= \sum_{n=0}^\infty \int_0^x (-1)^n\, \dfrac{t^{3n}}{n!} \;dx} \\[0.3cm]
+	&\psol{= \sum_{n=0}^\infty (-1)^n\, \dfrac{t^{3n+1}}{n! (3n + 1)} \bigg|_{t=0}^{t= x}} \\[0.3cm]
+	&\psol{= \sum_{n=0}^\infty (-1)^n\, \dfrac{x^{3n+1}}{n! (3n + 1)} - \sum_{n=0}^\infty (-1)^n\, \dfrac{0}{n! (3n + 1)}} \\[0.3cm]
+	&\psol{= \boxed{\sum_{n=0}^\infty (-1)^n\, \dfrac{x^{3n+1}}{n! (3n + 1)}}}
+	\end{aligned}
+	\]
+\end{enumerate}
+
+
+
+% Question 7
+\newpage
+\question[15] Let $f(x)= \sech x$ be the hyperbolic secant function. The table below provides $f^{(n)}(0)$ and lower and upper bounds for $f^{(n)}(x)$ on the interval $[-3, 2]$ for $n= 0, 1, \ldots, 5$. \par
+	\begin{table}[!ht]
+	\centering
+	\begin{tabular}{r||rrrrrrrrrrrr}
+	$n$ && $0$ && $1$ && $2$ && $3$ && $4$ && $5$ \\ \hline\hline
+	$f^{(n)}(0)$ && $1$ && $0$ && $-1$ && $0$ && $5$ && $0$ \\[0.1cm]
+	Lower Bound for $f^{(n)}(x)$ && $0$ && $-\frac{1}{2}$ && $-1$ && $-\frac{8}{5}$ && $-\frac{11}{5}$ && $-14$ \\[0.1cm]
+	Upper Bound for $f^{(n)}(x)$ && $1$ && $\frac{1}{2}$ && $\frac{1}{3}$ && $\frac{8}{5}$ && $5$ && $14$ \\ 
+	\end{tabular}
+	\end{table}
+
+\begin{enumerate}[(a)]
+% (a)
+\item Find the third-order Taylor polynomial, $T_3(x)$, for $\sech x$ centered at $x= 0$. Use $T_3(x)$ to approximate $\sech(1)$. \par\vspace{0.35cm}
+	\[
+	\psol{\hspace{-3.7cm}T_3(x)= \dfrac{f(0)}{0!} \, (x - 0)^0 + \dfrac{f'(0)}{1!} \, (x - 0)^1 + \dfrac{f''(0)}{2!} \,(x - 0)^2 + \dfrac{f'''(0)}{3!} \, (x - 0)^3= \dfrac{1}{1} \cdot 1 + \dfrac{0}{1} \, x + \dfrac{-1}{2} \, x^2 + \dfrac{0}{6} \, x^3= \boxed{1 - \dfrac{x^2}{2}}}
+	\] 
+	\[
+	\psol{\boxed{\sech(1) \approx T_3(1)= 1 - \dfrac{1^2}{2}= 1 - \dfrac{1}{2}= \dfrac{1}{2}}}
+	\] \par\vspace{0.3cm}
+
+% (b)
+\item Find an upper bound for the absolute error in the approximation from (a), using the table and the Taylor Remainder Theorem. \par\vspace{0.5cm}
+
+\psol{\itshape By the Taylor Remainder Theorem, the error is given by $\tfrac{f^(3+1)(E)}{(3 + 1)!}\, (1 - 0)^{3 + 1}= \tfrac{f^{(4)}(E)}{4!} \,1^4= \tfrac{f^{(4)}(E)}{24}$ for some $E$ between $0$ and $x=1$. From the table, we can see that the largest $|f^{(4)}(x)|$ is on the interval $[-3, 2]$ is $5$. But then, we have\dots}
+	\[
+	\psol{\boxed{|\text{Error}|= \left| \tfrac{f^{(4)}(E)}{24} \right| \leq \dfrac{5}{24}}}
+	\] \par\vspace{0.3cm}
+
+% (c)
+\item Use the table and the Taylor Remainder Theorem to find a single upper bound for the absolute error in approximating $\sech x$ by $T_3(x)$, valid for every $x$ in the interval $[-3, 2]$. \par\vspace{0.5cm}
+
+\psol{\itshape By the Taylor Remainder Theorem, the error is given by $\tfrac{f^(3+1)(E)}{(3 + 1)!}\, (x - 0)^{3 + 1}= \tfrac{f^{(4)}(E)}{4!} \,x^4= \tfrac{f^{(4)}(E)}{24} \, x^4$ for some $E$ between $0$ and $x$. We know that $|x^4| \leq |-3|^4= 3^4$ on the interval $[-3, 2]$. We also know that $E$ must also be between $[-3, 2]$, but then $|f^{(4)}(E)| \leq 5$ on the interval $[-3, 2]$. Therefore, we have\dots}
+	\[
+	\psol{\boxed{|\text{Error}|= \left| \tfrac{f^{(4)}(E)}{24} \, x^4 \right| \leq \dfrac{5}{24}\, \cdot 3^4= \dfrac{135}{8}}}
+	\] 
+\end{enumerate}
+
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

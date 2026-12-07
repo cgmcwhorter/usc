@@ -1,0 +1,314 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 122: Exam 3}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{11/18/2024}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{false} % Student: True; Instructor: False
+\usetikzlibrary{arrows.meta}
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+% Instruction Page
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.$_2$} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+% Question 1
+\newpage
+\question[12] Consider the plot of a function $f(x)$ given below.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1.2,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -0.5, xmax=10.5,
+	ymin= -5.5, ymax=5.5,
+	xtick={-2,0,...,10},
+	ytick={-6,-4,...,6},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\addplot[line width= 0.03cm,samples=5,domain= 0:2] ({x},{4});
+	\addplot[line width= 0.03cm,samples=5,domain= 2:5] ({x},{4 - 2*(x - 2)});
+	\addplot[line width= 0.03cm,samples=5,domain= 5:10] ({x},{-2});
+	
+	\vsol{\draw[draw=none,fill=red,opacity=0.25] (0,0) -- (2,0) -- (2,4) -- (0,4) -- (0,0);}
+	\vsol{\draw[draw=none,fill=blue,opacity=0.25] (2,0) -- (4,0) -- (2,4) -- (2,0);}
+	\vsol{\draw[draw=none,fill=green,opacity=0.25] (4,0) -- (5,-2) -- (5,0) -- (4,0);}
+	\vsol{\draw[draw=none,fill=orange,opacity=0.25] (5,0) -- (5,-2) -- (10,-2) -- (10,0) -- (5,0);}
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\]
+Using the above plot, compute the following: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+\item $\ds\int_0^2 f(x) \;dx$ \vsol{$= bh= 2(4)= \boxed{8}$} \vfill
+\item $\ds\int_2^5 f(x) \;dx$ \vsol{$\tfrac{1}{2}\,b_1 h_1 - \tfrac{1}{2}\, b_2 h_2= \tfrac{1}{2} (2) 4 - \tfrac{1}{2} (1) 2= 4 - 1= \boxed{3}$} \vfill
+\item $\ds\int_5^{10} f(x) \;dx$ \vsol{$= -bh= -5(2)= \boxed{-10}$} \vfill
+\end{enumerate}
+
+
+
+% Question 2
+\newpage
+\question[12] Showing all your work, compute the following: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item $\ds\int \left( 4x^5 + \dfrac{3}{x} \right) \;dx$ \vsol{$= \dfrac{4x^6}{6} + 3 \ln|x| + C= \boxed{\dfrac{2x^6}{3} + 3 \ln|x| + C}$} \vfill
+
+% (b)
+\item $\ds\int \left( \dfrac{1}{x^6} + 7^x \right) \;dx$ \vsol{$= \int \left( x^{-6} + 7^x \right) \;dx= \dfrac{x^{-5}}{-5} + \dfrac{7^x}{\ln 7} + C= \boxed{-\dfrac{1}{5x^5} + \dfrac{7^x}{\ln 7} + C}$} \vfill
+
+% (c)
+\item $\ds\int_0^1 \left( \sqrt{x} + \tfrac{13}{3} \right) \;dx$ \vsol{$= \int_0^1 \left( x^{1/2} + \tfrac{13}{3} \right) \;dx= \tfrac{2}{3}\, x^{3/2} + \tfrac{13}{3}\,x \bigg|_0^1= \left( \tfrac{2}{3} + \tfrac{13}{3} \right) - \left( 0 + 0 \right)= \boxed{5}$} \vfill
+\end{enumerate}
+
+
+
+% Question 3
+\newpage
+\question[12] Consider the plot of a function $f(x)$ given below.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1.2,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -0.5, xmax=10.5,
+	ymin= -0.5, ymax=10.5,
+	xtick={-2,0,...,10},
+	ytick={-4,-2,...,10},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\node at (9.45,7.5) {\Large$f(x)$};
+	\addplot[line width= 0.03cm,samples=100,domain= 0:10.5] ({x},{-1/4*(x - 1)*(x - 13) - 1});
+
+	\vsol{\draw[line width=0.03cm,fill=blue,opacity=0.25] (2,0) -- (4,0) -- (4,4) -- (2,4) -- (2,0);}
+	\vsol{\draw[line width=0.03cm,fill=blue,opacity=0.25] (4,0) -- (6,0) -- (6,7) -- (4,7) -- (4,0);}
+	\vsol{\draw[line width=0.03cm,fill=blue,opacity=0.25] (6,0) -- (8,0) -- (8,8) -- (6,8) -- (6,0);}
+	\vsol{\draw[line width=0.01cm,fill=blue,opacity=0.25] (8,0) -- (10,0) -- (10,7) -- (8,7) -- (8,0);}
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\]
+Showing all your work, approximate the integral below using a midpoint sum with $n= 4$ rectangles. {\itshape Be sure to sketch this sum on the plot above.}
+	\[
+	\int_2^{10} f(x) \;dx
+	\] \par\vspace{1cm}
+
+\vsol{\itshape If we use $n= 4$ rectangles, they all have width $\Delta x= \dfrac{b - a}{n}= \dfrac{10 - 2}{4}= \dfrac{8}{4}= 2$. So, we build rectangles on the intervals $[2, 4]$, $[4, 6]$, $[6, 8]$, and $[8, 10]$. Because the sum is a midpoint sum, we use the midpoint of each of these intervals for the $x_i$. Thus, we have\dots
+	\[
+	\begin{aligned}
+	\int_2^{10} f(x) \;dx &\approx \sum_{n=1}^4 f(x_i) \Delta x \\[0.3cm]
+	&= f(3) \cdot 2 + f(5) \cdot 2 + f(7) \cdot 2 + f(9) \cdot 2 \\[0.3cm]
+	&= 4 \cdot 2 + 7 \cdot 2 + 8 \cdot 2 + 7 \cdot 2 \\[0.3cm]
+	&= 8 + 14 + 16 + 14 \\[0.3cm]
+	&= \boxed{52}
+	\end{aligned}
+	\]
+}
+
+
+
+% Question 4
+\newpage
+\question[12] Use $u$-substitution to compute the following: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item $\ds\int_0^1 x e^{x^2} \;dx$ \par\vspace{1.5cm}
+
+\psol{\itshape Let $u= x^2$. Then $du= 2x \;dx$, so that $dx= \tfrac{1}{2x}\, du$. If $x= 1$, then $u= x^2= 1^2= 1$. If $x= 0$, then $u= x^2= 0^2= 0$. But then\dots}
+	\[
+	\psol{\int_0^2 x e^{x^2} \;dx= \int_0^1 x e^u \cdot \dfrac{1}{2x} \;du= \dfrac{1}{2} \int_0^1 e^u \;du= \dfrac{1}{2} \cdot e^u \bigg|_0^1= \dfrac{1}{2} (e^1 - e^0)= \boxed{\dfrac{e - 1}{4} \approx 0.859141}}
+	\] \par\vspace{5.15cm}
+
+% (b)
+\item $\ds\int (2x + 3)^5 \;dx$ \par\vspace{1.5cm}
+
+\psol{\itshape Let $u= 2x + 3$. Then $du= 2 \;dx$, so that $dx= \tfrac{1}{2}\, du$. But then\dots}
+	\[
+	\psol{\int (2x + 3)^5 \;dx= \int u^5 \cdot \dfrac{1}{2} \;du= \dfrac{1}{2} \int u^5 \;du= \dfrac{1}{2} \cdot \dfrac{u^6}{6} + C= \dfrac{u^6}{12} + C= \boxed{\dfrac{(2x + 3)^6}{12} + C}}
+	\]
+\end{enumerate}
+
+
+
+% Question 5
+\newpage
+\question[12]  A patient has $300$~mg of medication in their blood stream at 8~am. A device attached to the patient measures the rate of change in the level of medication in their bloodstream every $t$~hours. The data collected is in the table below. \par
+	\begin{table}[!ht]
+	\centering
+	\begin{tabular}{|l||c|c|c|c|c|c|c|} \hline
+	Time & $0$ & $2$ & $4$ & $6$ & $8$ \\ \hline
+	mg/hr & $-3$ & $-8$ & $-12$ & $-16$ & $-21$ \\ \hline
+	\end{tabular}
+	\end{table} \par
+Use a left-hand sum to approximate the amount of medication left in the patient's bloodstream after $8$~hours as accurately as possible. Is this approximation likely an over or under approximation? Explain your reasoning. \par\vspace{1cm}
+
+\vsol{\itshape Let the function given by the data be $M(t)$. We know that the amount of the medication left in the patient's bloodstream will be\dots
+	\[
+	\text{Amount Left}= \text{Original Amount} + \text{Net Change over 8 Hours}= \text{Original Amount} + \int_0^8 M(t) \;dt
+	\]
+To approximate the integral as accurately as possible, we should use as many rectangles as possible---meaning we use each interval possible: $[0, 2]$, $[2, 4]$, $[4, 6]$, and $[6, 8]$. We sketch the data and this left-hand Riemann sum below.
+	\[
+	\begin{tikzpicture}[x=1cm,y=0.3cm,>=Stealth,scale=0.7]
+	% Left-Riemann Sum
+	\foreach \a/\b/\h in {0/2/-3,2/4/-8,4/6/-12,6/8/-16} {%
+		\fill[blue,opacity=0.25] (\a,0) rectangle (\b,\h);
+		\draw[black,line width=0.03cm] (\a,0) rectangle (\b,\h);
+	}
+
+	% Dotted Line
+	\draw[black!40,densely dotted,thick] (0,-3) -- (2,-8) -- (4,-12) -- (6,-16) -- (8,-21);
+
+	% Data points
+	\foreach \x/\y in {0/-3,2/-8,4/-12,6/-16,8/-21}
+	\fill (\x,\y) circle[radius=1.5pt];
+
+	% Axes
+	\draw[->] (-0.4,0) -- (8.6,0) node[right] {Time};
+	\draw[->] (0,-21.5) -- (0,1.5) node[above] {mg/hr};
+
+	% Axes Labels
+	\node[above left] at (0,0) {$0$};
+	\foreach \x in {2,4,6,8}{%
+		\draw (\x,-0.22) -- (\x,0.22);
+		\node[above] at (\x,0.22) {$\x$};
+	}
+	\foreach \y in {-3,-8,-12,-16,-21}{%
+		\draw (-0.065,\y) -- (0.065,\y);
+		\node[left] at (-0.065,\y) {$\y$};
+	}
+	\end{tikzpicture}
+	\]
+But then\dots
+	\[
+	\int_0^8 M(t) \;dt \approx \sum_{n=1}^4 M(t_i) \Delta t= (-3)2 + (-8)2 + (-12)2 + (-16)2= -6 - 16 - 24 - 32= -78 \text{ mg}
+	\]
+Therefore, we estimate the amount of medication in the patient's bloodstream to be\dots
+	\[
+	\text{Amount Left}= \text{Original Amount} + \int_0^8 M(t) \;dt \approx 300 - 78= \boxed{222 \text{ mg}}
+	\]
+If we can assume that the level of medication in the bloodstream only decreases, then examining our sketch above, it seems we have underestimated the amount of medication that has left the bloodstream. But then our estimation of the amount of medication left in the patient's bloodstream is an overestimate.}
+
+
+
+% Question 6
+\newpage
+\question[12] The lower Hudson River is undergoing substantial pollution removal. A company estimates that approximately  $P(t)$ kg/day of pollutants are being removed from the river on day $t$. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item State the meaning of $P(7)= 300$ in a complete English sentence. Be sure to include units. \par\vspace{3.5cm}
+
+\psol{\itshape On the 7th day, pollutants were being removed at approximately 300~kg/day.} \par\vspace{4.8cm}
+
+% (b)
+\item State the meaning of $\ds\int_3^{16} P(t) \;dt = 3100$ in a complete English sentence. Be sure to include units. \par\vspace{3.5cm}
+
+\psol{\itshape Between days 3 and 16, a total of 3,100~kg of pollutants were removed from the river.}
+\end{enumerate}
+
+
+
+% Question 7
+\newpage
+\question[12] The marginal cost function (in thousands of dollars) for producing $q$ items of a product (in thousands of items) is given by $C'(q)= 26 - e^{-0.2q}$. The cost of producing 20~thousand items is \$535~thousand dollars. \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item Find the cost function, $C(q)$. \par\vspace{1cm}
+
+\psol{\itshape We know that $\ds C(q)= \int C'(q) \;dq$, up to a constant. But we have\dots}
+	\[
+	\psol{\int C'(q) \;dq= \int \left( 26 - e^{-0.2q} \right) \;dq= \int 26q - \dfrac{e^{-0.2q}}{-0.2} + C= 26q + 5e^{-0.2q} + K}
+	\]
+\psol{\itshape We know that cost of producing 20~thousand items is \$535~thousand dollars, i.e. $C(20)= 535$. But then\dots}
+	\[
+	\begin{gathered}
+	\psol{C(q)= 26q + 10e^{-0.1q} + K} \\[0.3cm]
+	\psol{C(20)= 26(20) + 5 e^{-0.2(20)} + K} \\[0.3cm]
+	\psol{535= 520 + 5e^{-4} + K} \\[0.3cm]
+	\psol{535= 520 + 0.09157819 + K} \\[0.3cm]
+	\psol{535= K + 520.09157819} \\[0.3cm]
+	\psol{K= 14.90842181}
+	\end{gathered}
+	\]
+\psol{\itshape Therefore, we have\dots}
+	\[
+	\psol{\boxed{C(q)= 26q + 5e^{-0.2q} + 14.90842181}}
+	\] \par\vspace{0.2cm}
+
+% (b)
+\item To the nearest dollar, find the fixed costs. \par\vspace{1cm}
+
+\psol{\itshape The fixed costs are\dots}
+	\[
+	\psol{C(0)= 26(0) + 5e^{-0.2(0)} + 14.90842181= 0 + 5 + 14.90842181= 19.90842181}
+	\]
+\psol{\itshape Therefore, the fixed costs are \$19,908.42.}
+\end{enumerate}
+
+
+
+% Question 8
+\newpage
+\question[12] Complete the following:
+
+\begin{enumerate}[(a)]
+% (a)
+\item Can $F(x)= x e^x - e^x + 6$ be an antiderivative for $f(x)= x e^x$? Explain.  \par\vspace{3cm}
+
+\psol{\itshape Yes. Recall that an antiderivative for a function $f(x)$ is a function $F(x)$ such that $F'(x)= f(x)$. Observe\dots}
+	\[
+	\psol{\dfrac{d}{dx} \left( x e^x - e^x + 6 \right)= (e^x + x e^x) - e^x + 0= xe^x}
+	\] \par\vspace{3cm}
+
+% (b)
+\item The general antiderivative for $f(x)= \dfrac{x^3}{x^2 + 1}$ is $F(x)= \tfrac{1}{2}\,x^2 - \tfrac{1}{2} \ln(x^2 + 1) + C$. Use this to compute the following:
+	\[
+	\int_0^1 \dfrac{x^3}{x^2 + 1} \;dx
+	\] \par\vspace{3cm}
+
+\psol{\itshape Recall the Fundamental Theorem of Calculus: if $F(x)$ is an antiderivative for $f(x)$, then $\ds\int_a^b f(x) \;dx= F(b) - F(a)$. But then\dots}
+	\[
+	\psol{\int_0^1 \dfrac{x^3}{x^2 + 1} \;dx= \tfrac{1}{2}\,x^2 - \tfrac{1}{2} \ln(x^2 + 1) \bigg|_0^1= \left( \tfrac{1}{2} - \tfrac{1}{2} \ln(2) \right) - \left( 0 - \tfrac{1}{2} \ln(1) \right)= \boxed{\dfrac{1 - \ln 2}{2} \approx 0.153426}}
+	\]
+\end{enumerate}
+
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

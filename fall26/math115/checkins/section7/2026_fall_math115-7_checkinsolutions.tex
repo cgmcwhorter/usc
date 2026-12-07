@@ -294,32 +294,131 @@ We can see this algebraically as well. Observe that $-\tfrac{\pi}{4}$ is $45^\ci
 
 
 
+% 10/26
+\checkin{10/26} Because the angle $\theta$ and $\theta \pm 2\pi$ are coterminal, $f(\theta)= f(\theta \pm 2\pi)$ for any trigonometric function $f(\theta)$, i.e. $\sin \theta, \cos \theta, \tan \theta$, etc. \pspace
+
+\sol The statement is \textit{true}. The values of the trigonometric functions only depend on the ratio of the signed sides of the triangle formed on the unit circle at angle $\theta$. Because the angles $\theta$ and $\theta \pm 2 \pi$ are coterminal, they form the same triangles. This means the signed ratios are the same---hence, the trigonometric values are the same. Furthermore, we know any periodic function $f(x)$ with period $c$ has the property that $f(x \pm c)= f(x)$. But then if $n$ is an integer, we have $f(x \pm nc)= f(x)$. For instance, $f(x + 3c)= f(x + 2c)= f(x + c)= f(x)$, i.e. $f(x + 3c)= f(x)$. As all the trigonometric functions have a period that is a multiple of $2\pi$, we know that $f(\theta)= f(\theta \pm 2\pi)$ for all the trigonometric functions. \par\vspace{1.3cm}
 
 
 
+% 10/27
+\checkin{10/27} The function $f(x)= 3 \sin(2\pi x)$ has amplitude 3 and period $2\pi$. \pspace
+
+\sol The statement is \textit{false}. We know that $\sin x$ has amplitude $1$. But then $3 \sin x$ has amplitude $3$. Furthermore, the period of $\sin(b x)$ is $\tfrac{2\pi}{b}$. But then the period of $\sin(2\pi x)$ is $\tfrac{2\pi}{2\pi}= 1$. \par\vspace{1.3cm}
 
 
 
+% 10/28
+\checkin{10/28} The period of $\cos\left( \dfrac{x}{6} \right)$ is $12 \pi$. \pspace
+
+\sol The statement is \textit{true}. We know the period of $\cos(b x)$ is $\tfrac{2\pi}{b}$. Therefore, the period of $\cos\left( \dfrac{x}{6} \right)$ is $\dfrac{2\pi}{\tfrac{1}{6}}= 12 \pi$. \par\vspace{1.3cm}
 
 
 
+% 10/29
+\checkin{10/29} $(2 - 2\sin x)(2 + 2\sin x)= 4 \cos^2 x$ \pspace
+
+\sol The statement is \textit{true}. Recall that $\sin^2 x + \cos^2 x= 1$ for all $x$. But then $\cos^2 x= 1 - \sin^2 x$. We then have\dots
+	\[
+	(2 - 2\sin x)(2 + 2\sin x)= 4 - 4 \sin x + 4 \sin x - 4 \sin^2 x= 4 - 4 \sin^2 x= 4(1 - \sin^2 x)= 4 \cos^2 x
+	\] \par\vspace{1.3cm}
 
 
 
+% 11/02
+\checkin{11/02} For an angle $\theta$ in Quadrant II, we have $\cos \theta= \sqrt{\dfrac{1 + \cos(2\theta)}{2}}$. \pspace
+
+\sol The statement is \textit{false}. We know that $\cos^2 \theta= \dfrac{1 + \cos(2\theta)}{2}$ for all $\theta$. But then $\cos \theta= \pm \sqrt{\dfrac{1 + \cos(2\theta)}{2}}$. If $\theta$ is in Quadrant~II, $\cos \theta < 0$, so that we must have $\cos \theta= -\sqrt{\dfrac{1 + \cos(2\theta)}{2}}$. \par\vspace{1.3cm}
 
 
 
+% 11/04
+\checkin{11/04} $\arctan(\infty)$ `$=$' $\dfrac{\pi}{2}$ \pspace
+
+\sol The statement is \textit{true}. We know that $\tan \theta$ is undefined at $\theta= \tfrac{\pi}{2}$. But we know that as $\theta$ `approaches' $\theta= \tfrac{\pi}{2}$ `from below', the values of $\tan \theta$ grow infinitely large and for such angles $\tan \theta$ is positive. Therefore, we can treat $\arctan(\infty)$ `$=$' $\dfrac{\pi}{2}$---though we really ought to have a limit to make this actually sensible. \par\vspace{1.3cm}
 
 
 
+% 11/05
+\checkin{11/05} The solutions to $6 \tan \theta - 2= 4$ are $\theta= \dfrac{\pi}{4} \pm \pi k$, where $k$ is an integer. \pspace
+
+\sol The statement is \textit{false}. If $6 \tan \theta - 2= 4$, then $6 \tan \theta= 6$, i.e. $\tan \theta= 1$. We know this is only true (on the interval $[0, 2\pi)$) for $\theta= \tfrac{\pi}{4}$ and $\theta= \tfrac{5\pi}{4}$. Therefore, all the solutions must have the form $\theta= \tfrac{\pi}{4} \pm 2\pi k$ and $\theta= \tfrac{5\pi}{4} \pm 2\pi k$, where $k$ is an integer. Of course, this could be written as $\theta= \tfrac{\pi}{4} \pm \pi k$, where $k$ is an integer. \par\vspace{1.3cm}
 
 
 
+% 11/10
+\checkin{11/10} If a trig equation has a solution, then it \textit{must} have infinitely many solutions. \pspace
+
+\sol The statement is \textit{true}. Moving everything over to one side of the equality, we can write a trigonometric equation as $f(\theta)= 0$, where $f(\theta)$ is a function of trigonometric functions. But we know that $f(\theta)= f(\theta \pm 2\pi n)$, where $n$ is an integer. But then there are infinitely many solutions to $f(\theta)= 0$, and hence the original equation. For instance, if we want to solve $4 \sin \theta= 2$, we can write this as $2 \sin \theta - 4= 0$, so that $f(\theta)= 4 \sin \theta - 2$. We know this has a solution $\theta= \tfrac{\pi}{6}$ (though this is not the only solution on $[0, 2\pi)$). But then $\theta \pm 2 \pi n= \tfrac{\pi}{6} \pm 2 \pi n$ are solutions to $4 \sin \theta - 2= 0$. But then $4 \sin \left( \tfrac{\pi}{6} \pm 2 \pi n \right) - 2= 0$, so that $4 \sin \left( \tfrac{\pi}{6} \pm 2 \pi n \right)= 2$, which shows that the original equation has infinitely many solutions. \par\vspace{1.3cm}
 
 
 
+% 11/11
+\checkin{11/11} Without a calculator, $\theta= 101^\circ$ \textit{could} be a solution to $\sin(2\theta)= 3 + 2\cos(\theta)$. \pspace
+
+\sol The statement is \text{false}. We know that $-1 \leq \cos(\theta) \leq 1$, so that $-2 \leq 2 \cos \theta \leq 2$, which forces $1 \leq 3 + 2 \cos \theta \leq 5$; that is, $3 + 2 \cos \theta$ is always at least 1. But $2 \cdot 101^\circ= 202^\circ$, which is in Quadrant~III, where $\sin \theta$ is negative. It cannot then be that $\sin(2\theta)= 3 + 2\cos(\theta)$, which would imply a positive equaled a negative. In fact, the only possible solutions would be a angle where $2 \theta$ was $\tfrac{\pi}{2} \pm 2 \pi n$ for some $n$, i.e. where $\sin(2\theta)= 1$. [Otherwise, the value of $3 + 2 \cos \theta$ would be outside the range of $\sin(2\theta)$.] But at these values, we know that $\theta= \tfrac{\pi}{4} \pm \pi n$ and $3 + 2 \cos \left( \tfrac{\pi}{4} \pm \pi n \right)= 3 + 2 \cdot \tfrac{1}{\sqrt{2}}= 3 + \sqrt{2} > 1$. So, there can be no solutions to the given equation. \par\vspace{1.3cm}
 
 
+
+% 11/12
+\checkin{11/12} For a triangle with sides $4, 5, 6$ and angles $41.4^\circ, 55.8^\circ, 82.8^\circ$, it must be true that $\dfrac{4}{\sin 41.4^\circ}= \dfrac{6}{\sin 82.8^\circ}$. \pspace
+
+\sol The statement is \textit{true}. By the Law of Sines, we know that $\tfrac{a}{\sin A}= \tfrac{b}{\sin B}$, where $a$ and $A$ are corresponding sides and angles of the triangle. We know the largest side corresponds to the largest angle, the smallest side corresponds to the smallest angle, and the most `medium' side corresponds to the most `medium' angle in a triangle. But then, the sides $4$ and $41.4^\circ$, and $6$ and $82.8^\circ$, respectively, must correspond. Therefore, by Law of Sines, we have $\dfrac{4}{\sin 41.4^\circ}= \dfrac{6}{\sin 82.8^\circ}$. \par\vspace{1.3cm}
+
+
+
+% 11/16
+\checkin{11/16} Law of Cosines is the generalization of the Pythagorean Theorem to any triangle. \pspace
+
+\sol The statement is \textit{true}. We know the Law of Cosines gives $c^2= a^2 + b^2 - 2ab \cos C$, where $a, b, c$ are sides of a triangle and $C$ is the angle corresponding to side $c$. Applying this to a right-triangle (choosing $c$ to be the hypotenuse and $C$ to be the right angle), we have\dots
+	\[
+	c^2= a^2 + b^2 - 2ab \cos C= a^2 + b^2 - 2ab \cos(90^\circ)= a^2 + b^2 - 2ab(0)= a^2 + b^2
+	\]
+That is, $c^2= a^2 + b^2$ for a right triangle. But the Law of Cosines is true for \textit{any} triangle, not just right triangles like the Pythagorean Theorem. Therefore, the Law of Cosines is the generalization of the Pythagorean Theorem to any triangle. \par\vspace{1.3cm}
+
+
+
+% 11/17
+\checkin{11/17} $\csc\left(\dfrac{7\pi}{3} \right)= \dfrac{2}{\sqrt{3}}$ \pspace
+
+\sol The statement is \textit{true}. We know the reference angle for $\tfrac{7\pi}{3}$ is $\tfrac{\pi}{3}$. The angle $\tfrac{7\pi}{3}$ is in Quadrant~I, where $\csc \theta$ is positive. We know that $\sin \left( \tfrac{\pi}{3} \right)= \tfrac{\sqrt{3}}{2}$. Therefore, $\csc\left(\tfrac{7\pi}{3} \right)= \dfrac{\;\;1\;\;}{\sin \left( \tfrac{\pi}{3} \right)}= \tfrac{2}{\sqrt{3}}$. \par\vspace{1.3cm}
+
+
+
+% 11/30
+\checkin{11/30} The average rate of change for $f(x)$ on an interval $[a, b]$ is the slope of the line through the points $\big(a, f(a) \big)$ and $\big(b, f(b) \big)$. \pspace
+
+\sol The statement is \textit{true}. The average rate of change for a function is the slope of the line through the endpoints of that interval. So, the average rate of change for a function $f(x)$ on an interval $[a, b]$ is\dots
+	\[
+	\dfrac{f(b) - f(a)}{b - a}
+	\] \pspace
+
+
+
+% 12/01
+\checkin{12/01} The vertex form of $-x^2 - 6x - 11$ is $2 - (x - 3)^2$. \pspace 
+
+\sol The statement is \textit{false}. We can see this clearly by simply expanding $2 - (x - 3)^2$ to obtain the standard form: $2 - (x - 3)^2= 2 - (x^2 - 6x + 9)= 2 - x^2 + 6x - 9= -x^2 - 6x - 7 \neq -x^2 - 6x - 11$. Of course, we can find the vertex form of $-x^2 - 6x - 11$. For instance, using the evaluation method, we know the vertex occurs at $x= -\tfrac{b}{2a}= -\tfrac{-6}{2(-1)}= -\tfrac{6}{2}= -3$. The $y$-coordinate at $x= -3$ is $-(-3)^2 - 6(-3) - 11= -9 + 18 - 11= 9 - 11= -2$. Therefore, the vertex form is $a(x - P)^2 + Q= -1\big(x - (-3) \big)^2 + (-2)= -(x + 3)^2 - 2$. Of course, we can also find the vertex form by completing the square:
+	\[
+	\begin{gathered}
+	-x^2 - 6x - 11 \\
+	-(x^2 + 6x + 11) \\
+	-\left( x^2 + 6x + 9 - 9 + 11 \right) \\
+	-\left( \big(x + 3 \big)^2 + 2 \right) \\
+	-(x + 3)^2 - 2
+	\end{gathered}
+	\]
+
+
+
+% 12/02
+\checkin{12/02} If $9515x^2 - 1911x - 36$ has roots $\tfrac{12}{55}$ and $-\tfrac{3}{173}$, then this polynomial factors as $\left(x - \tfrac{12}{55} \right) \left(x + \tfrac{3}{173} \right)$. \pspace
+
+\sol The statement is \textit{false}. By the Fundamental Theorem of Algebra, we know that a polynomial of degree $n$ factors (at least over the complex numbers) as $a(x - r_1)(x - r_2) \cdots (x - r_n)$, where $a$ is the leading coefficient and the $r_i$ are the roots. Therefore, the given polynomial factors as\dots
+	\[
+	9515x^2 - 1911x - 36= 9515 \left(x - \tfrac{12}{55} \right) \left(x + \tfrac{3}{173} \right)= 55 \left(x - \tfrac{12}{55} \right) \cdot 173 \left(x + \tfrac{3}{173} \right)= (55x - 12)(173x + 3)
+	\]
+The given answer forgot to multiply by the leading coefficient. One could see that the given answer was incorrect because  its leading coefficient was $1$, while the actual polynomial had a leading coefficient of 9515. 
 
 
 \end{document}

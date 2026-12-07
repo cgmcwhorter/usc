@@ -1,0 +1,629 @@
+\documentclass[12pt,letterpaper,addpoints]{exam}
+\usepackage[lmargin=1in,rmargin=1in,tmargin=1in,bmargin=1in]{geometry}
+\usepackage{../style/exams}
+
+% -------------------
+% Course & Exam Information
+% -------------------
+\newcommand{\course}{MATH 115: Exam 3}
+\newcommand{\term}{Fall --- 2026}
+\newcommand{\examdate}{11/18/2024}
+\newcommand{\timelimit}{75 Minutes}
+
+\setbool{hideans}{false} % Student: True; Instructor: False
+
+\usepackage{cancel}		% Use Cancel
+\usetikzlibrary{calc,angles,quotes,arrows.meta,decorations.markings}
+
+
+% -------------------
+% Content
+% -------------------
+\begin{document}
+
+% Instruction Page
+\examtitle
+\instructions{Write your name on the appropriate line on the exam cover sheet. This exam contains \numpages\ pages (including this cover page) and \numquestions\ questions. Check that you have every page of the exam. Answer the questions in the spaces provided on the question sheets. Be sure to answer every part of each question and show all your work. If you run out of room for an answer, continue on the back of the page --- being sure to indicate the problem number.$_1$} 
+\bottomline
+\newpage
+
+
+% -------------------
+% Questions
+% -------------------
+\begin{questions}
+
+
+% Question 1
+\newpage
+\question[6] Compute the following: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+\item $\sin\left( \dfrac{\pi}{3} \right)= \psol{\boxed{\dfrac{\sqrt{3}}{2}}}$ \vfill
+\item $\cos \left( \dfrac{\pi}{4} \right)= \psol{\boxed{\dfrac{1}{\sqrt{2}}}}$ \vfill
+\item $\sin \left( \dfrac{7\pi}{6} \right)= \psol{-\sin \left( \dfrac{\pi}{6} \right)= \boxed{-\dfrac{1}{2}}}$ \vfill
+\item $\cos \left( \dfrac{11\pi}{6} \right)= \psol{\cos \left( \dfrac{\pi}{6} \right)= \boxed{\dfrac{1}{2}}}$ \vfill
+\item $\arcsin \left( \dfrac{1}{2} \right)= \psol{\boxed{\dfrac{\pi}{6}}}$ \vfill
+\item $\arctan \left( \sqrt{3} \right)= \psol{\boxed{\dfrac{\pi}{3}}}$ \vfill
+\end{enumerate}
+
+
+
+% Question 2
+\newpage
+\question[6] Compute the following: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+\item $\tan\left( \dfrac{5\pi}{6} \right)= \psol{-\tan \left( \dfrac{\pi}{6} \right)= \boxed{-\dfrac{1}{\sqrt{3}}}}$ \vfill
+\item $\sin \left( -\dfrac{4\pi}{3} \right)= \psol{-\sin \left( \dfrac{\pi}{3} \right)= \boxed{-\dfrac{\sqrt{3}}{2}}}$ \vfill
+\item $\sec \left( \pi \right)= \psol{\dfrac{1}{\cos(\pi)}= \dfrac{1}{-1}= \boxed{-1}}$ \vfill
+\item $\csc \left( \dfrac{\pi}{4} \right)= \psol{\dfrac{1}{\sin \left( \tfrac{\pi}{4} \right)}= \dfrac{1}{\;\;\tfrac{1}{\sqrt{2}}\;\;}= \boxed{\sqrt{2}}}$ \vfill
+\item $\arcsin(1)= \psol{\boxed{\dfrac{\pi}{2}}}$ \vfill
+\item $\arctan(\text{`}\infty\text{'})= \psol{\boxed{\dfrac{\pi}{2}}}$ \vfill
+\end{enumerate}
+
+
+
+% Question 3
+\newpage
+\question[6] Compute the area of the triangle shown below. \textit{The triangle is not necessarily drawn to scale.}
+	\[
+	\begin{tikzpicture}
+	\draw[line width=0.03cm] (0,0) -- (5,0) -- (8,3) -- (0,0);
+	\node at (2.6,-0.4) {$5$};
+	\node at (4.7,0.3) {$110^\circ$};
+	\node at (6.92,2.3) {$40^\circ$};
+	\node at (3.9,1.9) {$20$};
+	\node at (1.8,0.33) {\psol{$30^\circ$}};
+	\end{tikzpicture}
+	\] \pspace
+
+\vsol{\itshape We know the area of a triangle is given by $A= \tfrac{1}{2} \, ab \sin C$, where $a, b$ are sides of the triangle and $C$ is the angle between the sides. The angles of a triangle must add to $180^\circ$. Given the triangle has angles of $40^\circ$ and $110^\circ$, the remaining angle must be $180^\circ - (40^\circ + 110^\circ)= 180^\circ - 150^\circ= 30^\circ$. We then have\dots \par\vspace{0.1cm}
+	\[
+	A= \tfrac{1}{2} \, ab \sin C= \tfrac{1}{2}\,(20) 5 \sin(30^\circ)= \tfrac{1}{2}\,(20) 5 \cdot \tfrac{1}{2}= \boxed{25}
+	\] \par\vspace{0.2cm}
+Alternatively, we can find this directly using the fact that the area of a triangle is $A= \tfrac{1}{2} \,bh$. [This is essentially deriving the fact that $A= \tfrac{1}{2} \, ab \sin C$.] Construct a perpendicular as shown below.
+	\[
+	\begin{tikzpicture}[scale=0.70]
+	\draw[line width=0.03cm] (0,0) -- (5,0) -- (8,3) -- (0,0);
+	\node at (2.6,-0.4) {$5$};
+	\node at (4.7,0.3) {$110^\circ$};
+	\node at (6.92,2.3) {$40^\circ$};
+	\node at (3.9,1.9) {$20$};
+	\node at (1.8,0.33) {$30^\circ$};
+	
+	\draw[line width=0.03cm,dotted] (8,3) -- (8,0) -- (5,0);
+	\draw[line width=0.03cm] (7.8,0) -- (7.8,0.2) -- (8,0.2);
+	\node at (8.3,1.4) {$h$};
+	\end{tikzpicture}
+	\] 
+Orienting the original triangle as above, we know that $b= 5$. We need only find the height, $h$, shown above, in the triangle on the right. But we can examine the bigger right triangle formed by the triangle on the left and on the right. We know that $\sin(30^\circ)= \tfrac{h}{20}$. But then $h= 20 \sin(30^\circ)= 20 \cdot \tfrac{1}{2}= 10$. But then the area of the original triangle is\dots
+	\[
+	A= \tfrac{1}{2}\,bh = \tfrac{1}{2} \cdot 5 \cdot 10= \boxed{25}
+	\]
+One could also construct the triangle below and use the fact that $\sin(30^\circ)= \tfrac{h}{5}$.
+	\[
+	\begin{tikzpicture}[scale=0.70]
+	\draw[line width=0.03cm] (0,0) -- (5,0) -- (8,3) -- (0,0);
+	\node at (2.6,-0.4) {$5$};
+	\node at (4.3,0.3) {$110^\circ$};
+	\node at (6.92,2.3) {$40^\circ$};
+	\node at (3.9,1.9) {$20$};
+	\node at (1.8,0.33) {$30^\circ$};
+	
+	\draw[line width=0.03cm,dashed] (5,0) -- (4.38356,1.64384);
+	\draw[line width=0.03cm] (4.196296,1.573611) -- (4.266520,1.386345) -- (4.453786,1.456570);
+	\node at (5.0,1.0) {$h$};
+	\end{tikzpicture}
+	\] 
+Then $A= \tfrac{1}{2}\,bh= \tfrac{1}{2}\, (20) \big( 5 \sin(30^\circ) \big)= \tfrac{1}{2}\ (20) \cdot \left(5 \cdot \tfrac{1}{2} \right)= \boxed{25}$\,.
+
+\vfill {\itshape\tiny Note. The triangle, as presented, is not a possible triangle. By the Law of Sines, we should have $\tfrac{20}{\sin(110^\circ)}= \tfrac{5}{\sin(40^\circ)}$, but these are not equal. So, the triangle, as given, does not exist.}
+}
+
+
+
+% Question 4
+\newpage
+\question[6] Find \textit{all} the solutions to the equation given below \textit{in degrees}. 
+	\[
+	2 \tan\left( \theta + 15^\circ \right) + 5= 3
+	\] \pspace
+
+\vsol{\itshape We have\dots
+	\[
+	\begin{gathered}
+	2 \tan\left( \theta + 15^\circ \right) + 5= 3 \\[0.3cm]
+	2 \tan\left( \theta + 15^\circ \right)= -2 \\[0.3cm]
+	\tan\left( \theta + 15^\circ \right)= -1
+	\end{gathered}
+	\]
+The only angles on the interval $[0, 360^\circ)$ such that tangent is $-1$ are $135^\circ$ and $315^\circ$. All other solutions must be $2\pi$ rotations of these. But then (letting $k$ represent an integer), we have\dots\pspace
+	\[
+	\begin{aligned}
+	\theta + 15^\circ&= 135^\circ \pm 360^\circ k &\qquad\qquad \theta + 15^\circ&= 315^\circ \pm 360^\circ k \\[0.3cm]
+	\theta&= 120^\circ \pm 360^\circ k &\qquad\qquad \theta&= 300^\circ \pm 360^\circ k
+	\end{aligned}
+	\] \pspace
+Therefore, the solutions are\dots
+	\[
+	\boxed{%
+	\begin{gathered}
+	120^\circ \pm 360^\circ k \\
+	300^\circ \pm 360^\circ k
+	\end{gathered}}
+	\] \pspace
+Because these family of solutions differ by $180^\circ$ and $360^\circ$ is a multiple of $180^\circ$, these solutions can also be expressed as $120^\circ \pm 180^\circ k$.}
+
+
+
+% Question 5
+\newpage
+\question[6] Find \textit{all} the solutions to the equation given below. Be sure to express your answer \textit{in radians}. 
+	\[
+	(\sin x - \cos x)(\sin x + \cos x)= 1
+	\] \pspace
+
+\vsol{\itshape Using the identity $\cos(2x)= \cos^2 x - \sin^2 x$, we have\dots
+	\[
+	\begin{gathered}
+	(\sin x - \cos x)(\sin x + \cos x)= 1 \\[0.3cm]
+	\sin^2 x + \sin x \cos x - \sin x \cos x - \cos^2 x= 1 \\[0.3cm]
+	\sin^2 x - \cos^2 x= 1 \\[0.3cm]
+	\cos^2 x - \sin^2 x= -1 \\[0.3cm]
+	\cos(2x)= -1
+	\end{gathered}
+	\]
+The only angle in $[0, 2\pi)$ such that cosine is $-1$ is $\pi$. All other solutions are $2\pi$ rotations of this solution. But then (letting $k$ be an integer), we have\dots
+	\[
+	\begin{gathered}
+	2x= \pi \pm 2\pi k \\[0.3cm]
+	\boxed{x= \dfrac{\pi}{2} \pm \pi k}
+	\end{gathered}
+	\]
+Alternatively, we have\dots
+	\[
+	\begin{gathered}
+	(\sin x - \cos x)(\sin x + \cos x)= 1 \\
+	\sin^2 x + \sin x \cos x - \sin x \cos x - \cos^2 x= 1 \\
+	\sin^2 x - \cos^2 x= 1 \\
+	\end{gathered}
+	\]
+We can now use the identity $\sin^2 x + \cos^2 x= 1$ to find $\sin^2 x= 1 - \cos^2 x$. But then\dots
+	\[
+	\begin{gathered}
+	\sin^2 x - \cos^2 x= 1 \\
+	(1 - \cos^2 x) - \cos^2 x= 1 \\
+	1 - 2 \cos^2 x= 1 \\
+	-2 \cos^2 x= 0 \\
+	\cos^2 x= 0 \\
+	\cos x= 0 
+	\end{gathered}
+	\]
+The only angles in $[0, 2\pi)$ such that cosine is $0$ are $\tfrac{\pi}{2}$ and $\tfrac{3\pi}{2}$. All other solutions are $2\pi$ radian rotations of these. So, the solutions are $\tfrac{\pi}{2} \pm 2\pi k$ and $\tfrac{3\pi}{2} \pm 2\pi k$, where $k$ is an integer. But $\tfrac{\pi}{2}$ and $\tfrac{3\pi}{2}$ are simply $\pi$ radian rotations of each other. Every $2\pi$ radian rotation of an angle is simply a $\pi$ rotation applied twice. Therefore, we can express the solutions as $\tfrac{\pi}{2} \pm \pi k$, where $k$ is an integer. 
+
+One could also solve the system above similarly by substituting $\cos^2 x= 1 - \sin^2 x$ to find $\sin^2 x - (1- \sin^2 x)= 1$, which implies $2 \sin^2 x= 2$, i.e. $\sin^2 x= 1$. But then we need angles such that sine is $\pm 1$. This leads to the exact same solutions and representations described in the cosine case.}
+
+
+
+% Question 6
+\newpage
+\question[6] Prove the following trigonometric identity:
+	\[
+	\sin(2x)= (\sin x + \cos x + 1)(\sin x + \cos x - 1)
+	\] \pspace
+
+\vsol{\itshape Working with the right-hand side and using the fact that $\sin^2 x + \cos^2 x= 1$ and $\sin(2x)= 2 \sin x \cos x$, we have\dots
+	\[
+	\begin{gathered}
+	(\sin x + \cos x + 1)(\sin x + \cos x - 1) \\[0.3cm]
+	(\sin^2 x + \sin x \cos x - \sin x) + (\cos x \sin x + \cos^2 x - \cos x) + (\sin x + \cos x - 1) \\[0.3cm]
+	\sin^2 x + \sin x \cos x - \cancel{\sin x} + \sin x \cos x + \cos^2 x - \cancel{\cos x} + \cancel{\sin x} + \cancel{\cos x} - 1 \\[0.3cm]
+	2 \sin x \cos x + \sin^2 x + \cos^2 x - 1 \\[0.3cm]
+	2 \sin x \cos x + 1 - 1 \\[0.3cm]
+	\sin(2x)
+	\end{gathered}
+	\]%
+}
+
+
+
+% Question 7
+\newpage
+\question[6] If $x= 3 \sec \theta$ and $y= 3 \sec \theta \tan \theta$, use appropriate trigonometric identities and algebra to simplify the following expression as much as possible:
+	\[
+	\dfrac{y}{\sqrt{x^2 - 9}}
+	\] \pspace
+
+\vsol{\itshape Dividing the identity $\sin^2 x + \cos^2 x= 1$ by $\cos^2 x$, we know $\tan^2 x + 1= \sec^2 x$. But then $\tan^2 x= \sec^2 x - 1$. But then\dots
+	\[
+	\begin{gathered}
+	\dfrac{y}{\sqrt{x^2 - 9}} \\[0.5cm]
+	\dfrac{3 \sec \theta \tan \theta}{\sqrt{(3 \sec \theta)^2 - 9}} \\[0.5cm]
+	\dfrac{3 \sec \theta \tan \theta}{\sqrt{9 \sec^2 \theta - 9}} \\[0.5cm]
+	\dfrac{3 \sec \theta \tan \theta}{\sqrt{9 ( \sec^2 \theta - 1)}} \\[0.5cm]
+	\dfrac{3 \sec \theta \tan \theta}{\sqrt{9 \tan^2 \theta}} \\[0.5cm]
+	\dfrac{3 \sec \theta \tan \theta}{3 \tan \theta} \\[0.5cm]
+	\boxed{\sec \theta}
+	\end{gathered}
+	\]%
+}
+
+
+
+% Question 8
+\newpage
+\question[6] Compute the area and perimeter of the shaded region below.
+	\[
+	\begin{tikzpicture}
+	\definecolor{darkpurple}{RGB}{75,20,100}
+	\def\r{2.5}
+
+	% Circular Shading
+	\fill[opacity=0.3,darkpurple] (0,0) -- (\r,0) arc[start angle=0, end angle=225, radius=\r] -- cycle;
+
+	% Sector Outline
+	\draw[thin] (0,0) circle[radius=\r];
+	\draw[very thick] (0,0) -- (\r,0) arc[start angle=0, end angle=225, radius=\r] -- cycle;
+
+	% Radius
+	\node[below] at ({\r/2},0) {$6$};
+
+	% Angle Mark
+	\draw (225:0.55) arc[start angle=225, end angle=360, radius=0.55];
+	\node at (292.5:0.95) {$135^\circ$};
+	
+	% Answer Angle Mark
+	\vsol{\draw (0:0.3) arc[start angle=0, end angle=225, radius=0.3];}
+	\vsol{\node at (162.5:0.7) {$225^\circ$};}
+	\end{tikzpicture}
+	\] \par\vspace{1.3cm}
+
+\vsol{\itshape \noindent {\bfseries Area.} We know that the area of a circular sector is $A= \tfrac{1}{2}\, \theta \,r^2$, where $\theta$ is expressed in radians. The angle of the circular sector is $360^\circ - 135^\circ= 225^\circ$, which is $225^\circ \cdot \tfrac{\pi}{180}= \tfrac{5\pi}{4}$. Therefore, the area is\dots
+	\[
+	A= \tfrac{1}{2}\, \theta \,r^2= \tfrac{1}{2} \cdot \dfrac{5\pi}{4} \cdot 6^2= \boxed{\dfrac{45\pi}{2}}
+	\]
+Alternatively, we know the area of the whole circle is $A= \pi r^2= \pi (6^2)= 36 \pi$. The proportion of the circle shaded is $\tfrac{225}{360}= \tfrac{5}{8}$. Therefore, the shaded area is $\tfrac{5}{8} \cdot 36 \pi= \tfrac{45\pi}{2}$. \par\vspace{1.3cm}
+
+\noindent {\bfseries Perimeter.} The perimeter of the shaded region consists of the two radii segments and the circular arc. The two radii segments have length $6$, for a total length of $6 + 6= 12$. We know the length of a circular arc is $s= r \theta$, where $\theta$ is expressed in radians. We know that $\theta= \tfrac{5\pi}{4}$ and $r= 6$. So, $s= 6 \cdot \tfrac{5\pi}{4}= \tfrac{15\pi}{2}$. Alternatively, we know the circumference of the whole circle is $C= 2\pi r= 2 \pi (6)= 12 \pi$. The circular arc shaded represents $\tfrac{225}{360}= \tfrac{5}{8}$ of the total circumference. Therefore, the length of the shaded arc is $\tfrac{5}{8} \cdot 12\pi= \tfrac{15\pi}{2}$. Therefore, the perimeter is\dots
+	\[
+	P= \text{Two Radii Length} + \text{Circular Arc Length}= \boxed{12 + \dfrac{15\pi}{2}}
+	\]%
+}
+
+
+
+% Question 9
+\newpage
+\question[6] Given that $\cos \theta= -\dfrac{2}{3}$ and $\sin \theta < 0$, compute $\tan \theta$. \pspace
+
+\vsol{\itshape We know that $\cos \theta= -\tfrac{2}{3}$ (so that $\theta$ is in Quadrant~II or Quadrant~III) and $\sin \theta < 0$ (so that $\theta$ is in Quadrant~III or Quadrant~IV). Therefore, $\theta$ is in Quadrant~III. We construct a right triangle (using a reference angle for $\theta$, say $\phi$, which will give the same value for $\tan \theta$) such that the given information remains the same. \pspace
+
+We know that $\cos \theta= \tfrac{\text{adj}}{\text{hyp}}$, so we choose these adjacent side to have length $-2$ (as it `points' left) and hypotenuse to have length $3$. By the Pythagorean Theorem, we know that $a^2 + (-2)^2= 3^2$, so that $a^2 + 4= 9$, which implies that $a^2= 5$. Therefore, we know that $a= \pm \sqrt{5}$, which means $a= -\sqrt{5}$ (as it `points' downwards). This gives us the diagram below. 
+	\[
+	\begin{tikzpicture}[scale=1, >=Stealth,line cap=round, line join=round]
+	% Axes
+	\draw[thick,->] (-3.3,0) -- (3.3,0);
+	\draw[thick,->] (0,-3.3) -- (0,3);
+
+	% Triangle & Labels
+	\draw[thick] (-2,0) -- (-2,-3) node[midway,left] {$-\sqrt{5}$} -- (0,0) node[midway,below right,xshift= -0cm] {$3$};
+	\node[above] at (-1.3,0) {$-2$};
+
+	% Right-Angle
+	\draw (-2,-0.18) -- (-1.82,-0.18) -- (-1.82,0);
+
+	% Theta & Marker
+	\draw[->] (0.42,0) arc[start angle=0,end angle=236.31,radius=0.42]; 
+	\node at (115:0.64) {$\theta$};
+
+	% Phi
+	\draw (-0.72,0) arc[start angle=180,end angle=236.31,radius=0.72];
+	\node at (208.15:0.94) {$\phi$};
+	\end{tikzpicture}
+	\]
+But then, we have\dots
+	\[
+	\tan \theta= \dfrac{\text{opp}}{\text{adj}}= \dfrac{-\sqrt{5}}{-2}= \boxed{\dfrac{\sqrt{5}}{2}}
+	\] \par\vspace{1cm}
+Alternatively, we know that $\sin^2 \theta + \cos^2 \theta= 1$, so that $\sin^2 \theta + \left( -\tfrac{2}{3} \right)^2= 1$. This implies $\sin^2 \theta + \tfrac{4}{9}= 1$, which means $\sin^2 \theta= \tfrac{5}{9}$. Therefore, $\sin \theta= \pm\tfrac{\sqrt{5}}{3}$, and because $\sin \theta < 0$, we know $\sin \theta= -\tfrac{\sqrt{5}}{3}$. But then\dots
+	\[
+	\tan \theta= \dfrac{\sin \theta}{\cos \theta}= \dfrac{\;\;-\dfrac{\sqrt{5}}{3}\;\;}{-\dfrac{2}{3}}= \boxed{\dfrac{\sqrt{5}}{2}}
+	\]%
+}
+
+
+
+% Question 10
+\newpage
+\question[6] Showing all your work, compute the following: \par\vspace{0.3cm}
+
+\begin{enumerate}[(a)]
+% (a)
+\item $\sin \left( \arcsin \left( \dfrac{\pi}{9} \right) \right)$ \par\vspace{2cm}
+
+\psol{\itshape We know that $\sin x$ and $\arcsin x$ are inverses of each other, i.e. $\sin(\arcsin x)= x$. Therefore, we have\dots} \pspace
+	\[
+	\psol{\boxed{\sin \left( \arcsin \left( \dfrac{\pi}{9} \right) \right)= \dfrac{\pi}{9}}}
+	\] \par\vspace{4.4cm}
+
+% (b)
+\item $\cos \left( \sin^{-1} \left(-\dfrac{1}{3} \right) \right)$ \par\vspace{0.5cm}
+
+\vsol{\itshape\small Let $\theta= \sin^{-1} \left( -\tfrac{1}{3} \right)$, i.e. $\sin \theta= -\tfrac{1}{3}$. We know that $\sin \theta < 0$ (so that $\theta$ is in Quadrant~III or Quadrant~IV) and that $\sin^{-1} x$ produces `angles' in $[-\tfrac{\pi}{2}, \tfrac{\pi}{2}]$. So, $\theta \in [-\tfrac{\pi}{2}, 0]$ and is in Quadrant~IV. We know also that $\sin \theta= \tfrac{\text{opp}}{\text{hyp}}$. So, we choose the opposite side to have length $-1$ (because the side `points' downwards) and hypotenuse $3$. From the Pythagorean Theorem, we know $a^2 + (-1)^2= 3^2$, so that $a^2 + 1= 9$, but then $a^2= 8$, so that $a= \pm \sqrt{8}= \pm 2 \sqrt{2}$. This implies $a= 2 \sqrt{2}$. Therefore, $\cos \left( \sin^{-1} \left(-\tfrac{1}{3} \right) \right)= \cos \theta= \tfrac{2 \sqrt{2}}{3}$.
+	\[
+	\begin{tikzpicture}[scale=0.5, >=Stealth,line cap=round, line join=round]
+	% Axes
+	\draw[thick,->] (-3.3,0) -- (3.3,0);
+	\draw[thick,->] (0,-3.3) -- (0,3);
+
+	% Triangle & Labels
+	\draw[thick] (2,0) -- (2,-3) node[midway,right] {\scriptsize$-1$} -- (0,0) node[midway,left,xshift= -0cm] {\scriptsize$3$};
+	\node[above] at (0.9,0) {\scriptsize$2\sqrt{2}$};
+
+	% Right-Angle
+	\draw (2,-0.18) -- (1.82,-0.18) -- (1.82,0);
+
+	% Phi
+	\draw (0.72,0) arc[start angle=0,end angle= -57,radius=0.72];
+	\node at (-25:0.94) {\scriptsize$\phi$};
+	\end{tikzpicture}
+	\]
+Alternatively, from the argument above, we know $\theta$ is in Quadrant~IV (where $\cos \theta > 0$) and that $\sin^2 \theta + \cos^2 \theta= 1$. But then $\left( -\tfrac{1}{3} \right)^2 + \cos^2 \theta= 1$, which implies $\cos^2 \theta= \tfrac{8}{9}$, i.e. $\cos \theta= \pm \tfrac{2 \sqrt{2}}{3}$. Because $\cos \theta > 0$, we know that $\cos \theta= \tfrac{2 \sqrt{2}}{3}$.
+	\[
+	\boxed{\cos \left( \sin^{-1} \left(-\dfrac{1}{3} \right) \right)= \dfrac{2 \sqrt{2}}{3}}
+	\]%
+}
+\end{enumerate}
+
+
+
+% Question 11
+\newpage
+\question[6] Use the half-angle identity to compute the exact value of $\sin(-15^\circ)$. \pspace
+
+\vsol{\itshape We know that $\sin^2 \theta= \dfrac{1 - \cos(2\theta)}{2}$. But then\dots
+	\[
+	\begin{aligned}
+	\sin^2(-15^\circ)&= \dfrac{1 - \cos\big(2 (-15^\circ) \big)}{2} \\[0.3cm]
+	\sin^2(-15^\circ)&= \dfrac{1 - \cos(-30^\circ)}{2} \\[0.3cm]
+	\sin^2(-15^\circ)&= \dfrac{1 - \tfrac{\sqrt{3}}{2}}{2} \cdot \dfrac{2}{2} \\[0.3cm]
+	\sin^2(-15^\circ)&= \dfrac{2 - \sqrt{3}}{4} \\[0.3cm]
+	\sin(-15^\circ)&= \pm \sqrt{\dfrac{2 - \sqrt{3}}{4}} \\[0.3cm]
+	\sin(-15^\circ)&= \pm\dfrac{\sqrt{2 - \sqrt{3}}}{2} \\[0.3cm]
+	\end{aligned}
+	\]
+Because $-15^\circ$ is in Quadrant~IV, where $\sin \theta < 0$, we know that\dots
+	\[
+	\boxed{\sin(-15^\circ)= -\dfrac{\sqrt{2 - \sqrt{3}}}{2}}
+	\]
+\vfill {\itshape\tiny Note. $\dfrac{\sqrt{2 - \sqrt{3}}}{2}= \dfrac{\sqrt{2 - \sqrt{3}}}{2} \cdot \tfrac{\sqrt{2}}{\sqrt{2}}= \dfrac{\sqrt{4 - 2 \sqrt{3}}}{2 \sqrt{2}}= \dfrac{\sqrt{(\sqrt{3} - 1)^2}}{2 \sqrt{2}}= \dfrac{\sqrt{3} - 1}{2 \sqrt{2}}$, so the answer can be expressed as $\sin(-15^\circ)= -\dfrac{\sqrt{3} - 1}{2 \sqrt{2}}= \dfrac{1 - \sqrt{3}}{2 \sqrt{2}}$.}}
+
+
+
+% Question 12
+\newpage
+\question[6] Use the sum-difference identity to simplify the following as much as possible:
+	\[
+	\sin(x + h) \cos(h) - \sin(h) \cos(x + h)
+	\] \pspace
+
+\vsol{\itshape Using the sum-difference formula for $\sin x$, we know that $\sin(a \pm b)= \sin(a) \cos(b) \pm \sin(b) \cos(a)$. But then\dots
+	\[
+	\begin{gathered}
+	\sin(x + h) \cos(h) - \sin(h) \cos(x + h) \\[0.5cm]
+	\sin\big( (x + h) - h \big) \\[0.5cm]
+	\boxed{\sin(x)}
+	\end{gathered}
+	\] \par\vspace{1.5cm}
+Alternatively, we can use both the sum-difference formula for $\sin x$, $\sin(a \pm b)= \sin(a) \cos(b) \pm \sin(b) \cos(a)$, the sum-difference formula for $\cos x$, $\cos(a \pm b)= \cos(a) \cos(b) \mp \sin(a) \sin(b)$, and the fact that $\sin^2 \theta + \cos^2 \theta= 1$, we have\dots
+	\[
+	\begin{gathered}
+	\sin(x + h) \cos(h) - \sin(h) \cos(x + h) \\[0.3cm]
+	\bigg( \sin(x) \cos(h) + \sin(h) \cos(x) \bigg) \cos(h) - \sin(h) \bigg( \cos(x) \cos(h) - \sin(x) \sin(h) \bigg) \\[0.3cm]
+	\sin x \cos^2 h + \sin h \cos x \cos h - \sin h \cos x \cos h + \sin x \sin^2 h \\[0.3cm]
+	\sin x \cos^2 h + \sin x \sin^2 h \\[0.3cm]
+	\sin x \bigg( \sin^2 h + \cos^2 h \bigg) \\[0.3cm]
+	\boxed{\sin x}
+	\end{gathered}
+	\]
+}
+
+
+
+% Question 13
+\newpage
+\question[6] A steel beam is anchored to a point by two support wires, as shown in the diagram below. Find the exact length of the wire $L$. {\itshape Express any angles in degrees.} \par
+	\[
+	\begin{tikzpicture}[
+	line cap=round,
+	line join=round,
+	wire/.style={
+		draw=black!80,
+		line width=2pt,
+		postaction={draw=gray!45,line width=1.2pt},
+		postaction={decorate},
+		decoration={
+			markings,
+			mark=between positions 0.03 and 0.97 step 0.03 with {
+				\draw[black!70,line width=0.35pt] (-0.7pt,-0.6pt) -- (0.7pt,0.6pt);
+				}
+			}
+		},
+	angle label/.style={
+		draw=black!65,
+		angle radius=10mm,
+		angle eccentricity=1.35,
+		font=\small
+	}
+	]
+	
+	% Bar Coordinates
+	\pgfmathsetmacro{\wirelength}{6*sin(40)/sin(100)}
+
+	\coordinate (A) at (0,0);
+	\coordinate (B) at (15:6);
+	\coordinate (C) at (55:\wirelength);
+
+	% Wires
+	\draw[wire] (A) -- (C);
+	\draw[wire] (C) -- node[midway,sloped,above=5pt] {$L$} (B);
+
+	% Bar
+	\draw[black!80,line width=9pt] (A) -- (B);
+	\draw[gray!55,line width=7pt] (A) -- (B);
+
+	\draw[white!65,line width=0.7pt] ([yshift=1.5pt]A) -- ([yshift=1.5pt]B);
+
+	% Length Labels
+	\path (A) -- node[midway,sloped,below=8pt] {$10\,\mathrm{m}$} (B);
+
+	% Black Points
+	\foreach \P in {A,B,C} \fill[black!85] (\P) circle (2pt);
+
+	% Angle Labels
+	\pic[angle label,"$40^\circ$"] {angle=B--A--C};
+	\pic[angle label,"$50^\circ$"] {angle=C--B--A};
+	\end{tikzpicture}
+	\] \par\vspace{1.5cm}
+
+\vsol{\itshape The remaining angle is $180^\circ - 40^\circ - 50^\circ= 90^\circ$. By the Law of Sines, we know that\dots
+	\[
+	\begin{gathered}
+	\dfrac{L}{\sin 40^\circ}= \dfrac{10 \text{ m}}{\sin 90^\circ} \\[0.5cm]
+	\dfrac{L}{\sin 40^\circ}= \dfrac{10 \text{ m}}{1} \\[0.5cm]
+	\boxed{L= 10 \sin 40^\circ \text{ m}} 
+	\end{gathered}
+	\]
+\vfill {\itshape\tiny Note. We have $L= 10 \sin 40^\circ \text{ m} \approx 6.43 \text{ m}$.}
+}
+
+
+
+
+% Question 14
+\newpage
+\question[6] A $268$~ft electric power line is located on the side of a mountain. A guy wire is to be attached to the top of the tower and anchored at a point $56$~ft downhill from the base of the tower to help anchor the line. \par
+	\[
+	\begin{tikzpicture}[
+	line cap=round,
+	dimension/.style={<->, >=Latex, thin},
+	every node/.style={font=\large},scale=0.8
+	]
+	\definecolor{roadgreen}{RGB}{0,100,0}
+	\definecolor{wirered}{RGB}{170,40,45}
+
+	% Triangle Corners
+	\coordinate (A) at (0,0);
+	\coordinate (B) at (20:3.2);
+	\coordinate (C) at ($(B)+(0,5.3)$);
+
+	% Start/End Road
+	\coordinate (P) at (200:2.2);
+	\coordinate (Q) at (20:8);
+
+	% Horz Dashed Line
+	\draw[dashed] (P) -- ++(7,0);
+
+	% Power Line & Anchor Line
+	\draw[gray,line width=1.6pt] (B) -- (C);
+	\draw[wirered,dashed,line width=1.4pt] (A) -- (C);
+
+	% Interior Angle
+	\pic[draw,thin,"\small$110^\circ$",angle radius=4mm,angle eccentricity=2] {angle=C--B--A};
+
+	% Vertical Side Labels
+	\coordinate (D) at ($(B)+(0.8,0)$);
+	\coordinate (E) at ($(C)+(0.8,0)$);
+
+	\draw[thin] ($(D)+(-0.35,0)$) -- ($(D)+(0.35,0)$);
+	\draw[thin] ($(E)+(-0.35,0)$) -- ($(E)+(0.35,0)$);
+	\draw[dimension] (D) -- node[fill=white,inner sep=5pt] {\small$268$} (E);
+
+	% Bottom Side Labels
+	\coordinate (F) at ($(A)+(290:0.55)$);
+	\coordinate (G) at ($(B)+(290:0.55)$);
+
+	\draw[thin] ($(F)+(110:0.3)$) -- ($(F)+(290:0.3)$);
+	\draw[thin] ($(G)+(110:0.3)$) -- ($(G)+(290:0.3)$);
+	\draw[thin] (F) -- node[midway,below right] {\small$56$} (G);
+    
+	% Mountain Path
+	\draw[roadgreen,line width=3pt] ($(P)+(-2,0)$) -- (P) -- (Q);
+	\end{tikzpicture}
+	\]
+Find the exact value for the shortest possible length of wire needed to anchor the line. {\itshape Be sure to express any angles in radians.} \par\vspace{1.3cm}
+
+\vsol{\itshape We know $110^\circ$ is $110 \cdot \tfrac{\pi}{180}= \tfrac{11\pi}{18}$ radians. Using the Law of Cosines, we know the length of the line, $\ell$, is given by\dots
+	\[
+	\begin{gathered}
+	\ell^2= a^2 + b^2 - 2 ab \cos(L) \\[0.5cm]
+	\ell^2= 56^2 + 268^2 - 2(56)268 \cos \left( \tfrac{11\pi}{18} \right) \\[0.5cm]
+	\ell= \pm \sqrt{56^2 + 268^2 - 2(56)268 \cos \left( \tfrac{11\pi}{18} \right)} \\[0.5cm]
+	\boxed{\ell= \sqrt{56^2 + 268^2 - 2(56)268 \cos \left( \tfrac{11\pi}{18} \right)}}
+	\end{gathered}
+	\]
+\vfill {\tiny Note. If one were to compute this expression, we find $\ell= \sqrt{74960 - 30016 \cos \left( \tfrac{11\pi}{18} \right)}= \sqrt{85226.1}= 291.935 \text{ ft}$.}}
+
+
+
+% Question 15
+\newpage
+\question[6] Sketch the function $y= 3 - 2 \sin\left( \dfrac{\pi}{3}\ x - \pi \right)$ over at least one full period. Be sure to identify the midline, amplitude, period, and (period) phase-shift below.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=2,every node/.style={scale=0.5}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -10.5, xmax=10.5,
+	ymin= -10.5, ymax=10.5,
+	xtick={-10,-8,...,10},
+	ytick={-10,-8,...,10},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\vsol{\addplot[line width=0.01cm,domain= -10.5:10.5,samples=5,black,dashed] ({x},{3});}
+	\vsol{\addplot[line width=0.01cm,domain= -10.5:10.5,samples=5,black,dashed] ({x},{5});}
+	\vsol{\addplot[line width=0.01cm,domain= -10.5:10.5,samples=5,black,dashed] ({x},{1});}
+	
+	
+	\vsol{\addplot[line width=0.01cm,domain= -10.5:3,samples=100,black] ({x},{3 - 2*sin(deg(pi/3*x - pi)) });}
+	\vsol{\addplot[line width=0.01cm,domain= 9:10.5,samples=30,black] ({x},{3 - 2*sin(deg(pi/3*x - pi)) });}
+	\vsol{\addplot[line width=0.03cm,domain= 3:9,samples=100,red] ({x},{3 - 2*sin(deg(pi/3*x - pi)) });}
+	
+	\vsol{\draw[draw=none,fill=black] (3,3) circle (0.15);}
+	\vsol{\draw[draw=none,fill=black] (4.5,1) circle (0.15);}
+	\vsol{\draw[draw=none,fill=black] (6,3) circle (0.15);}
+	\vsol{\draw[draw=none,fill=black] (7.5,5) circle (0.15);}
+	\vsol{\draw[draw=none,fill=black] (9,3) circle (0.15);}
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \pspace
+
+\vsol{\itshape We know that\dots
+	\[
+	y= 3 - 2 \sin\left( \dfrac{\pi}{3}\ x - \pi \right)= -2 \sin\left( \dfrac{\pi}{3}\ \left( x - 3 \right) \right) + 3
+	\]
+This shows that the midline is $y= 3$, the amplitude is $|-2|= 2$, the period is $\tfrac{2\pi}{\pi/3}= 6$, and the (period) phase-shift is $3$. \pspace
+
+Because the (period) phase-shift is $3$, we begin sketching the function at $x= 3$. Because the period is $6$, we plot the function using step sizes of $\tfrac{6}{4}= 1.5$---the `adjusted axes points'. We know $\sin x$ normally increases to a maximum `at the start', but because $a= -2 < 0$, instead, the function will decrease to a minimum. This gives the sketch (in red) above. 
+}
+
+% Bottom Information
+\vfill
+Midline: \vsol{$y= 3$} \hfill Amplitude: \vsol{$2$} \hfill Period: \vsol{$6$} \hfill Phase-Shift: \vsol{$3$} \hfill
+\end{questions}
+
+
+% Score Page
+\newpage
+\thispagestyle{empty}
+\bottomline \par\vspace{0.5in}
+\begin{center} {\itshape This page is for instructor use only. \par\par Do not write on this page.} \end{center}
+\par\vspace{0.5in} \scores \vfill
+\bottomline
+
+\end{document}

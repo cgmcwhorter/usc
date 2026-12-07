@@ -400,37 +400,53 @@ In either case, because $0 < 1$, the series converges absolutely by the Root (Ra
 
 
 
+% 10/29
+\checkin{10/29} The power series $\ds\sum_{n=0}^\infty 2^n (x + 3)^n$ has center $x= 3$ and must have a radius of convergence of at least $R= 3$. \pspace
+
+\sol The statement is \textit{false}. Recall that a power series is an infinite series of the form $\ds\sum_{n=0}^\infty a_n (x - c)^n$, where $\{ a_n \}_n$ is a sequence and $x= c$ is the center. Here, we have $\ds\sum_{n=0}^\infty 2^n (x + 3)^n= \sum_{n=0}^\infty 2^n \big(x - (-3) \big)^n$, so that $\{ a_n \}_n = \{ 2^n \}_n$ and $c= -3$. So, the center is \textit{not} $x= 3$; the center is $x= -3$ (observe that this is the $x$-value that makes the summand zero). Furthermore, the radius of convergence cannot be at least 3. If $R$ is finite, then the power series converges absolutely \textit{at least} on the interval $(c - R, c + R)$. If the series had a radius of convergence of at least $R= 3$, then the power series would converge for any $x$ on the interval $(3-3, 3 + 3)= (0, 6)$---using the values given. But, for instance, if $x= 3 \in (0, 6)$, then the series is\dots
+	\[
+	\sum_{n=0}^\infty 2^n (x + 3)^n= \sum_{n=0}^\infty 2^n (3 + 3)^n= \sum_{n=0}^\infty 2^n \cdot 6^n= \sum_{n=0}^\infty (2 \cdot 3)^n= \sum_{n=0}^\infty 12^n
+	\]
+which clearly diverges by the Divergence Test. So, this cannot be the radius of convergence. \par\vspace{1.3cm}
 
 
 
+% 11/10
+\checkin{11/10} The first three nonzero terms of the Taylor series for $f(x)= e^{2(x - 1)}$ centered at $x= 1$ are $1 + 2(x - 1) + 2(x - 1)^2$. \pspace
+
+\sol The statement is \textit{true}. We know the Taylor series for $f(x)$ centered at $x= c$ is given by $\ds\sum_{n=0}^\infty \dfrac{f^{(n)}(c)}{n!} \,(x - c)^n$. If $f(x)= e^{2(x - 1)}$, we then have $f'(x)= 2e^{2(x - 1)}$, and $f''(x)= 4e^{2(x - 1)}$. But then $f(1)= 1$, $f'(1)= 2$, and $f''(1)= 4$. Therefore, the first three nonzero terms of the Taylor series are\dots
+	\[
+	\sum_{n=0}^\infty \dfrac{f^{(n)}(1)}{n!} \,(x - 1)^n= \dfrac{1}{0!} \,(x - 1)^0 + \dfrac{2}{1!} \,(x - 1)^1 + \dfrac{4}{2!} \,(x - 1)^2  + \cdots= 1 + 2(x - 1) + 2(x - 1)^2 + \cdots
+	\]
+\par\vspace{1.3cm}
 
 
 
+\newpage
 
 
 
+% 11/12
+\checkin{11/12} Approximating $e^x$ by $1 + x + \tfrac{1}{2} x^2$ on the interval $[-3,1]$ will always have an error at most $\dfrac{9}{2e^3}$. \pspace
+
+\sol The statement is \textit{false}. The polynomial $1 + x + \tfrac{1}{2} x^2$ is the first three terms of the Maclaurin series for $e^x$, i.e. the degree two Taylor polynomial, $T_2(x)$. By the Taylor Remainder Theorem, the error in approximating a function $f(x)$ at $x= x_0$ with the Taylor polynomial $T_N(x_0)$ centered at $x= c$ is given by $\dfrac{f^{(N+1)}(B)}{(N+1)!}\, (x_0 - c)^{N+1}$, where $B$ is some number between (or possibly equal to) $x_0$ and $c$. Here, we have $N= 2$ and $c= 0$. Because $f^{(2+1)}(x)= f^{(3)}(x)= e^x$, the error term is then $\dfrac{e^B}{3!} \,(x - 0)^3= \dfrac{e^B}{6} \, x^3$, where $x_0 \in [-3, 1]$. We know that $x_0 \in [-3, 1]$ and $B$ is some number between $0$ and $x_0$, i.e. $B \in [-3, 1]$. Examining the magnitude of the error, we can see that the value of $x$ that would maximize $e^x$ is $x= 1$, while the value that would maximize $|x^3|$ would be $x= -3$. But then, we have\dots
+	\[
+	| \text{Error} | = \left| \dfrac{e^B}{6} \, x^3 \right| \leq \dfrac{e^1}{6} \cdot |-3|^3= \dfrac{9e}{2} \approx 12.2323
+	\]
+The error here was assuming the `largest value`, i.e. largest number, of $x$ in $[-3, 1]$ would be the same value that maximized $e^x$. But the value of $e^x$ at $x= 1$ is larger than that at $x= -3$. [In fact, it can be shown that the maximum error occurs at $x= -3$ and is $\frac{5e^3 - 2}{2e^3} \approx 2.45021$.] \par\vspace{1.3cm}
 
 
 
+% 11/17
+\checkin{11/17} $\ds\sum_{n=0}^\infty \dfrac{3^n}{n!}= e^3$ \pspace
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+\sol The statement is \textit{true}. We know the Maclaurin series for $e^x$ is $\ds\sum_{n=0}^\infty \dfrac{x^n}{n!}$, this series converges for all $x \in (-\infty, \infty)$, and that this series converges to $e^x$ for all $x$. But observe that then\dots
+	\[
+	\begin{gathered}
+	e^x \bigg|_{x=3} = \sum_{n=0}^\infty \dfrac{x^n}{n!} \bigg|_{x=3} \\[0.3cm]
+	e^3= \sum_{n=0}^\infty \dfrac{3^n}{n!}
+	\end{gathered}
+	\]
 
 
 \end{document}

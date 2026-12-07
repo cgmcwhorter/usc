@@ -118,7 +118,7 @@ In fact, the exact value is $f'(3)= \tfrac{1}{3}= 0.3333333\overline{3}$. \par\v
 	\node at (3.7,0) {$f'(x)$};
 	\draw[line width=0.02cm] (-0.3,0.6) -- (-0.1,0.3) -- (0.1,0.3) -- (0.3,0.6);
 	\end{tikzpicture}
-	\]
+	\] \par\vspace{1.3cm}
 
 
 
@@ -134,33 +134,111 @@ In fact, the exact value is $f'(3)= \tfrac{1}{3}= 0.3333333\overline{3}$. \par\v
 	\node at (3.7,0) {$f''(x)$};
 	\draw[black,line width=0.03cm]   plot[smooth,domain= -0.3:0.3] (\x, {6*(\x)^2 + 0.2});
 	\end{tikzpicture}
+	\] \par\vspace{1.3cm}
+
+
+
+% 10/28
+\checkin{10/28} Signed area between a curve and the $x$-axis can represent the net change in the function---if the function is a rate. \pspace
+
+\sol The statement is \textit{true}. Take the simplified case when $f(x)$ is a piecewise linear function representing the velocity of an object (a rate), shown below. \par
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1,every node/.style={scale=0.35}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -0.5, xmax=10.5,
+	ymin= -10.5, ymax=10.5,
+	xtick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	ytick={-10,-8,-6,-4,-2,0,2,4,6,8,10},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\addplot[line width=0.03cm,domain= 0:6,samples=100] ({x},{3});
+	\addplot[line width=0.03cm,domain= 6:10,samples=100] ({x},{-2});
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \par
+The object travels (say to the right) for 6~seconds at a rate of 3 units/time. We know the object then travels a distance of $6 \text{ time} \cdot 3 \text{ units/time}= +18$~units. Notice the area between the curve and the $x$-axis during this interval is $A= \ell h= 6 \cdot 3= 18$. The object then travels (say to the left) at 2~units/time for 4 time units (on the interval from time 6 to time 10). The object then travels a total of $4 \text{ time} \cdot 2 \text{ units/time}= 8$~units to the left, i.e. $-8$~units. Observe that the area between the function and the $x$-axis over this interval is $4 \cdot 2= 8$, which we can count as negative as it is `under' the $x$-axis. We know the net distance traveled is $18 \text{ units right} + 8 \text{ units left}= 18 \text{ units} + (-8) \text{units}= 10 \text{ units}= 10 \text{ units right}$. Treating as area `under' the $x$-axis as negative, the net (signed) area is then $18 + (-8)= 10$---the same as the net change in the position (the rate of change of which is given by $f(x)$). So, the net change in the function is given by the net signed area between the function and the $x$-axis, at least in the case where this area is given by rectangles. However, this is generally the case---though harder to show for `arbitrary' functions. The idea, however, is the same: we approximate the area `under' the curve using rectangles, using more and more to be more and more accurate. The (Riemann) integral is what we then obtain once we use an `infinite' number of rectangles. \par\vspace{1.3cm}
+
+
+
+% 11/02
+\checkin{11/02} To approximate the area under a curve $f(x)$ on the interval $[0, 3]$ using 3 rectangles and a right hand sum, one would compute $f(1) + f(2) + f(3)$. \pspace
+
+\sol The statement is \textit{true}. To approximate this area with $3$ rectangles of equal width, each rectangle will have width $\Delta x= \dfrac{b - a}{n}= \dfrac{3 - 0}{3}= \dfrac{3}{3}= 1$. But then the rectangles `sit on' the intervals $[0, 1]$, $[1, 2]$, and $[2, 3]$. The right-hand sum would use the values `on the right.' But then rectangles would have heights given by the `right' values, i.e. $x= 1$, $x= 2$, and $x= 3$. But then this area would be\dots
+	\[
+	\sum A_i= \sum f(x_i) \Delta x_i= f(1) \cdot 1 + f(2) \cdot 1 + f(3) \cdot 1= f(1) + f(2) + f(3)
+	\] 
+This is easiest seen through a rough sketch, as below.
+	\[
+	\fbox{
+	\begin{tikzpicture}[scale=1,every node/.style={scale=0.35}]
+	\begin{axis}[
+	grid=both,
+	axis lines=middle,
+	ticklabel style={fill=blue!5!white},
+	xmin= -0.5, xmax=3.5,
+	ymin= -0.5, ymax=8.5,
+	xtick={-1,0,1,2,3},
+	ytick={-1,0,1,2,3,4,5,6,7,8,9},
+	minor tick = {-10,-9,...,10},
+	xlabel=\(x\),ylabel=\(y\),
+	]
+	\draw[fill=gray!70,opacity=0.5,line width=0.03cm] (0,0) -- (1,0) -- (1,5.524) -- (0,5.524) -- (0,0);
+	\draw[fill=gray!70,opacity=0.5,line width=0.03cm] (1,0) -- (2,0) -- (2,5.728) -- (1,5.723) -- (1,0);
+	\draw[fill=gray!70,opacity=0.5,line width=0.03cm] (2,0) -- (3,0) -- (3,3.423) -- (2,3.423) -- (2,0);
+	\addplot[line width=0.03cm,domain= 0:3,samples=100] ({x},{3*sin(deg(x)) + 3});
+	\end{axis}
+	\end{tikzpicture}
+	}
+	\] \par\vspace{1.3cm}
+
+
+
+% 11/04
+\checkin{11/04} $\ds\int \left( \dfrac{1}{x^2} - \dfrac{1}{x} \right) \;dx= -\dfrac{1}{3x^3} + \dfrac{1}{x^2} + C$ \pspace
+
+\sol The statement is \textit{false}. Recall that the indefinite integral of $x^n$ is $\dfrac{x^{n+1}}{n + 1} + C$---but only if $n \neq -1$. The integral of $\dfrac{1}{x}$ is $\ln|x| + C$. We have\dots
+	\[
+	\int \left( \dfrac{1}{x^2} - \dfrac{1}{x} \right) \;dx= \int \left( x^{-2} - x^{-1} \right) \;dx= \dfrac{x^{-2+1}}{-2 + 1} - \ln|x| + C= \dfrac{x^{-1}}{-1} - \ln|x| + C= -\dfrac{1}{x} - \ln|x| + C
+	\] 
+The errors here are common ones: forgetting that the integral of $\dfrac{1}{x}$ is $\ln|x|$ and that the number increases by one---not simply goes up. That is, the power should go from $-2$ to $-1$ for the first term---not simply `going up' from 2 to 3. \par\vspace{1.3cm}
+
+
+
+\newpage
+
+
+
+% 11/11
+\checkin{11/11} To compute $\ds\int e^{2x + 1} \;dx$, one should choose $u= x$. \pspace
+
+\sol The statement is \textit{false}. One should never choose $u= x$. This merely changes the choice of variable. However, if one wants the original integral to be in one in $u$'s or $a$'s or $w$'s or whatever letter, simply, use that variable! For a $u$-substitution to be `useful', it should involve some change, i.e. $u= 2x$, $u= x^2$, $u= \ln x$, etc. Here, one should choose $u= 2x + 1$. Then $du= 2 \;dx$, i.e. $dx= \tfrac{1}{2}\, du$. But then\dots
+	\[
+	\int e^{2x + 1} \;dx= \int e^u \cdot \dfrac{1}{2}\, du= \dfrac{1}{2} \int e^u \;du= \dfrac{1}{2}\, e^u + C= \dfrac{e^{2x + 1}}{2} + C
 	\]
+We can easily verify this by differentiation: $\dfrac{d}{dx} \left( \dfrac{e^{2x + 1}}{2} + C \right)= \dfrac{e^{2x + 1}}{2} \cdot 2= e^{2x + 1}$. \par\vspace{1.3cm}
 
 
 
+% 11/16
+\checkin{11/16} The average value for $f(x)= 4x^3$ on $[-1, 2]$ is $5$. \pspace
+
+\sol The statement is \textit{true}. We know the average value for $f(x)$ on the interval $[a, b]$ is $\ds \dfrac{1}{b - a} \int_a^b f(x) \;dx$.Here, we have $f(x)= 4x^3$ and $[a, b]= [-1, 2]$. Therefore, the average value is\dots
+	\[
+	\text{Avg Value}= \dfrac{1}{2 - (-1)} \int_{-1}^2 4x^3 \;dx= \dfrac{1}{3} \int_{-1}^2 4x^3 \;dx= \dfrac{1}{3} \cdot \dfrac{4x^4}{4} \bigg|_{x=-1}^{x=2}= \dfrac{1}{3} \cdot \left( 2^4 - (-1)^4 \right)= \dfrac{1}{3} \, (16 - 1)= \dfrac{1}{3} \cdot 15= 5
+	\] \par\vspace{1.3cm}
 
 
 
+% 12/02
+\checkin{12/02} A \$600 investment, after 5 years in an account earning 5\% annual interest, compounded monthly, is worth $600 \left(1 + \dfrac{0.05}{12} \right)^{12 \cdot 5}$. \pspace
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+\sol The statement is \textit{true}. The final value of an amount $P$ that earns a nominal interest rate of $r$ (expressed as a decimal), compounded $k$ times per year for $t$ years is $F= P \left(1 + \tfrac{r}{k} \right)^{kt}$. Here, we have $P= 600$, $t= 5$, $r= 0.05$, and $k= 12$. 
 
 
 \end{document}
